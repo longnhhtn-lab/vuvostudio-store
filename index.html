@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ô Ăn Quan Ma · VuVo Studio</title>
+<meta name="description" content="Ô Ăn Quan Ma – Lời nguyền phố cổ. Boardgame in 3D với 14 tượng pixel bấm “tách”. Đặt cọc phiên bản giới hạn Kickstarter, mua lẻ từng nhân vật.">
+<meta property="og:title" content="Ô Ăn Quan Ma – Lời nguyền phố cổ">
+<meta property="og:image" content="assets/media/poster_sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="VuVo Studio"><img src="assets/media/logo_cream.png" alt="VuVo Studio"></a>
+  <nav class="links scroll">
+    <a href="#story" data-i="nStory">Câu chuyện</a><a href="#play" data-i="nPlay">Cách chơi</a>
+    <a href="#figures" data-i="nFig">Nhân vật</a><a href="#box" data-i="nBox">Bộ hộp</a><a href="#faq" data-i="nFaq">Hỏi đáp</a>
+  </nav>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Language"><button data-l="vi" aria-pressed="true">VI</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <button class="cartbtn" id="cartBtn" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg><span id="cartN">0</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><img src="assets/media/poster.webp" alt=""></div>
+  <div class="hero-in">
+    <span class="ks" data-i="ks">Phiên bản giới hạn Kickstarter</span>
+    <h1><img class="title" src="assets/media/title.webp" alt="Ô Ăn Quan Ma"><span class="sub" id="hSub">Lời nguyền phố cổ</span></h1>
+    <p class="folk" data-i="folk">Mô phỏng theo một trò chơi dân gian huyền thoại. Sáu người phố cổ, sáu hồn ma, một đêm để giành lại linh hồn trước khi gà gáy.</p>
+    <ul class="meta" id="hMeta"></ul>
+    <div class="cta">
+      <a class="btn gold" href="#box" data-i="ctaBox">Đặt cọc bộ hộp</a>
+      <button class="btn ghost" id="trailerBtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span data-i="ctaTrailer">Xem trailer 30 giây</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="band story" id="story">
+  <div class="wrap two">
+    <div>
+      <h2 id="sH">Câu chuyện</h2>
+      <div class="prose" id="sStory"></div>
+    </div>
+    <figure class="video"><video id="tvc" controls playsinline preload="none" poster="assets/media/poster_sm.webp"><source src="assets/media/tvc_vi.mp4" type="video/mp4"></video></figure>
+  </div>
+</section>
+
+<section class="band play" id="play">
+  <div class="wrap">
+    <h2 data-i="playH">Luật chơi gói trong 15 giây</h2>
+    <p class="lead" id="pGoal"></p>
+    <div class="two">
+      <figure class="video"><video id="rulesV" autoplay muted loop playsinline preload="metadata" poster="assets/media/poster_sm.webp"><source src="assets/media/rules_vi.mp4" type="video/mp4"></video></figure>
+      <ol class="steps" id="pTurn"></ol>
+    </div>
+    <div class="click">
+      <img src="assets/fig/minh_x.webp" alt="" width="180" loading="lazy">
+      <div><h3 id="cH"></h3><ul id="cList"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band shop" id="figures">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 data-i="figH">14 tượng clicker, mua lẻ từng nhân vật</h2>
+      <p class="lead" data-i="figLead">Mỗi tượng là một mô hình pixel in 3D. Đế giấu một phím cơ: ấn đầu tượng xuống là nghe “tách”. Mua lẻ để sưu tầm, thay tượng hỏng, hoặc ghép cặp đối thủ.</p></div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="fine" id="priceNote"></p>
+    <h3 class="bh" data-i="bundleH">Combo</h3>
+    <div class="bundles" id="bundles"></div>
+  </div>
+</section>
+
+<section class="band boxs" id="box">
+  <div class="wrap two">
+    <div class="gal">
+      <div class="slides" id="slides" tabindex="0" aria-label="Ảnh bộ hộp"></div>
+      <div class="gnav"><button class="rb" id="gPrev" aria-label="Ảnh trước">‹</button><span id="gDots"></span><button class="rb" id="gNext" aria-label="Ảnh sau">›</button></div>
+    </div>
+    <div>
+      <span class="ks" data-i="ks">Phiên bản giới hạn Kickstarter</span>
+      <h2 id="bName"></h2>
+      <ul class="inbox" id="bList"></ul>
+      <div class="buy">
+        <div><div class="price" id="bPrice"></div><div class="dep" id="bDep"></div></div>
+        <button class="btn gold" id="bAdd" data-i="addBox">Đặt cọc ngay</button>
+      </div>
+      <p class="fine" id="depNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band how">
+  <div class="wrap">
+    <h2 data-i="howH">Đặt cọc qua QR, ba bước</h2>
+    <ol class="hsteps">
+      <li><b data-i="h1">Chọn sản phẩm</b><span data-i="h1t">Bộ hộp, tượng lẻ hoặc combo. Bỏ vào giỏ.</span></li>
+      <li><b data-i="h2">Điền thông tin</b><span data-i="h2t">Tên, số điện thoại và địa chỉ nhận hàng.</span></li>
+      <li><b data-i="h3">Quét QR chuyển cọc</b><span data-i="h3t">QR đã có sẵn số tiền và mã đơn. Mở app ngân hàng bất kỳ để quét.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap two">
+    <div><h2 id="fH">Hỏi nhanh</h2><div id="fList"></div></div>
+    <div class="next"><h3 data-i="nextH">Bộ sưu tập tiếp theo</h3><p data-i="nextT">VuVo Studio đang thiết kế thêm các bộ boardgame in 3D về lịch sử và văn hoá Việt.</p><ul id="upcoming"></ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/media/logo_cream.png" alt="VuVo Studio" width="150">
+    <p data-i="credit">Thiết kế và sản xuất bởi VuVo Studio · Tượng in 3D FDM tại Việt Nam</p>
+    <p id="contact" class="fine"></p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Giỏ hàng" hidden></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="mbox" id="mbox"></div></div>
+
+<script src="config.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

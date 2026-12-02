@@ -1,0 +1,236 @@
+{
+const C = window.SHOP || {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rich = s => esc(s).replace(/&lt;(\/?)(b|i)&gt;/g, '<$1$2>');
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+
+const UI = {
+  vi: { nStory: 'Câu chuyện', nPlay: 'Cách chơi', nFig: 'Nhân vật', nBox: 'Bộ hộp', nFaq: 'Hỏi đáp', ks: 'Phiên bản giới hạn Kickstarter',
+    folk: 'Mô phỏng theo một trò chơi dân gian huyền thoại. Sáu người phố cổ, sáu hồn ma, một đêm để giành lại linh hồn trước khi gà gáy.',
+    ctaBox: 'Đặt cọc bộ hộp', ctaTrailer: 'Xem trailer 30 giây', playH: 'Luật chơi gói trong 15 giây',
+    figH: '14 tượng clicker, mua lẻ từng nhân vật', figLead: 'Mỗi tượng là một mô hình pixel in 3D. Đế giấu một phím cơ: ấn đầu tượng xuống là nghe “tách”. Mua lẻ để sưu tầm, thay tượng hỏng, hoặc ghép cặp đối thủ.',
+    bundleH: 'Combo', addBox: 'Đặt cọc ngay', howH: 'Đặt cọc qua QR, ba bước', h1: 'Chọn sản phẩm', h1t: 'Bộ hộp, tượng lẻ hoặc combo. Bỏ vào giỏ.',
+    h2: 'Điền thông tin', h2t: 'Tên, số điện thoại và địa chỉ nhận hàng.', h3: 'Quét QR chuyển cọc', h3t: 'QR đã có sẵn số tiền và mã đơn. Mở app ngân hàng bất kỳ để quét.',
+    nextH: 'Bộ sưu tập tiếp theo', nextT: 'VuVo Studio đang thiết kế thêm các bộ boardgame in 3D về lịch sử và văn hoá Việt.', soon: 'Sắp ra mắt',
+    credit: 'Thiết kế và sản xuất bởi VuVo Studio · Tượng in 3D FDM tại Việt Nam',
+    tabs: { all: 'Tất cả', h: 'Phe Người', g: 'Phe Ma', q: 'Thần canh Quan' }, side: { h: 'Người', g: 'Ma', q: 'Thần' },
+    add: 'Thêm', added: 'Đã thêm', addCart: 'Thêm vào giỏ', duo: 'Cặp đối thủ', duoT: 'Tượng + đối thủ của nó, giá cặp', rival: 'Đối thủ',
+    assembled: 'Tượng hoàn thiện', clicker: 'Bên trong: phím bấm', saveV: 'Tiết kiệm', items: 'tượng',
+    cart: 'Giỏ hàng', empty: 'Giỏ đang trống. Chọn bộ hộp hoặc một tượng bạn thích.', total: 'Tổng đơn', deposit: 'Cọc', rest: 'Còn lại khi giao',
+    checkout: 'Đặt cọc', name: 'Họ tên', phone: 'Số điện thoại', addr: 'Địa chỉ nhận hàng', note: 'Ghi chú (tuỳ chọn)',
+    next: 'Tiếp tục: lấy mã QR', back: 'Quay lại', errName: 'Nhập họ tên.', errPhone: 'Số điện thoại chưa đúng.', errAddr: 'Nhập địa chỉ nhận hàng.',
+    payH: 'Quét QR để chuyển cọc', bank: 'Ngân hàng', acc: 'Số tài khoản', holder: 'Chủ tài khoản', amount: 'Số tiền cọc', content: 'Nội dung', copy: 'Chép', copied: 'Đã chép',
+    payTip: 'Mở app ngân hàng, chọn Quét QR. Số tiền và nội dung đã điền sẵn, giữ nguyên nội dung để shop nhận ra đơn của bạn.',
+    demo: 'QR mẫu. Shop chưa điền tài khoản nhận cọc trong config.js nên chưa thể chuyển khoản.', demoWarn: 'Trang đang ở chế độ thử: chưa có tài khoản nhận cọc.',
+    paid: 'Tôi đã chuyển khoản', doneH: 'Cảm ơn bạn! Đơn đã được ghi nhận', doneT: 'Gửi tóm tắt đơn dưới đây cho shop để được xác nhận nhanh. Shop sẽ liên hệ khi đối soát xong khoản cọc.',
+    copyOrder: 'Chép tóm tắt đơn', zalo: 'Gửi qua Zalo', close: 'Đóng', order: 'Mã đơn', contact: 'Liên hệ', trailer: 'Trailer' },
+  en: { nStory: 'Story', nPlay: 'How to play', nFig: 'Characters', nBox: 'Boxed set', nFaq: 'FAQ', ks: 'Limited Kickstarter Edition',
+    folk: 'Inspired by a legendary Vietnamese folk game. Six townsfolk, six ghosts, one night to win the souls back before the rooster crows.',
+    ctaBox: 'Reserve the boxed set', ctaTrailer: 'Watch the 30s trailer', playH: 'The rules in 15 seconds',
+    figH: '14 clicker figures, sold one by one', figLead: 'Each figure is a 3D-printed pixel model. Its base hides a mechanical key: press the head down and it clicks. Collect them, replace a broken one, or pair up rivals.',
+    bundleH: 'Bundles', addBox: 'Reserve now', howH: 'Reserve with a QR deposit in three steps', h1: 'Pick your items', h1t: 'Boxed set, single figures or bundles. Add them to the cart.',
+    h2: 'Enter your details', h2t: 'Name, phone number and shipping address.', h3: 'Scan to pay the deposit', h3t: 'The QR already holds the amount and your order code. Scan it with any banking app.',
+    nextH: 'Next collections', nextT: 'VuVo Studio is designing more 3D-printed boardgames on Vietnamese history and culture.', soon: 'Coming soon',
+    credit: 'Designed and made by VuVo Studio · FDM 3D-printed in Vietnam',
+    tabs: { all: 'All', h: 'Humans', g: 'Ghosts', q: 'Guardians' }, side: { h: 'Human', g: 'Ghost', q: 'Guardian' },
+    add: 'Add', added: 'Added', addCart: 'Add to cart', duo: 'Rival pair', duoT: 'A figure and its rival, pair price', rival: 'Rival',
+    assembled: 'Finished figure', clicker: 'Inside: the click key', saveV: 'Save', items: 'figures',
+    cart: 'Cart', empty: 'Your cart is empty. Pick the boxed set or a figure you like.', total: 'Order total', deposit: 'Deposit', rest: 'Balance on delivery',
+    checkout: 'Pay deposit', name: 'Full name', phone: 'Phone number', addr: 'Shipping address', note: 'Note (optional)',
+    next: 'Continue: get QR code', back: 'Back', errName: 'Enter your name.', errPhone: 'Check the phone number.', errAddr: 'Enter a shipping address.',
+    payH: 'Scan the QR to pay the deposit', bank: 'Bank', acc: 'Account number', holder: 'Account holder', amount: 'Deposit amount', content: 'Transfer note', copy: 'Copy', copied: 'Copied',
+    payTip: 'Open your banking app and choose Scan QR. Amount and note are filled in; keep the note so we can match your order.',
+    demo: 'Sample QR. The shop has not set a receiving account in config.js yet, so payments are off.', demoWarn: 'Test mode: no receiving account set yet.',
+    paid: 'I have paid', doneH: 'Thank you! Your order is in', doneT: 'Send the order summary below to the shop for a quick confirmation. We will contact you once the deposit is matched.',
+    copyOrder: 'Copy order summary', zalo: 'Send via Zalo', close: 'Close', order: 'Order code', contact: 'Contact', trailer: 'Trailer' }
+};
+
+let L = store.get('vv_lang', 'vi');
+let D, G, COL, FIG = {}, filter = 'all', cart = store.get('vv_cart', {}), slide = 0;
+const t = k => UI[L][k];
+const vnd = n => new Intl.NumberFormat(L === 'vi' ? 'vi-VN' : 'en-US').format(Math.round(n)) + ' ₫';
+const rate = () => C.depositRate || 0.3;
+
+function toast(msg) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; document.body.append(d); setTimeout(() => d.remove(), 1800) }
+async function copy(txt, btn) { try { await navigator.clipboard.writeText(txt); if (btn) { const o = btn.textContent; btn.textContent = t('copied'); setTimeout(() => btn.textContent = o, 1400) } else toast(t('copied')) } catch { toast(txt) } }
+
+/* ---------- catalogue ---------- */
+function product(id) {
+  if (id === COL.box.id) return { id, name: COL.box.name[L], price: COL.box.price, img: COL.box.img[L][0] };
+  if (FIG[id]) { const f = FIG[id]; return { id, name: f.name[L], price: f.price, img: f.art } }
+  const b = COL.bundles.find(b => b.id === id); if (b) return { id, name: b.name[L], price: b.price, img: b.img || FIG[b.items[0]].art };
+  if (id.startsWith('duo-')) { const [a, c] = id.slice(4).split('+'); return { id, name: `${t('duo')}: ${FIG[a].name[L]} + ${FIG[c].name[L]}`, price: COL.duo_price, img: FIG[a].art } }
+}
+function rivalOf(f) { const r = COL.figures.find(o => o.side !== f.side && o.side !== 'q' && f.side !== 'q' && o.spell.vi === f.spell.vi); return r }
+
+/* ---------- render page ---------- */
+function renderStatic() {
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-i]').forEach(e => { const v = t(e.dataset.i); if (v) e.textContent = v });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
+  const g = G[L];
+  $('#hSub').textContent = g.sub;
+  $('#hMeta').innerHTML = g.meta.map(m => `<li>${esc(m)}</li>`).join('');
+  $('#sH').textContent = g.h_story;
+  $('#sStory').innerHTML = g.story.map(p => `<p>${rich(p)}</p>`).join('');
+  $('#pGoal').innerHTML = rich(g.goal);
+  $('#pTurn').innerHTML = g.turn.map(([h, p]) => `<li><h3>${esc(h.replace(/^\d+\s*·\s*/, ''))}</h3><p>${rich(p)}</p></li>`).join('');
+  $('#cH').textContent = g.h_click;
+  $('#cList').innerHTML = g.click.slice(0, 3).map(p => `<li>${rich(p)}</li>`).join('');
+  for (const [id, f] of [['#tvc', `assets/media/tvc_${L}.mp4`], ['#rulesV', `assets/media/rules_${L}.mp4`]]) {
+    const v = $(id), s = v.querySelector('source'); if (!s.src.endsWith(f)) { s.src = f; v.load(); if (id === '#rulesV') v.play().catch(() => {}) }
+  }
+  $('#priceNote').textContent = C.priceNote?.[L] || '';
+  $('#depNote').textContent = C.depositNote?.[L] || '';
+  $('#fH').textContent = g.h_faq;
+  $('#fList').innerHTML = g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${rich(a)}</p></details>`).join('');
+  $('#upcoming').innerHTML = D.upcoming.map(u => `<li>${esc(u.name[L])}<span>${esc(t('soon'))}</span></li>`).join('');
+  const c = [C.zalo && `Zalo ${C.zalo}`, C.email, C.facebook && `<a href="${esc(C.facebook)}">Facebook</a>`].filter(Boolean);
+  $('#contact').innerHTML = c.length ? `${esc(t('contact'))}: ${c.map(x => x.startsWith('<a') ? x : esc(x)).join(' · ')}` : '';
+  renderTabs(); renderGrid(); renderBundles(); renderBox(); renderCartCount();
+}
+function renderTabs() {
+  $('#tabs').innerHTML = Object.entries(t('tabs')).map(([k, v]) => `<button role="tab" data-f="${k}" aria-selected="${k === filter}">${esc(v)}</button>`).join('');
+}
+function renderGrid() {
+  const list = COL.figures.filter(f => filter === 'all' || f.side === filter);
+  $('#grid').innerHTML = list.map(f => `
+    <article class="card">
+      <button class="art" data-open="${f.id}" aria-label="${esc(f.name[L])}"><img src="${f.art}" alt="" loading="lazy"><img class="fig" src="${f.fig}" alt="" loading="lazy">
+        <span class="side ${f.side}">${esc(t('side')[f.side])}</span><span class="nm">${esc(f.name[L])}</span></button>
+      <div class="info"><div class="spell"><b>${esc(f.spell[L])}</b> · ${esc(f.kind[L])}</div>
+        <div class="row"><span class="pr">${vnd(f.price)}</span><button class="add${cart[f.id] ? ' ok' : ''}" data-add="${f.id}">${esc(cart[f.id] ? t('added') : t('add'))}</button></div></div>
+    </article>`).join('');
+}
+function renderBundles() {
+  const sum = ids => ids.reduce((s, i) => s + FIG[i].price, 0);
+  const pairs = COL.figures.filter(f => f.side === 'h').map(f => [f, rivalOf(f)]).filter(p => p[1]);
+  $('#bundles').innerHTML = COL.bundles.map(b => `
+    <div class="bundle"><div class="pics">${b.img ? `<img class="wide" src="${b.img}" alt="" loading="lazy">` : b.items.map(i => `<img src="${FIG[i].fig}" alt="" loading="lazy">`).join('')}</div>
+      <div><h4>${esc(b.name[L])}</h4><p>${b.items.map(i => esc(FIG[i].name[L])).join(', ')}</p></div>
+      <div class="row"><div><div class="pr">${vnd(b.price)}</div><div class="save">${esc(t('saveV'))} ${vnd(sum(b.items) - b.price)}</div></div><button class="add${cart[b.id] ? ' ok' : ''}" data-add="${b.id}">${esc(cart[b.id] ? t('added') : t('add'))}</button></div></div>`).join('') + `
+    <div class="bundle"><div><h4>${esc(t('duo'))} · ${vnd(COL.duo_price)}</h4><p>${esc(t('duoT'))}. ${esc(t('saveV'))} ${vnd(2 * 129000 - COL.duo_price)}.</p></div>
+      <div class="duos">${pairs.map(([a, b]) => `<button data-add="duo-${a.id}+${b.id}">${esc(a.name[L])} × ${esc(b.name[L])}</button>`).join('')}</div></div>`;
+}
+function renderBox() {
+  const b = COL.box, imgs = b.img[L];
+  $('#slides').innerHTML = imgs.map((s, i) => `<img src="${s}" alt="${esc(b.name[L])} ${i + 1}" loading="lazy">`).join('');
+  $('#gDots').innerHTML = imgs.map((_, i) => `<i class="${i === slide ? 'on' : ''}"></i>`).join('');
+  $('#bName').textContent = b.name[L];
+  $('#bList').innerHTML = G[L].box.map(([n, s]) => `<li><b>${esc(n)}</b><span>${esc(s)}</span></li>`).join('');
+  $('#bPrice').textContent = vnd(b.price);
+  $('#bDep').textContent = `${t('deposit')} ${Math.round(rate() * 100)}%: ${vnd(b.price * rate())}`;
+}
+function goSlide(i) { const n = COL.box.img[L].length; slide = (i + n) % n; const s = $('#slides'); s.scrollTo({ left: s.clientWidth * slide, behavior: 'smooth' }) }
+
+/* ---------- cart ---------- */
+function save() { store.set('vv_cart', cart); renderCartCount() }
+function add(id) { cart[id] = (cart[id] || 0) + 1; save(); renderGrid(); renderBundles(); const b = $('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); toast(`${t('added')}: ${product(id).name}`) }
+function totals() { const tot = Object.entries(cart).reduce((s, [id, q]) => s + (product(id)?.price || 0) * q, 0); const dep = Math.round(tot * rate() / 1000) * 1000; return { tot, dep } }
+function renderCartCount() { $('#cartN').textContent = Object.values(cart).reduce((a, b) => a + b, 0) }
+function openDrawer() {
+  const { tot, dep } = totals(), ids = Object.keys(cart).filter(id => product(id));
+  $('#drawer').innerHTML = `<div class="dh"><h3>${esc(t('cart'))}</h3><button class="x" data-close aria-label="${esc(t('close'))}">✕</button></div>
+    <div class="items">${ids.length ? ids.map(id => { const p = product(id); return `<div class="it"><img src="${p.img}" alt=""><div><div class="t">${esc(p.name)}</div><div class="p">${vnd(p.price)}</div></div>
+      <div class="qty"><button data-q="${id}" data-d="-1" aria-label="-">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="+">+</button></div></div>` }).join('') : `<p class="empty">${esc(t('empty'))}</p>`}</div>
+    <div class="dsum"><div class="ln"><span>${esc(t('total'))}</span><b>${vnd(tot)}</b></div><div class="ln dp"><span>${esc(t('deposit'))} ${Math.round(rate() * 100)}%</span><span>${vnd(dep)}</span></div>
+      <button class="btn gold" data-checkout ${ids.length ? '' : 'disabled'}>${esc(t('checkout'))} · ${vnd(dep)}</button></div>`;
+  $('#drawer').hidden = false; $('#scrim').hidden = false;
+}
+function closeAll() { $('#drawer').hidden = true; $('#scrim').hidden = true; $('#modal').hidden = true; document.body.style.overflow = ''; document.querySelectorAll('#mbox video').forEach(v => v.pause()) }
+function modal(html) { $('#mbox').innerHTML = `<button class="x" data-close aria-label="${esc(t('close'))}">✕</button>` + html; $('#modal').hidden = false; document.body.style.overflow = 'hidden'; $('#mbox').scrollTop = 0 }
+
+/* ---------- detail ---------- */
+function openFig(id) {
+  const f = FIG[id], r = rivalOf(f);
+  modal(`<div class="det"><div class="art2"><img src="${f.art}" alt="${esc(f.name[L])}"></div><div>
+    <span class="tag side ${f.side}">${esc(t('side')[f.side])}</span>
+    <h2 style="margin-top:10px">${esc(f.name[L])}</h2>
+    <div class="sp"><b>${esc(f.spell[L])}</b> · ${esc(f.kind[L])}<p style="margin:8px 0 0">${esc(f.text[L])}</p><p class="fine" style="margin:8px 0 0">${esc(f.note[L])}</p></div>
+    <div class="figs"><figure><img src="${f.fig}" alt=""><figcaption>${esc(t('assembled'))}</figcaption></figure><figure><img src="${f.fig_x}" alt=""><figcaption>${esc(t('clicker'))}</figcaption></figure></div>
+    <div class="acts"><button class="btn gold" data-add="${f.id}">${esc(t('addCart'))} · ${vnd(f.price)}</button>
+    ${r ? `<button class="btn line" data-add="duo-${f.side === 'h' ? f.id + '+' + r.id : r.id + '+' + f.id}">${esc(t('duo'))} + ${esc(r.name[L])} · ${vnd(COL.duo_price)}</button>` : ''}</div></div></div>`);
+}
+
+/* ---------- checkout ---------- */
+let buyer = store.get('vv_buyer', { name: '', phone: '', addr: '', note: '' }), orderCode = '';
+function stepInfo() {
+  const { tot, dep } = totals();
+  modal(`<h2>${esc(t('checkout'))}</h2><div class="pay"><form class="form" id="f" novalidate style="width:min(440px,100%)">
+    <label>${esc(t('name'))}<input id="fn" autocomplete="name" value="${esc(buyer.name)}"></label>
+    <label>${esc(t('phone'))}<input id="fp" type="tel" inputmode="tel" autocomplete="tel" value="${esc(buyer.phone)}"></label>
+    <label>${esc(t('addr'))}<textarea id="fa" autocomplete="street-address">${esc(buyer.addr)}</textarea></label>
+    <label>${esc(t('note'))}<input id="fo" value="${esc(buyer.note)}"></label><div class="err" id="ferr"></div>
+    <button class="btn gold" type="submit">${esc(t('next'))}</button></form>
+    <dl class="kv" style="min-width:240px">${Object.keys(cart).filter(product).map(id => `<div><dt>${esc(product(id).name)} × ${cart[id]}</dt><dd>${vnd(product(id).price * cart[id])}</dd></div>`).join('')}
+    <div><dt>${esc(t('total'))}</dt><dd>${vnd(tot)}</dd></div><div><dt>${esc(t('deposit'))}</dt><dd style="color:var(--jade)">${vnd(dep)}</dd></div></dl></div>`);
+  $('#f').addEventListener('submit', e => {
+    e.preventDefault(); buyer = { name: $('#fn').value.trim(), phone: $('#fp').value.replace(/[^\d+]/g, ''), addr: $('#fa').value.trim(), note: $('#fo').value.trim() };
+    const er = !buyer.name ? t('errName') : !/^(\+?84|0)\d{8,10}$/.test(buyer.phone) ? t('errPhone') : !buyer.addr ? t('errAddr') : '';
+    $('#ferr').textContent = er; if (er) return; store.set('vv_buyer', buyer);
+    orderCode = (C.orderPrefix || 'VUVO') + Date.now().toString(36).toUpperCase().slice(-6); stepPay();
+  });
+}
+function tlv(id, v) { return id + String(v.length).padStart(2, '0') + v }
+function crc16(s) { let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF } return c.toString(16).toUpperCase().padStart(4, '0') }
+function vietqr(bin, acc, amount, note) {
+  const p = tlv('00', '01') + tlv('01', '12') + tlv('38', tlv('00', 'A000000727') + tlv('01', tlv('00', bin) + tlv('01', acc)) + tlv('02', 'QRIBFTTA')) +
+    tlv('53', '704') + tlv('54', String(amount)) + tlv('58', 'VN') + tlv('62', tlv('08', note)) + '6304';
+  return p + crc16(p);
+}
+function stepPay() {
+  const { tot, dep } = totals(), b = C.bank || {}, live = b.bin && b.account;
+  let qr = `<div class="demo">${esc(t('demo'))}</div>`;
+  if (live && window.qrcode) { const q = qrcode(0, 'M'); q.addData(vietqr(b.bin, b.account, dep, orderCode)); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }) }
+  modal(`<h2>${esc(t('payH'))}</h2>${live ? '' : `<p class="warn">${esc(t('demoWarn'))}</p>`}<div class="pay"><div class="qr">${qr}<small>VietQR · NAPAS 247</small></div><div>
+    <dl class="kv"><div><dt>${esc(t('amount'))}</dt><dd style="color:var(--jade);font-size:22px">${vnd(dep)}</dd></div>
+    <div><dt>${esc(t('content'))}</dt><dd>${esc(orderCode)}<button class="cp" data-copy="${esc(orderCode)}">${esc(t('copy'))}</button></dd></div>
+    ${live ? `<div><dt>${esc(t('bank'))}</dt><dd>${esc(b.bankName || b.bin)}</dd></div><div><dt>${esc(t('acc'))}</dt><dd>${esc(b.account)}<button class="cp" data-copy="${esc(b.account)}">${esc(t('copy'))}</button></dd></div><div><dt>${esc(t('holder'))}</dt><dd>${esc(b.holder)}</dd></div>` : ''}
+    <div><dt>${esc(t('rest'))}</dt><dd>${vnd(tot - dep)}</dd></div></dl>
+    <p class="fine">${esc(t('payTip'))}</p><div class="acts"><button class="btn line" data-step="info">${esc(t('back'))}</button><button class="btn gold" data-step="done">${esc(t('paid'))}</button></div></div></div>`);
+}
+function summary() {
+  const { tot, dep } = totals();
+  return [`${t('order')}: ${orderCode}`, ...Object.keys(cart).filter(product).map(id => `- ${product(id).name} × ${cart[id]}: ${vnd(product(id).price * cart[id])}`),
+    `${t('total')}: ${vnd(tot)}`, `${t('deposit')}: ${vnd(dep)}`, `${t('name')}: ${buyer.name}`, `${t('phone')}: ${buyer.phone}`, `${t('addr')}: ${buyer.addr}`, buyer.note && `${t('note')}: ${buyer.note}`].filter(Boolean).join('\n');
+}
+function stepDone() {
+  const s = summary();
+  if (C.sheetEndpoint) fetch(C.sheetEndpoint, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ code: orderCode, summary: s, buyer, cart, ...totals() }) }).catch(() => {});
+  const zl = C.zalo ? `https://zalo.me/${C.zalo.replace(/\D/g, '')}` : '';
+  modal(`<h2>${esc(t('doneH'))}</h2><p class="lead">${esc(t('doneT'))}</p><div class="sum">${esc(s)}</div>
+    <div class="acts"><button class="btn gold" data-copy="${esc(s)}">${esc(t('copyOrder'))}</button>${zl ? `<a class="btn line" href="${esc(zl)}" target="_blank" rel="noopener">${esc(t('zalo'))}</a>` : ''}<button class="btn line" data-close>${esc(t('close'))}</button></div>
+    ${C.zalo ? `<p class="fine">Zalo: ${esc(C.zalo)}</p>` : ''}`);
+  cart = {}; save(); renderGrid(); renderBundles();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('button,a,[data-open],.scrim'); if (!el) { if (e.target.id === 'modal') closeAll(); return }
+  const d = el.dataset;
+  if (d.l) { L = d.l; store.set('vv_lang', L); renderStatic() }
+  else if (d.f) { filter = d.f; renderTabs(); renderGrid() }
+  else if (d.add) add(d.add);
+  else if (d.open) openFig(d.open);
+  else if (d.q) { cart[d.q] = Math.max(0, (cart[d.q] || 0) + +d.d); if (!cart[d.q]) delete cart[d.q]; save(); openDrawer(); renderGrid(); renderBundles() }
+  else if ('checkout' in d) { $('#drawer').hidden = true; stepInfo() }
+  else if (d.step) d.step === 'done' ? stepDone() : stepInfo();
+  else if (d.copy) copy(d.copy, el.classList.contains('cp') ? el : null);
+  else if ('close' in d || el.id === 'scrim') closeAll();
+  else if (el.id === 'cartBtn') openDrawer();
+  else if (el.id === 'bAdd') { add(COL.box.id); openDrawer() }
+  else if (el.id === 'gPrev') goSlide(slide - 1);
+  else if (el.id === 'gNext') goSlide(slide + 1);
+  else if (el.id === 'trailerBtn') { modal(`<figure class="video"><video controls autoplay playsinline src="assets/media/tvc_${L}.mp4"></video></figure>`); $('#mbox video').play().catch(() => {}) }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAll();
+  if (document.activeElement?.id === 'slides') { if (e.key === 'ArrowRight') goSlide(slide + 1); if (e.key === 'ArrowLeft') goSlide(slide - 1) }
+});
+$('#slides').addEventListener('scroll', () => { const s = $('#slides'); const i = Math.round(s.scrollLeft / s.clientWidth); if (i !== slide) { slide = i; document.querySelectorAll('#gDots i').forEach((d, k) => d.classList.toggle('on', k === i)) } }, { passive: true });
+
+Promise.all([fetch('data/products.json').then(r => r.json()), fetch('data/game.json').then(r => r.json())]).then(([p, g]) => {
+  D = p; G = g; COL = D.collections[0]; COL.figures.forEach(f => FIG[f.id] = f); renderStatic();
+}).catch(err => { document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="warn" style="margin:16px">Không tải được dữ liệu sản phẩm (${esc(err.message)}).</p>`) });
+}

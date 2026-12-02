@@ -1,0 +1,497 @@
+{
+ "currency": "VND",
+ "collections": [
+  {
+   "id": "o-an-quan-ma",
+   "status": "preorder",
+   "name": {
+    "vi": "Ô Ăn Quan Ma",
+    "en": "Ô Ăn Quan Ma"
+   },
+   "sub": {
+    "vi": "Lời nguyền phố cổ",
+    "en": "Curse of the Old Quarter"
+   },
+   "box": {
+    "id": "oaqm-box",
+    "price": 1490000,
+    "name": {
+     "vi": "Bộ hộp đầy đủ — Phiên bản giới hạn Kickstarter",
+     "en": "Full boxed set — Limited Kickstarter Edition"
+    },
+    "img": {
+     "vi": [
+      "assets/box/vi_front.webp",
+      "assets/box/vi_open.webp",
+      "assets/box/vi_exploded.webp",
+      "assets/box/vi_back.webp"
+     ],
+     "en": [
+      "assets/box/en_front.webp",
+      "assets/box/en_open.webp",
+      "assets/box/en_exploded.webp",
+      "assets/box/en_back.webp"
+     ]
+    }
+   },
+   "figures": [
+    {
+     "id": "minh",
+     "side": "h",
+     "price": 129000,
+     "name": {
+      "vi": "Minh",
+      "en": "Minh"
+     },
+     "spell": {
+      "vi": "ĐỔI CHIỀU",
+      "en": "REVERSE"
+     },
+     "kind": {
+      "vi": "Phép rải",
+      "en": "Sowing"
+     },
+     "text": {
+      "vi": "Trong lần rải này, sau khi thả một hồn, bạn được đổi chiều rải một lần.",
+      "en": "During this sowing, after any drop, you may switch direction once."
+     },
+     "note": {
+      "vi": "Đối thủ: Ma Trành",
+      "en": "Rival: Tiger Thrall"
+     },
+     "art": "assets/art/minh.webp",
+     "fig": "assets/fig/minh.webp",
+     "fig_x": "assets/fig/minh_x.webp"
+    },
+    {
+     "id": "hanh",
+     "side": "h",
+     "price": 129000,
+     "name": {
+      "vi": "Hạnh",
+      "en": "Hạnh"
+     },
+     "spell": {
+      "vi": "TRẤN Ô",
+      "en": "SEAL"
+     },
+     "kind": {
+      "vi": "Phép bùa",
+      "en": "Seal"
+     },
+     "text": {
+      "vi": "Đặt lá bùa lên 1 ô dân bất kỳ. Tới đầu lượt sau của bạn, ô đó không bị bốc, không bị ăn, và mọi lần rải đều bỏ qua nó.",
+      "en": "Put your seal on any small pit. Until the start of your next turn it cannot be picked up or captured, and all sowing skips it."
+     },
+     "note": {
+      "vi": "Đối thủ: Cô Áo Trắng",
+      "en": "Rival: Lady in White"
+     },
+     "art": "assets/art/hanh.webp",
+     "fig": "assets/fig/hanh.webp",
+     "fig_x": "assets/fig/hanh_x.webp"
+    },
+    {
+     "id": "tu",
+     "side": "h",
+     "price": 129000,
+     "name": {
+      "vi": "Tú",
+      "en": "Tú"
+     },
+     "spell": {
+      "vi": "BAY SANG",
+      "en": "FLY OVER"
+     },
+     "kind": {
+      "vi": "Phép rải",
+      "en": "Sowing"
+     },
+     "text": {
+      "vi": "Hồn đầu tiên bay qua ô liền kề: bắt đầu thả từ ô thứ hai.",
+      "en": "Your first soul flies over the next pit: start dropping in the second pit."
+     },
+     "note": {
+      "vi": "Đối thủ: Ma Lai",
+      "en": "Rival: Flying Head"
+     },
+     "art": "assets/art/tu.webp",
+     "fig": "assets/fig/tu.webp",
+     "fig_x": "assets/fig/tu_x.webp"
+    },
+    {
+     "id": "vy",
+     "side": "h",
+     "price": 129000,
+     "name": {
+      "vi": "Vy",
+      "en": "Vy"
+     },
+     "spell": {
+      "vi": "THÊM LƯỢT",
+      "en": "EXTRA TURN"
+     },
+     "kind": {
+      "vi": "Phép rải",
+      "en": "Sowing"
+     },
+     "text": {
+      "vi": "Nếu lần rải này không ăn được gì, bạn rải thêm một lần từ ô bất kỳ của bạn (không dùng thêm phép).",
+      "en": "If this sowing captures nothing, sow once more from any of your pits (no further spell)."
+     },
+     "note": {
+      "vi": "Đối thủ: Ma Da",
+      "en": "Rival: Water Wraith"
+     },
+     "art": "assets/art/vy.webp",
+     "fig": "assets/fig/vy.webp",
+     "fig_x": "assets/fig/vy_x.webp"
+    },
+    {
+     "id": "co_lan",
+     "side": "h",
+     "price": 129000,
+     "name": {
+      "vi": "Cô Lan",
+      "en": "Auntie Lan"
+     },
+     "spell": {
+      "vi": "GÁNH ĐÔI",
+      "en": "DOUBLE LOAD"
+     },
+     "kind": {
+      "vi": "Phép rải",
+      "en": "Sowing"
+     },
+     "text": {
+      "vi": "Bốc cả ô tượng này canh và ô của bạn liền bên theo chiều rải. Rải tất cả, bắt đầu sau ô liền bên đó.",
+      "en": "Pick up this figure's pit and your neighbouring pit in the sowing direction. Sow them all, starting after that neighbour."
+     },
+     "note": {
+      "vi": "Đối thủ: Ma Xó",
+      "en": "Rival: Corner Spirit"
+     },
+     "art": "assets/art/co_lan.webp",
+     "fig": "assets/fig/co_lan.webp",
+     "fig_x": "assets/fig/co_lan_x.webp"
+    },
+    {
+     "id": "hung",
+     "side": "h",
+     "price": 129000,
+     "name": {
+      "vi": "Chú Hùng",
+      "en": "Uncle Hùng"
+     },
+     "spell": {
+      "vi": "GIỮ NHÀ",
+      "en": "GUARD THE HOUSE"
+     },
+     "kind": {
+      "vi": "Phép phản ứng",
+      "en": "Reaction"
+     },
+     "text": {
+      "vi": "Dùng trong lượt đối thủ: khi họ sắp ăn một ô dân của bạn, xoay tượng này sang Quay lưng » huỷ lần ăn đó, lượt của họ kết thúc ngay.",
+      "en": "Use it in your opponent's turn: when they are about to capture one of your small pits, turn this figure away » that capture is cancelled and their turn ends."
+     },
+     "note": {
+      "vi": "Đối thủ: Quỷ Nhập Tràng",
+      "en": "Rival: Risen Corpse"
+     },
+     "art": "assets/art/hung.webp",
+     "fig": "assets/fig/hung.webp",
+     "fig_x": "assets/fig/hung_x.webp"
+    },
+    {
+     "id": "ma_tranh",
+     "side": "g",
+     "price": 129000,
+     "name": {
+      "vi": "Ma Trành",
+      "en": "Tiger Thrall"
+     },
+     "spell": {
+      "vi": "ĐỔI CHIỀU",
+      "en": "REVERSE"
+     },
+     "kind": {
+      "vi": "Phép rải",
+      "en": "Sowing"
+     },
+     "text": {
+      "vi": "Trong lần rải này, sau khi thả một hồn, bạn được đổi chiều rải một lần.",
+      "en": "During this sowing, after any drop, you may switch direction once."
+     },
+     "note": {
+      "vi": "Đối thủ: Minh",
+      "en": "Rival: Minh"
+     },
+     "art": "assets/art/ma_tranh.webp",
+     "fig": "assets/fig/ma_tranh.webp",
+     "fig_x": "assets/fig/ma_tranh_x.webp"
+    },
+    {
+     "id": "co_ao_trang",
+     "side": "g",
+     "price": 129000,
+     "name": {
+      "vi": "Cô Áo Trắng",
+      "en": "Lady in White"
+     },
+     "spell": {
+      "vi": "TRẤN Ô",
+      "en": "SEAL"
+     },
+     "kind": {
+      "vi": "Phép bùa",
+      "en": "Seal"
+     },
+     "text": {
+      "vi": "Đặt lá bùa lên 1 ô dân bất kỳ. Tới đầu lượt sau của bạn, ô đó không bị bốc, không bị ăn, và mọi lần rải đều bỏ qua nó.",
+      "en": "Put your seal on any small pit. Until the start of your next turn it cannot be picked up or captured, and all sowing skips it."
+     },
+     "note": {
+      "vi": "Đối thủ: Hạnh",
+      "en": "Rival: Hạnh"
+     },
+     "art": "assets/art/co_ao_trang.webp",
+     "fig": "assets/fig/co_ao_trang.webp",
+     "fig_x": "assets/fig/co_ao_trang_x.webp"
+    },
+    {
+     "id": "ma_lai",
+     "side": "g",
+     "price": 129000,
+     "name": {
+      "vi": "Ma Lai",
+      "en": "Flying Head"
+     },
+     "spell": {
+      "vi": "BAY SANG",
+      "en": "FLY OVER"
+     },
+     "kind": {
+      "vi": "Phép rải",
+      "en": "Sowing"
+     },
+     "text": {
+      "vi": "Hồn đầu tiên bay qua ô liền kề: bắt đầu thả từ ô thứ hai.",
+      "en": "Your first soul flies over the next pit: start dropping in the second pit."
+     },
+     "note": {
+      "vi": "Đối thủ: Tú",
+      "en": "Rival: Tú"
+     },
+     "art": "assets/art/ma_lai.webp",
+     "fig": "assets/fig/ma_lai.webp",
+     "fig_x": "assets/fig/ma_lai_x.webp"
+    },
+    {
+     "id": "ma_da",
+     "side": "g",
+     "price": 129000,
+     "name": {
+      "vi": "Ma Da",
+      "en": "Water Wraith"
+     },
+     "spell": {
+      "vi": "THÊM LƯỢT",
+      "en": "EXTRA TURN"
+     },
+     "kind": {
+      "vi": "Phép rải",
+      "en": "Sowing"
+     },
+     "text": {
+      "vi": "Nếu lần rải này không ăn được gì, bạn rải thêm một lần từ ô bất kỳ của bạn (không dùng thêm phép).",
+      "en": "If this sowing captures nothing, sow once more from any of your pits (no further spell)."
+     },
+     "note": {
+      "vi": "Đối thủ: Vy",
+      "en": "Rival: Vy"
+     },
+     "art": "assets/art/ma_da.webp",
+     "fig": "assets/fig/ma_da.webp",
+     "fig_x": "assets/fig/ma_da_x.webp"
+    },
+    {
+     "id": "ma_xo",
+     "side": "g",
+     "price": 129000,
+     "name": {
+      "vi": "Ma Xó",
+      "en": "Corner Spirit"
+     },
+     "spell": {
+      "vi": "GÁNH ĐÔI",
+      "en": "DOUBLE LOAD"
+     },
+     "kind": {
+      "vi": "Phép rải",
+      "en": "Sowing"
+     },
+     "text": {
+      "vi": "Bốc cả ô tượng này canh và ô của bạn liền bên theo chiều rải. Rải tất cả, bắt đầu sau ô liền bên đó.",
+      "en": "Pick up this figure's pit and your neighbouring pit in the sowing direction. Sow them all, starting after that neighbour."
+     },
+     "note": {
+      "vi": "Đối thủ: Cô Lan",
+      "en": "Rival: Auntie Lan"
+     },
+     "art": "assets/art/ma_xo.webp",
+     "fig": "assets/fig/ma_xo.webp",
+     "fig_x": "assets/fig/ma_xo_x.webp"
+    },
+    {
+     "id": "quy_nhap_trang",
+     "side": "g",
+     "price": 129000,
+     "name": {
+      "vi": "Quỷ Nhập Tràng",
+      "en": "Risen Corpse"
+     },
+     "spell": {
+      "vi": "GIỮ NHÀ",
+      "en": "GUARD THE HOUSE"
+     },
+     "kind": {
+      "vi": "Phép phản ứng",
+      "en": "Reaction"
+     },
+     "text": {
+      "vi": "Dùng trong lượt đối thủ: khi họ sắp ăn một ô dân của bạn, xoay tượng này sang Quay lưng » huỷ lần ăn đó, lượt của họ kết thúc ngay.",
+      "en": "Use it in your opponent's turn: when they are about to capture one of your small pits, turn this figure away » that capture is cancelled and their turn ends."
+     },
+     "note": {
+      "vi": "Đối thủ: Chú Hùng",
+      "en": "Rival: Uncle Hùng"
+     },
+     "art": "assets/art/quy_nhap_trang.webp",
+     "fig": "assets/fig/quy_nhap_trang.webp",
+     "fig_x": "assets/fig/quy_nhap_trang_x.webp"
+    },
+    {
+     "id": "bach_ma",
+     "side": "q",
+     "price": 149000,
+     "name": {
+      "vi": "Bạch Mã",
+      "en": "Bạch Mã"
+     },
+     "spell": {
+      "vi": "THẦN CANH QUAN",
+      "en": "QUAN GUARDIAN"
+     },
+     "kind": {
+      "vi": "Phản ứng · 1 lần mỗi ván",
+      "en": "Reaction · once per game"
+     },
+     "text": {
+      "vi": "Đối thủ sắp ăn ô Quan trái: bấm Bạch Mã, xoay quay lưng » huỷ lần ăn, hết lượt đối thủ. Đã quay lưng mà ô Quan bị ăn » đối thủ lấy Bạch Mã (+3).",
+      "en": "Opponent about to capture the left Quan: click Bạch Mã and turn it away » capture cancelled, their turn ends. Already turned away and the Quan is captured » they take Bạch Mã (+3)."
+     },
+     "note": {
+      "vi": "Phe Người · canh ô Quan trái",
+      "en": "Humans · guards the left Quan"
+     },
+     "art": "assets/art/bach_ma.webp",
+     "fig": "assets/fig/bach_ma.webp",
+     "fig_x": "assets/fig/bach_ma_x.webp"
+    },
+    {
+     "id": "cao_bien",
+     "side": "q",
+     "price": 149000,
+     "name": {
+      "vi": "Cao Biền",
+      "en": "Cao Biền"
+     },
+     "spell": {
+      "vi": "THẦN CANH QUAN",
+      "en": "QUAN GUARDIAN"
+     },
+     "kind": {
+      "vi": "Phản ứng · 1 lần mỗi ván",
+      "en": "Reaction · once per game"
+     },
+     "text": {
+      "vi": "Đối thủ sắp ăn ô Quan phải: bấm Cao Biền, xoay quay lưng » huỷ lần ăn, hết lượt đối thủ. Đã quay lưng mà ô Quan bị ăn » đối thủ lấy Cao Biền (+3).",
+      "en": "Opponent about to capture the right Quan: click Cao Biền and turn it away » capture cancelled, their turn ends. Already turned away and the Quan is captured » they take Cao Biền (+3)."
+     },
+     "note": {
+      "vi": "Phe Ma · canh ô Quan phải",
+      "en": "Ghosts · guards the right Quan"
+     },
+     "art": "assets/art/cao_bien.webp",
+     "fig": "assets/fig/cao_bien.webp",
+     "fig_x": "assets/fig/cao_bien_x.webp"
+    }
+   ],
+   "bundles": [
+    {
+     "id": "pack-humans",
+     "price": 690000,
+     "items": [
+      "minh",
+      "hanh",
+      "tu",
+      "vy",
+      "co_lan",
+      "hung"
+     ],
+     "name": {
+      "vi": "Trọn phe Người (6 tượng)",
+      "en": "All Humans (6 figures)"
+     },
+     "img": "assets/media/lineup_hum.webp"
+    },
+    {
+     "id": "pack-ghosts",
+     "price": 690000,
+     "items": [
+      "ma_tranh",
+      "co_ao_trang",
+      "ma_lai",
+      "ma_da",
+      "ma_xo",
+      "quy_nhap_trang"
+     ],
+     "name": {
+      "vi": "Trọn phe Ma (6 tượng)",
+      "en": "All Ghosts (6 figures)"
+     },
+     "img": "assets/media/lineup_gho.webp"
+    },
+    {
+     "id": "pack-guardians",
+     "price": 269000,
+     "items": [
+      "bach_ma",
+      "cao_bien"
+     ],
+     "name": {
+      "vi": "Cặp thần canh Quan",
+      "en": "Guardian pair"
+     },
+     "img": null
+    }
+   ],
+   "duo_price": 239000
+  }
+ ],
+ "upcoming": [
+  {
+   "name": {
+    "vi": "Kaiju Clash Hạ Long",
+    "en": "Kaiju Clash Hạ Long"
+   }
+  },
+  {
+   "name": {
+    "vi": "Mecha League",
+    "en": "Mecha League"
+   }
+  }
+ ]
+}
