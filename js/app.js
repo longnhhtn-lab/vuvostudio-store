@@ -110,7 +110,7 @@ function renderBundles() {
     <div class="bundle"><div class="pics">${b.img ? `<img class="wide" src="${b.img}" alt="" loading="lazy">` : b.items.map(i => `<img src="${FIG[i].fig}" alt="" loading="lazy">`).join('')}</div>
       <div><h4>${esc(b.name[L])}</h4><p>${b.items.map(i => esc(FIG[i].name[L])).join(', ')}</p></div>
       <div class="row"><div><div class="pr">${vnd(b.price)}</div><div class="save">${esc(t('saveV'))} ${vnd(sum(b.items) - b.price)}</div></div><button class="add${cart[b.id] ? ' ok' : ''}" data-add="${b.id}">${esc(cart[b.id] ? t('added') : t('add'))}</button></div></div>`).join('') + `
-    <div class="bundle"><div><h4>${esc(t('duo'))} · ${vnd(COL.duo_price)}</h4><p>${esc(t('duoT'))}. ${esc(t('saveV'))} ${vnd(2 * 129000 - COL.duo_price)}.</p></div>
+    <div class="bundle"><div><h4>${esc(t('duo'))} · ${vnd(COL.duo_price)}</h4><p>${esc(t('duoT'))}. ${esc(t('saveV'))} ${vnd(2 * COL.figures[0].price - COL.duo_price)}.</p></div>
       <div class="duos">${pairs.map(([a, b]) => `<button data-add="duo-${a.id}+${b.id}">${esc(a.name[L])} × ${esc(b.name[L])}</button>`).join('')}</div></div>`;
 }
 function renderBox() {
