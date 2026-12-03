@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chơi thử Ô Ăn Quan Ma · VuVo Studio</title>
+<meta name="description" content="Chơi thử Ô Ăn Quan Ma trên trình duyệt: đấu với máy, có hướng dẫn 2 phút. Play the boardgame online.">
+<meta property="og:title" content="Chơi thử Ô Ăn Quan Ma – Lời nguyền phố cổ">
+<meta property="og:image" content="../assets/media/poster_sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe6ea"/></linearGradient>
+    <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a0"/><stop offset=".5" stop-color="#f5c828"/><stop offset="1" stop-color="#d0780e"/></linearGradient>
+    <symbol id="drop" viewBox="0 0 20 24"><path d="M10 1C10 1 3 10 3 15.5a7 7 0 0 0 14 0C17 10 10 1 10 1z" fill="url(#gw)" stroke="#7fa3ab" stroke-width="1"/><ellipse cx="7.4" cy="14" rx="1.6" ry="2.6" fill="#fff" opacity=".8"/></symbol>
+    <symbol id="gdrop" viewBox="0 0 20 24"><path d="M10 1C10 1 3 10 3 15.5a7 7 0 0 0 14 0C17 10 10 1 10 1z" fill="url(#gg)" stroke="#8a4a06" stroke-width="1"/><rect x="6.6" y="13" width="2" height="2" fill="#2a1604"/><rect x="11.4" y="13" width="2" height="2" fill="#2a1604"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="back" href="../" aria-label="VuVo Studio"><img src="../assets/media/logo_cream.png" alt="VuVo Studio"><span data-i="back">Về cửa hàng</span></a>
+  <div class="tools">
+    <button class="chip" id="bRules" data-i="rules">Luật nhanh</button>
+    <button class="chip icon" id="bSound" aria-pressed="true" aria-label="Âm thanh"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndWave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="lang" role="group" aria-label="Language"><button data-l="vi" aria-pressed="true">VI</button><button data-l="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="screen home" id="scrHome">
+    <img class="title" src="../assets/media/title.webp" alt="Ô Ăn Quan Ma">
+    <p class="sub" data-i="home_sub">Chơi thử trên trình duyệt: bạn đấu với máy, hai phút là biết luật.</p>
+    <div class="lineups" aria-hidden="true"><img src="../assets/media/lineup_hum.webp" alt=""><img src="../assets/media/lineup_gho.webp" alt=""></div>
+    <div class="cta">
+      <button class="btn gold" id="bPlay" data-i="play_ai">Chơi với máy</button>
+      <button class="btn line" id="bTut" data-i="tutorial">Hướng dẫn 2 phút</button>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="screen setup" id="scrSetup" hidden>
+    <h2 data-i="pick_side">Chọn phe</h2>
+    <div class="sides">
+      <button class="side" data-side="H" aria-pressed="true"><img src="../assets/media/lineup_hum.webp" alt=""><b data-i="side_H">Phe Người</b><span data-i="side_H_d"></span></button>
+      <button class="side" data-side="G" aria-pressed="false"><img src="../assets/media/lineup_gho.webp" alt=""><b data-i="side_G">Phe Ma</b><span data-i="side_G_d"></span></button>
+    </div>
+    <div class="lvl"><span data-i="level">Độ khó</span><div class="seg" role="group"><button data-lv="easy" aria-pressed="false" data-i="easy">Dễ</button><button data-lv="normal" aria-pressed="true" data-i="normal">Thường</button></div></div>
+    <h2 data-i="arrange">Xếp tượng vào khe</h2>
+    <p class="hint" data-i="arrange_d"></p>
+    <div class="arr" id="arr"></div>
+    <div class="cta">
+      <button class="btn line" id="bShuffle" data-i="shuffle">Xếp ngẫu nhiên</button>
+      <button class="btn gold" id="bStart" data-i="start">Bắt đầu</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="screen game" id="scrGame" hidden>
+    <div class="bar opp" id="barOpp"></div>
+    <div class="table" id="table">
+      <div class="figrow" id="rowOpp"></div>
+      <div class="board" id="board"></div>
+      <div class="figrow" id="rowMe"></div>
+    </div>
+    <div class="bar me" id="barMe"></div>
+    <div class="panel" id="panel" aria-live="polite">
+      <p class="msg" id="msg"></p>
+      <div class="acts" id="acts"></div>
+    </div>
+    <div class="gtools">
+      <button class="chip" id="bNew" data-i="newgame">Ván mới</button>
+      <button class="chip" id="bSpeed"><span data-i="speed">Tốc độ</span> <b id="spdV">1×</b></button>
+    </div>
+  </section>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<dialog id="dlg"><div class="dlg-in" id="dlgIn"></div></dialog>
+
+<div class="coach" id="coach" hidden><p id="coachT"></p><div class="row"><button class="chip" id="coachSkip" data-i="skip">Bỏ qua</button><button class="btn gold sm" id="coachNext" data-i="next">Tiếp</button></div></div>
+
+<script src="engine.js"></script>
+<script src="i18n.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

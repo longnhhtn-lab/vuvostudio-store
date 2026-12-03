@@ -1,0 +1,448 @@
+/* Ô Ăn Quan Ma – play page UI. Engine in engine.js, strings in i18n.js. */
+(() => {
+'use strict';
+const E = window.OAQ, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+let L = store.get('vv_lang', 'vi'); if (!I18N[L]) L = 'vi';
+let sound = store.get('vv_sound', true), speed = store.get('vv_speed', 1);
+const T = k => I18N[L][k];
+const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => o[k] ?? '');
+const nm = id => T('names')[id];
+const FIGSK = Object.fromEntries([...E.FIGS.H, ...E.FIGS.G]);
+const ABORT = Symbol('abort');
+const FIG = id => `../assets/fig/${id}.webp`;
+
+const cfg = { side: 'H', lv: 'normal', order: { H: E.FIGS.H.map(f => f[0]), G: E.FIGS.G.map(f => f[0]) } };
+let G = null, setupSel = null, lastMsg = null;
+
+/* ---------- sound ---------- */
+let ac = null;
+function tone(f, d, type = 'sine', v = .08, when = 0) {
+  if (!sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .02);
+  } catch {}
+}
+const sfx = {
+  drop: () => tone(820 + Math.random() * 160, .06, 'triangle', .05),
+  click: () => { tone(2400, .012, 'square', .09); tone(1200, .03, 'square', .05, .012) },
+  cap: () => { tone(523, .12, 'triangle', .07); tone(659, .12, 'triangle', .07, .08); tone(784, .18, 'triangle', .07, .16) },
+  bad: () => tone(180, .25, 'sawtooth', .05),
+  gold: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .2, 'triangle', .07, i * .08))
+};
+
+/* ---------- helpers ---------- */
+const wait = ms => new Promise(r => setTimeout(r, ms / speed));
+async function sleep(ms, g) { await wait(ms); if (G !== g) throw ABORT; }
+function show(id) { $$('.screen').forEach(s => s.hidden = s.id !== id); window.scrollTo(0, 0); }
+function toast(text, bad) {
+  const d = document.createElement('div'); d.className = 'toast' + (bad ? ' bad' : ''); d.textContent = text;
+  $('#toasts').appendChild(d); setTimeout(() => d.remove(), 2200 / Math.max(1, speed * .8));
+  while ($('#toasts').children.length > 3) $('#toasts').firstChild.remove();
+}
+function setMsg(key, o, extraHTML) { lastMsg = [key, o, extraHTML]; $('#msg').textContent = key ? fmt(T(key), o || {}) : ''; }
+function acts(html) { $('#acts').innerHTML = html || ''; }
+const sideLabel = P => T('sideName')[P];
+const dirRight = () => G.me === 'H' ? 1 : -1;
+const colOf = k => k === 'L' ? 1 : k === 'R' ? 7 : (E.OWN.H.includes(k) ? E.OWN.H : E.OWN.G).indexOf(k) + 2;
+const rowOf = k => E.isQuan(k) ? 1 : (E.OWN[G.me].includes(k) ? 2 : 1);
+
+/* ---------- i18n ---------- */
+function applyLang() {
+  document.documentElement.lang = L;
+  $$('[data-i]').forEach(el => { const v = T(el.dataset.i); if (typeof v === 'string') el.textContent = v; });
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
+  document.title = (L === 'vi' ? 'Chơi thử Ô Ăn Quan Ma' : 'Play Ô Ăn Quan Ma') + ' · VuVo Studio';
+  if (!$('#scrSetup').hidden) renderSetup();
+  if (G) { renderAll(); if (lastMsg) setMsg(...lastMsg); if (G.tut) coach(); }
+}
+$$('.lang button').forEach(b => b.onclick = () => { L = b.dataset.l; store.set('vv_lang', L); applyLang(); });
+$('#bSound').onclick = () => { sound = !sound; store.set('vv_sound', sound); $('#bSound').setAttribute('aria-pressed', sound); };
+$('#bSound').setAttribute('aria-pressed', sound);
+$('#bSpeed').onclick = () => { speed = speed >= 3 ? 1 : speed + 1; store.set('vv_speed', speed); $('#spdV').textContent = speed + '×'; };
+$('#spdV').textContent = speed + '×';
+
+/* ---------- dialog ---------- */
+const dlg = $('#dlg');
+function openDlg(html) { $('#dlgIn').innerHTML = html; if (!dlg.open) dlg.showModal(); return $('#dlgIn'); }
+function closeDlg() { if (dlg.open) dlg.close(); }
+dlg.addEventListener('cancel', e => { if (dlg.dataset.lock) e.preventDefault(); });
+$('#bRules').onclick = () => {
+  const sp = P => E.FIGS[P].map(([id, sk]) => `<li><b>${nm(id)}</b> – ${T('sp')[sk]}: ${T('spd')[sk]}</li>`).join('');
+  openDlg(`<h2>${T('rules_h')}</h2>${T('rules_html')}<h3>${sideLabel('H')}</h3><ul>${sp('H')}<li><b>${nm('bach_ma')}</b> – ${T('sp').guardian}: ${T('spd').guardian}</li></ul><h3>${sideLabel('G')}</h3><ul>${sp('G')}<li><b>${nm('cao_bien')}</b> – ${T('sp').guardian}: ${T('spd').guardian}</li></ul><div class="row"><button class="btn gold sm" id="dOk">${T('ok')}</button></div>`);
+  $('#dOk').onclick = closeDlg;
+};
+
+/* ---------- home / setup ---------- */
+$('#bPlay').onclick = () => { show('scrSetup'); renderSetup(); };
+$('#bTut').onclick = startTutorial;
+$$('.side').forEach(b => b.onclick = () => { cfg.side = b.dataset.side; setupSel = null; renderSetup(); });
+$$('.seg button').forEach(b => b.onclick = () => { cfg.lv = b.dataset.lv; renderSetup(); });
+$('#bShuffle').onclick = () => { shuffle(cfg.order[cfg.side]); setupSel = null; renderSetup(); };
+$('#bStart').onclick = () => newGame();
+$('#bNew').onclick = () => { G = null; closeDlg(); show('scrSetup'); renderSetup(); };
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function renderSetup() {
+  $$('.side').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === cfg.side));
+  $$('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === cfg.lv));
+  const o = cfg.order[cfg.side];
+  $('#arr').innerHTML = o.map((id, k) => `<button class="acard${k === 5 ? ' shr' : ''}${setupSel === k ? ' sel' : ''}" data-k="${k}"><span class="lab">${k < 5 ? T('slot') + ' ' + (k + 1) : T('shrine')}</span><img src="${FIG(id)}" alt=""><b>${nm(id)}</b><i>${T('sp')[FIGSK[id]]}</i></button>`).join('');
+  $$('#arr .acard').forEach(b => b.onclick = () => {
+    const k = +b.dataset.k;
+    if (setupSel === null) setupSel = k;
+    else { [o[setupSel], o[k]] = [o[k], o[setupSel]]; setupSel = null; }
+    renderSetup();
+  });
+}
+
+/* ---------- board ---------- */
+const POS = (() => {      // scattered soul positions in a square pit (percent)
+  const p = []; let seed = 7; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const grid = [[38, 38], [14, 18], [62, 16], [12, 58], [62, 58], [38, 4], [38, 70], [0, 38], [76, 38], [22, 76], [56, 78], [0, 0], [78, 2], [2, 80], [76, 78]];
+  grid.forEach(([x, y]) => p.push([x + r() * 6 - 3, y + r() * 6 - 3]));
+  return p;
+})();
+const POSQ = (() => { const p = []; for (let i = 0; i < 16; i++) p.push([8 + (i % 3) * 28 + (i % 2) * 6, 26 + Math.floor(i / 3) * 12]); return p; })();
+function buildBoard() {
+  const b = $('#board'); b.innerHTML = '';
+  for (const k of E.RING) {
+    const el = document.createElement('button'); el.className = 'pit' + (E.isQuan(k) ? ' q' : ''); el.dataset.pit = k;
+    el.style.gridColumn = colOf(k); el.style.gridRow = E.isQuan(k) ? '1 / span 2' : rowOf(k);
+    el.innerHTML = '<div class="souls"></div><span class="n"></span>';
+    el.onclick = () => onPit(k);
+    b.appendChild(el);
+  }
+}
+function drawPits(view, extra) {
+  view = view || G.s; extra = extra || {};
+  const seal = extra.seal !== undefined ? extra.seal : G.s.seal;
+  for (const k of E.RING) {
+    const el = $(`.pit[data-pit="${k}"]`); if (!el) continue;
+    const n = view.c[k], gd = E.isQuan(k) ? view.gold[k] : 0, P = E.isQuan(k) ? POSQ : POS;
+    let h = '';
+    if (gd) h += `<svg class="g" viewBox="0 0 20 24" style="left:33%;top:2%"><use href="#gdrop"/></svg>`;
+    for (let i = 0; i < Math.min(n, P.length - 1); i++) h += `<svg viewBox="0 0 20 24" style="left:${P[i][0]}%;top:${P[i][1]}%"><use href="#drop"/></svg>`;
+    el.querySelector('.souls').innerHTML = h;
+    el.querySelector('.n').textContent = n + (gd ? ' + ★' : '');
+    el.setAttribute('aria-label', `${k}: ${n}${gd ? ' + gold' : ''}`);
+    el.querySelectorAll('.seal,.hand,.dirs,.revn').forEach(x => x.remove());
+    if (seal && seal.pit === k) el.insertAdjacentHTML('beforeend', `<div class="seal ${seal.by}">卍</div>`);
+    if (extra.hand && extra.hand.pit === k && extra.hand.n > 0) el.insertAdjacentHTML('beforeend', `<span class="hand">✋ ${extra.hand.n}</span>`);
+    el.classList.toggle('hot', extra.hot === k);
+  }
+}
+function figCell(side, f, col) {
+  if (!f) return `<div class="fig empty" style="grid-column:${col}"></div>`;
+  return `<button class="fig ${f.st}" data-fid="${f.id}" data-side="${side}" style="grid-column:${col}"><img src="${FIG(f.id)}" alt="${nm(f.id)}"><span class="tag">${nm(f.id)}</span></button>`;
+}
+function renderFigs() {
+  const s = G.s;
+  for (const [side, row] of [[G.me, '#rowMe'], [G.ai, '#rowOpp']]) {
+    let h = '';
+    const gq = E.QUAN_OF[side], gcol = gq === 'L' ? 1 : 7, scol = gcol === 1 ? 7 : 1;
+    h += figCell(side, { id: E.GUARDIAN[side], st: s.gd[side] }, gcol);
+    for (let k = 0; k < 6; k++) {
+      const f = s.fig[side].find(x => x.slot === k && x.st !== 'cap');
+      const col = k === 5 ? scol : k + 2;
+      h += f ? figCell(side, f, col) : `<div class="fig empty" style="grid-column:${col}">${k === 5 ? `<span class="shr">${T('shrine')}</span>` : ''}</div>`;
+    }
+    $(row).innerHTML = h;
+  }
+  $$('.fig[data-fid]').forEach(b => b.onclick = () => onFig(b.dataset.side, b.dataset.fid));
+}
+function bar(side, view) {
+  const s = G.s, v = view || s;
+  const caps = s.fig[E.OPP[side]].filter(f => f.st === 'cap').map(f => f.id);
+  if (s.gd[E.OPP[side]] === 'cap') caps.push(E.GUARDIAN[E.OPP[side]]);
+  const tot = v.store[side] + 10 * v.sgold[side] + 3 * s.capf[side];
+  let night = '';
+  if (side === G.me) { night = `<span class="night">${T('night')} `; for (let i = 1; i <= 10; i++) night += `<i class="${i <= s.night ? 'on' : ''}${i === 10 ? ' last' : ''}"></i>`; night += '</span>'; }
+  return `<span class="who"><span class="dot"></span>${sideLabel(side)} · ${side === G.me ? T('you') : T('ai')}</span>
+   <span class="stat" title="${T('bowl')}"><svg viewBox="0 0 20 24"><use href="#drop"/></svg>${v.store[side]}</span>
+   <span class="stat"><svg viewBox="0 0 20 24"><use href="#gdrop"/></svg>${v.sgold[side]}</span>
+   <span class="caps">${caps.map(id => `<img src="${FIG(id)}" alt="${nm(id)}" title="${nm(id)}">`).join('')}</span>${night}
+   <span class="score">= <b>${tot}</b></span>`;
+}
+function renderBars(view) {
+  $('#barMe').innerHTML = bar(G.me, view); $('#barOpp').innerHTML = bar(G.ai, view);
+  $('#barMe').classList.toggle('on', G.s.turn === G.me && !G.s.end); $('#barOpp').classList.toggle('on', G.s.turn === G.ai && !G.s.end);
+}
+function renderAll() {
+  if (!G) return;
+  drawPits(); renderFigs(); renderBars(); markInteractive(); applyHL();
+}
+
+/* ---------- human input ---------- */
+function allowedPits() {
+  const s = G.s, me = G.me;
+  if (G.phase !== 'move') return [];
+  if (G.armed && FIGSK[G.armed] === 'tran_o' && !G.sealPick) return E.RING.filter(k => !E.isQuan(k));
+  let p = E.startable(s, me).filter(k => k !== G.sealPick);
+  if (G.armed && FIGSK[G.armed] !== 'tran_o') {
+    const f = s.fig[me].find(x => x.id === G.armed);
+    p = p.filter(k => E.spellPits(s, me, f).includes(k));
+    if (f.sk === 'ganh_doi') p = p.filter(k => E.ganhOk(s, me, k, 1) || E.ganhOk(s, me, k, -1));
+  }
+  if (G.tut) { const x = TUT[G.tut.i].expect; p = x && x.pit ? p.filter(k => k === x.pit) : []; if (x && x.arm && !G.armed) p = []; }
+  return p;
+}
+function castable() {
+  if (G.phase !== 'move' || (G.opts && G.opts.noSpell)) return [];
+  let f = G.s.fig[G.me].filter(x => E.canCast(G.s, G.me, x)).map(x => x.id);
+  if (G.tut) { const x = TUT[G.tut.i].expect; f = x && x.arm ? f.filter(id => id === x.arm) : []; }
+  return f;
+}
+function markInteractive() {
+  const ok = allowedPits();
+  $$('.pit').forEach(el => { el.classList.toggle('can', ok.includes(el.dataset.pit) && G.sel !== el.dataset.pit); el.classList.toggle('sel', G.sel === el.dataset.pit); });
+  const cf = castable();
+  $$('#rowMe .fig[data-fid]').forEach(el => {
+    const id = el.dataset.fid;
+    el.classList.toggle('can', cf.includes(id) && G.armed !== id);
+    el.classList.toggle('armed', G.armed === id);
+    el.classList.toggle('wakec', G.phase === 'wake' && G.wakeList.includes(id));
+  });
+  if (G.phase === 'move' && G.sel) {
+    const el = $(`.pit[data-pit="${G.sel}"]`), f = G.armed ? FIGSK[G.armed] : null, R = dirRight();
+    const okd = d => (f !== 'ganh_doi' || E.ganhOk(G.s, G.me, G.sel, d)) && (!G.tut || !(TUT[G.tut.i].expect || {}).dir || TUT[G.tut.i].expect.dir === d);
+    el.insertAdjacentHTML('beforeend', `<div class="dirs"><button data-d="${-R}" ${okd(-R) ? '' : 'disabled'} aria-label="←">◀</button><button data-d="${R}" ${okd(R) ? '' : 'disabled'} aria-label="→">▶</button></div>`);
+    el.querySelectorAll('.dirs button').forEach(b => b.onclick = ev => { ev.stopPropagation(); onDir(+b.dataset.d); });
+  }
+  if (G.phase === 'rev') {
+    G.revList.forEach((k, i) => { const el = $(`.pit[data-pit="${k}"]`); if (el && !el.querySelector('.revn')) el.insertAdjacentHTML('beforeend', `<span class="revn">${i + 1}</span>`); });
+  }
+}
+function spellCard(id) {
+  const sk = E.GUARDIAN.H === id || E.GUARDIAN.G === id ? 'guardian' : FIGSK[id];
+  return `<div class="spcard"><img src="${FIG(id)}" alt=""><div><b>${nm(id)} · ${T('sp')[sk]}</b><p>${T('spd')[sk]}</p></div></div>`;
+}
+function promptMove() {
+  if (G.phase !== 'move') return;
+  if (G.armed) {
+    const f = G.s.fig[G.me].find(x => x.id === G.armed);
+    let how;
+    if (f.sk === 'tran_o') how = G.sealPick ? T('sealed_pick') : T('how_seal');
+    else how = fmt(T('how_sow'), { pits: E.spellPits(G.s, G.me, f).map(k => E.OWN[G.me].indexOf(k) + 1).join(', ') });
+    setMsg('armed', { f: nm(f.id), sp: T('sp')[f.sk], how });
+    acts(`<button class="chip" id="aCancel">${T('cancel')}</button>`); $('#aCancel').onclick = () => { G.armed = null; G.sealPick = null; G.sel = null; renderAll(); promptMove(); };
+    $('#acts').insertAdjacentHTML('beforeend', spellCard(f.id));
+  } else {
+    setMsg(G.opts && G.opts.noSpell ? 'extra' : G.sel ? 'choose_dir' : 'your_turn'); acts('');
+  }
+}
+function humanMove(opts) {
+  return new Promise(res => { Object.assign(G, { phase: 'move', opts: opts || {}, armed: null, sel: null, sealPick: null, resolve: res }); renderAll(); promptMove(); });
+}
+function humanWake(list) {
+  return new Promise(res => { G.phase = 'wake'; G.wakeList = list.map(f => f.id); G.resolve = res; renderAll(); setMsg('wake_pick'); acts(''); });
+}
+function onPit(k) {
+  if (!G) return;
+  if (G.phase === 'rev') {
+    const i = G.revList.indexOf(k); if (i < 0) return;
+    finishMove(Object.assign(G.pending, { rev: i + 1 })); return;
+  }
+  if (G.phase !== 'move') return;
+  const ok = allowedPits(); if (!ok.includes(k)) return;
+  if (G.armed && FIGSK[G.armed] === 'tran_o' && !G.sealPick) { if (!E.startable(G.s, G.me).some(x => x !== k)) { sfx.bad(); return; } G.sealPick = k; sfx.click(); renderAll(); drawSealPreview(); promptMove(); return; }
+  G.sel = G.sel === k ? null : k; renderAll(); if (G.sealPick) drawSealPreview(); promptMove();
+}
+function drawSealPreview() { const el = $(`.pit[data-pit="${G.sealPick}"]`); if (el && !el.querySelector('.seal')) el.insertAdjacentHTML('beforeend', `<div class="seal ${G.me}">卍</div>`); }
+function onDir(d) {
+  const m = { pit: G.sel, dir: d };
+  if (G.armed) { const f = G.s.fig[G.me].find(x => x.id === G.armed); m.sk = f.sk; m.fid = f.id; if (f.sk === 'tran_o') m.seal = G.sealPick; }
+  if (m.sk === 'doi_chieu') {
+    G.phase = 'rev'; G.pending = m; G.revList = E.firstHand(G.s, G.me, m.pit, d, null); G.sel = null;
+    renderAll(); setMsg('rev_pick');
+    acts(`<button class="chip" id="aNoRev">${T('no_rev')}</button>`); $('#aNoRev').onclick = () => finishMove({ pit: m.pit, dir: m.dir });
+    return;
+  }
+  finishMove(m);
+}
+function finishMove(m) { const r = G.resolve; G.phase = null; G.sel = null; G.resolve = null; acts(''); setMsg(null); renderAll(); r(m); }
+function onFig(side, id) {
+  if (!G) return;
+  if (G.phase === 'wake' && side === G.me && G.wakeList.includes(id)) { const r = G.resolve; G.phase = null; r(id); return; }
+  if (G.phase === 'move' && side === G.me && castable().includes(id)) {
+    if (G.armed === id) { G.armed = null; G.sealPick = null; }
+    else { G.armed = id; G.sealPick = null; G.sel = null; sfx.click(); const el = $(`.fig[data-fid="${id}"]`); }
+    renderAll(); promptMove();
+    if (G.tut && TUT[G.tut.i].expect && TUT[G.tut.i].expect.arm === id) tutNext();
+    return;
+  }
+  if (G.tut) return;
+  // info only
+  if (G.phase === 'move' && G.armed) { promptMove(); return; }
+  acts(spellCard(id));
+}
+
+/* ---------- reactions ---------- */
+function askReact(q) {
+  return new Promise(res => {
+    const id = q.info.fid, opp = sideLabel(G.ai);
+    const txt = q.kind === 'giu_nha' ? fmt(T('react_giu'), { opp, n: q.info.n, f: nm(id) }) : fmt(T('react_gd'), { opp, n: q.info.n, f: nm(id), g: q.info.gold ? T('with_gold') : '' });
+    dlg.dataset.lock = 1;
+    openDlg(`<div class="react"><img src="${FIG(id)}" alt=""><p>${txt}</p></div><div class="row"><button class="btn line sm" id="rNo">${T('no_keep')}</button><button class="btn gold sm" id="rYes">${T('yes_click')}</button></div>`);
+    $('#rYes').onclick = () => { delete dlg.dataset.lock; closeDlg(); sfx.click(); res(true); };
+    $('#rNo').onclick = () => { delete dlg.dataset.lock; closeDlg(); res(false); };
+  });
+}
+
+/* ---------- executing a move with animation ---------- */
+async function execute(P, m) {
+  const g = G, base = E.clone(G.s), dec = []; let shown = 0;
+  for (;;) {
+    const t = E.clone(base), ev = []; let q = null, di = 0;
+    const decide = (side, kind, info, st) => {
+      if (g.tut) return false;
+      if (side === g.me) { if (di < dec.length) return dec[di++]; throw new E.Interrupt({ kind, info }); }
+      return E.aiReact(side, kind, info, st);
+    };
+    try { E.apply(t, P, m, { events: ev, decide }); } catch (e) { if (e instanceof E.Interrupt) q = e.q; else throw e; }
+    await animate(ev.slice(shown), P, g, m); shown = ev.length;
+    if (q) { const yes = await askReact(q); if (G !== g) throw ABORT; dec.push(yes); continue; }
+    G.s = t; break;
+  }
+  renderAll();
+}
+async function animate(evs, P, g, m) {
+  let seal = G.s.seal;
+  for (const e of evs) {
+    const view = e, hand = e.hand !== undefined ? { pit: e.pit, n: e.hand } : null;
+    if (e.t === 'seal') seal = { pit: e.pit, by: P };
+    drawPits(view, { seal, hand, hot: ['pick', 'drop', 'fly'].includes(e.t) ? e.pit : null }); renderBars(view);
+    const fe = id => $(`.fig[data-fid="${id}"]`);
+    switch (e.t) {
+      case 'cast': { const el = fe(e.fid); if (el) { el.classList.add('click', 'back'); } sfx.click(); toast(fmt(T('ev_cast'), { f: nm(e.fid), sp: T('sp')[e.sk] })); await sleep(650, g); break; }
+      case 'seal': toast(T('ev_seal')); await sleep(400, g); break;
+      case 'pick': await sleep(340, g); break;
+      case 'fly': await sleep(300, g); break;
+      case 'drop': sfx.drop(); await sleep(230, g); break;
+      case 'rev': toast('↩ ' + T('sp').doi_chieu); await sleep(350, g); break;
+      case 'stopq': await sleep(300, g); break;
+      case 'stop2': await sleep(200, g); break;
+      case 'cap': { const el = $(`.pit[data-pit="${e.pit}"]`); el.classList.remove('capfx'); void el.offsetWidth; el.classList.add('capfx');
+        if (e.goldN) { sfx.gold(); toast(fmt(T('ev_capg'), { s: sideLabel(e.side), n: e.n })); } else { sfx.cap(); toast(fmt(T('ev_cap'), { s: sideLabel(e.side), n: e.n })); }
+        await sleep(700, g); break; }
+      case 'young': sfx.bad(); toast(T('ev_young'), 1); await sleep(800, g); break;
+      case 'block': { const el = fe(e.fid); if (el) el.classList.add('click', 'back'); sfx.click(); toast(fmt(T('ev_block'), { f: nm(e.fid) }), 1); await sleep(900, g); break; }
+      case 'stun': { const el = fe(e.fid); if (el) el.classList.add('back'); toast(fmt(T('ev_stun'), { f: nm(e.fid) })); await sleep(600, g); break; }
+      case 'figcap': { const el = fe(e.fid); if (el) el.classList.add('cap'); sfx.click(); setTimeout(sfx.click, 120); setTimeout(sfx.click, 240); toast(fmt(T('ev_figcap'), { f: nm(e.fid) })); await sleep(900, g); break; }
+      case 'rescue': toast(fmt(T('ev_rescue'), { f: nm(e.fid) })); await sleep(700, g); break;
+      case 'gdcap': toast(fmt(T('ev_gdcap'), { f: nm(e.fid) })); await sleep(900, g); break;
+    }
+  }
+}
+
+/* ---------- game loop ---------- */
+function newGame() {
+  const me = cfg.side, ai = E.OPP[me];
+  const order = { [me]: cfg.order[me].slice(), [ai]: shuffle(E.FIGS[ai].map(f => f[0])) };
+  G = { s: E.newGame(order), me, ai, lv: cfg.lv, phase: null };
+  document.body.classList.remove('tutorial'); $('#coach').hidden = true;
+  show('scrGame'); buildBoard(); renderAll(); loop(G);
+}
+async function loop(g) {
+  try {
+    while (!g.s.end) {
+      const s = g.s, P = s.turn; s.turns++;
+      const backs = E.startTurn(s);
+      if (backs.length) {
+        let id;
+        if (P === g.me) id = backs.length === 1 ? backs[0].id : await humanWake(backs);
+        else id = E.aiWake(s, P, backs);
+        if (G !== g) return;
+        E.wake(s, P, id); renderAll(); toast(fmt(T(P === g.me ? 'woke' : 'ai_woke'), { f: nm(id) }));
+      }
+      const r = E.prepare(s); renderAll();
+      if (r === 'reseed') { toast(fmt(T('reseed'), { s: sideLabel(P), n: s.night })); await sleep(1200, g); }
+      if (s.end) break;
+      if (r === 'pass') { toast(fmt(T('pass'), { s: sideLabel(P) })); await sleep(900, g); s.turn = E.OPP[P]; continue; }
+      if (P === g.me) {
+        const m = await humanMove(); if (G !== g) return;
+        await execute(P, m);
+      } else {
+        setMsg('ai_turn'); acts(''); await sleep(700, g);
+        const m = E.aiMove(G.s, P, g.lv); await execute(P, m);
+      }
+      if (G.s.extra === P && !G.s.end && E.startable(G.s, P).length) {
+        G.s.extra = null;
+        if (P === g.me) { toast(T('sp').them_luot + '!'); const m2 = await humanMove({ noSpell: true }); if (G !== g) return; await execute(P, m2); }
+        else { toast(T('ai_extra')); await sleep(700, g); await execute(P, E.aiMove(G.s, P, g.lv, null, { noSpell: true })); }
+      }
+      G.s.extra = null;
+      if (G.s.end) break;
+      G.s.turn = E.OPP[P]; g.s = G.s;
+    }
+    renderAll(); await sleep(500, g); gameOver();
+  } catch (e) { if (e !== ABORT) throw e; }
+}
+function gameOver() {
+  const s = G.s, f = E.finish(s), me = G.me, ai = G.ai;
+  const reason = s.end === 'quan' ? T('end_quan') : s.end === 'dawn' ? T('end_dawn') : s.end === 'starve' ? fmt(T('end_starve'), { s: sideLabel(s.starved) }) : s.end === 'figs' ? fmt(T('end_figs'), { s: sideLabel(s.allLost) }) : '';
+  const head = f.win === 'draw' ? T('draw') : f.win === me ? T('win') : T('lose');
+  const row = (lab, k) => `<tr><td>${lab}</td><td>${f.sc[me][k]}</td><td>${f.sc[ai][k]}</td></tr>`;
+  setMsg(null); $('#msg').textContent = head + ' ' + reason; acts('');
+  if (f.win === me) sfx.gold(); else sfx.bad();
+  openDlg(`<div class="result"><p class="fine">${reason}</p><p class="big">${head}</p>
+   <table><tr><th></th><th>${T('you')}</th><th>${T('ai')}</th></tr>${row(T('sc_white'), 'white')}${row(T('sc_gold'), 'gold')}${row(T('sc_figs'), 'figs')}<tr class="tot"><td>${T('sc_total')}</td><td>${f.sc[me].total}</td><td>${f.sc[ai].total}</td></tr></table>
+   <p class="note">${T('buy_note')}</p>
+   <div class="row"><button class="btn line sm" id="gAgain">${T('again')}</button><a class="btn gold sm" href="../#box">${T('buy_cta')}</a></div></div>`);
+  $('#gAgain').onclick = () => { closeDlg(); G = null; show('scrSetup'); renderSetup(); };
+}
+
+/* ---------- tutorial ---------- */
+const PRESET = {
+  A: { c: { h0: 3, h1: 4, h2: 2, h3: 2, h4: 1, R: 2, g4: 0, g3: 6, g2: 0, g1: 3, g0: 5, L: 1 } },
+  B: { c: { h0: 2, h1: 3, h2: 2, h3: 1, h4: 2, R: 3, g4: 0, g3: 4, g2: 2, g1: 5, g0: 3, L: 2 } }
+};
+const TUT = [
+  { preset: 'A', hl: ['#board'] }, { hl: ['.pit.q'] }, { hl: ['#rowMe'] },
+  { expect: { pit: 'h3', dir: 1 }, hl: ['.pit[data-pit="h3"]'] },
+  { hl: ['#rowOpp'] }, {},
+  { preset: 'B', expect: { arm: 'tu' }, hl: ['.fig[data-fid="tu"]'] },
+  { expect: { pit: 'h2', dir: 1 }, hl: ['.pit[data-pit="h2"]'] },
+  {}, { hl: ['.fig[data-fid="hung"]', '.fig[data-fid="bach_ma"]'] }, { hl: ['#rowMe'] }, { hl: ['.night'] }, { final: true }
+];
+function presetState(p) { const s = E.newGame(); Object.assign(s.c, PRESET[p].c); s.turn = 'H'; s.turns = 1; return s; }
+function startTutorial() {
+  G = { s: presetState('A'), me: 'H', ai: 'G', lv: 'normal', phase: null, tut: { i: 0 } };
+  document.body.classList.add('tutorial'); show('scrGame'); buildBoard(); tutGo(0);
+}
+function applyHL() {
+  $$('.hl').forEach(e => e.classList.remove('hl'));
+  if (G && G.tut && !$('#coach').hidden) (TUT[G.tut.i].hl || []).forEach(sel => $$(sel).forEach(e => e.classList.add('hl')));
+}
+function coach() {
+  const st = TUT[G.tut.i];
+  $('#coach').hidden = false; $('#coachT').textContent = T('tut')[G.tut.i];
+  $('#coachNext').hidden = !!st.expect; $('#coachNext').textContent = st.final ? T('tut_play') : T('next');
+  $('#coachSkip').textContent = T('skip');
+  applyHL();
+}
+async function tutGo(i) {
+  const g = G; G.tut.i = i; const st = TUT[i];
+  if (st.preset) { G.s = presetState(st.preset); }
+  renderAll(); setMsg(null); acts(''); coach();
+  if (st.expect && st.expect.pit && i > 0 && TUT[i - 1].expect && TUT[i - 1].expect.arm) return;  // move already pending
+  if (st.expect) {
+    try {
+      const m = await humanMove(); if (G !== g) return;
+      $('#coach').hidden = true; applyHL();
+      await execute('H', m); if (G !== g) return;
+      tutGo(G.tut.i + 1);
+    } catch (e) { if (e !== ABORT) throw e; }
+  }
+}
+function tutNext() { const i = G.tut.i; if (TUT[i].final) { endTutorial(); return; } G.tut.i = i + 1; if (TUT[i].expect && TUT[i].expect.arm) { coach(); renderAll(); promptMove(); return; } tutGo(i + 1); }
+function endTutorial() { $('#coach').hidden = true; document.body.classList.remove('tutorial'); G = null; $$('.hl').forEach(e => e.classList.remove('hl')); show('scrSetup'); renderSetup(); }
+$('#coachNext').onclick = () => tutNext();
+$('#coachSkip').onclick = endTutorial;
+
+applyLang();
+if (location.hash === '#tutorial') startTutorial();
+else if (location.hash === '#play') { show('scrSetup'); renderSetup(); }
+})();

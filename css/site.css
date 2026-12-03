@@ -212,3 +212,8 @@ details p{margin:0 0 14px;color:var(--mute)}
 @media(max-width:900px){.links{display:none}.two,.det,.pay{grid-template-columns:minmax(0,1fr)}.hsteps{grid-template-columns:minmax(0,1fr)}.qr{margin:0 auto}}
 @media(max-width:600px){.hero{min-height:88vh}.hero-bg img{object-position:58% 20%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .nm{font-size:16px}.card .info{padding:10px}.spell{font-size:13px}.row{flex-direction:column;align-items:stretch}.add{width:100%}.inbox{grid-template-columns:minmax(0,1fr)}.click{grid-template-columns:minmax(0,1fr);justify-items:center}.brand img{height:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* play-online band */
+.tryit{background:linear-gradient(180deg,var(--bg),#0f2a35)}
+.tryit .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:flex-start}
+.tryshot img{border-radius:var(--r);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.45)}
