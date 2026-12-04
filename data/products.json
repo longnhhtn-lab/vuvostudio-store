@@ -14,7 +14,7 @@
    },
    "box": {
     "id": "oaqm-box",
-    "price": 890000,
+    "price": 690000,
     "name": {
      "vi": "Bộ hộp đầy đủ — Phiên bản giới hạn Kickstarter",
      "en": "Full boxed set — Limited Kickstarter Edition"
@@ -38,7 +38,7 @@
     {
      "id": "minh",
      "side": "h",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Minh",
       "en": "Minh"
@@ -66,7 +66,7 @@
     {
      "id": "hanh",
      "side": "h",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Hạnh",
       "en": "Hạnh"
@@ -94,7 +94,7 @@
     {
      "id": "tu",
      "side": "h",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Tú",
       "en": "Tú"
@@ -122,7 +122,7 @@
     {
      "id": "vy",
      "side": "h",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Vy",
       "en": "Vy"
@@ -150,7 +150,7 @@
     {
      "id": "co_lan",
      "side": "h",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Cô Lan",
       "en": "Auntie Lan"
@@ -178,7 +178,7 @@
     {
      "id": "hung",
      "side": "h",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Chú Hùng",
       "en": "Uncle Hùng"
@@ -206,7 +206,7 @@
     {
      "id": "ma_tranh",
      "side": "g",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Ma Trành",
       "en": "Tiger Thrall"
@@ -234,7 +234,7 @@
     {
      "id": "co_ao_trang",
      "side": "g",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Cô Áo Trắng",
       "en": "Lady in White"
@@ -262,7 +262,7 @@
     {
      "id": "ma_lai",
      "side": "g",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Ma Lai",
       "en": "Flying Head"
@@ -290,7 +290,7 @@
     {
      "id": "ma_da",
      "side": "g",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Ma Da",
       "en": "Water Wraith"
@@ -318,7 +318,7 @@
     {
      "id": "ma_xo",
      "side": "g",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Ma Xó",
       "en": "Corner Spirit"
@@ -346,7 +346,7 @@
     {
      "id": "quy_nhap_trang",
      "side": "g",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Quỷ Nhập Tràng",
       "en": "Risen Corpse"
@@ -374,7 +374,7 @@
     {
      "id": "bach_ma",
      "side": "q",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Bạch Mã",
       "en": "Bạch Mã"
@@ -402,7 +402,7 @@
     {
      "id": "cao_bien",
      "side": "q",
-     "price": 80000,
+     "price": 50000,
      "name": {
       "vi": "Cao Biền",
       "en": "Cao Biền"
@@ -431,7 +431,7 @@
    "bundles": [
     {
      "id": "pack-humans",
-     "price": 440000,
+     "price": 270000,
      "items": [
       "minh",
       "hanh",
@@ -448,7 +448,7 @@
     },
     {
      "id": "pack-ghosts",
-     "price": 440000,
+     "price": 270000,
      "items": [
       "ma_tranh",
       "co_ao_trang",
@@ -465,7 +465,7 @@
     },
     {
      "id": "pack-guardians",
-     "price": 150000,
+     "price": 90000,
      "items": [
       "bach_ma",
       "cao_bien"
@@ -477,7 +477,7 @@
      "img": null
     }
    ],
-   "duo_price": 150000
+   "duo_price": 90000
   }
  ],
  "upcoming": [

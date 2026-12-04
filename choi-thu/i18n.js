@@ -30,7 +30,7 @@ vi: {
   end_quan: 'Cả hai ô Quan đã trống.', end_dawn: 'Gà gáy! Trời sáng.', end_starve: '{s} không đủ 5 hồn để rải lại.', end_figs: '{s} mất cả 6 tượng.',
   win: 'Bạn thắng!', lose: 'Máy thắng', draw: 'Hoà: cùng thắng!',
   sc_white: 'Hồn trắng', sc_gold: 'Hồn Quan ×10', sc_figs: 'Tượng bắt ×3', sc_total: 'Tổng',
-  buy_cta: 'Đặt cọc bộ thật – 890k', again: 'Chơi lại',
+  buy_cta: 'Đặt bộ thật – 690k · freeship COD', again: 'Chơi lại',
   buy_note: 'Bộ thật có 14 tượng pixel in 3D, mỗi tượng có phím cơ bấm kêu “tách”.',
   sp: { doi_chieu: 'Đổi chiều', tran_o: 'Trấn ô', bay_sang: 'Bay sang', them_luot: 'Thêm lượt', ganh_doi: 'Gánh đôi', giu_nha: 'Giữ nhà', guardian: 'Thần canh Quan' },
   spd: {
@@ -99,7 +99,7 @@ en: {
   end_quan: 'Both Quan pits are empty.', end_dawn: 'The rooster crows! Dawn.', end_starve: '{s} can\'t re-seed 5 souls.', end_figs: '{s} has lost all 6 figures.',
   win: 'You win!', lose: 'The computer wins', draw: 'Tie: you both win!',
   sc_white: 'White souls', sc_gold: 'Golden ×10', sc_figs: 'Figures ×3', sc_total: 'Total',
-  buy_cta: 'Pre-order the real box – 890k', again: 'Play again',
+  buy_cta: 'Order the real box – 690k · free COD shipping', again: 'Play again',
   buy_note: 'The real box has 14 3D-printed pixel figures, each with a mechanical key that clicks.',
   sp: { doi_chieu: 'Reverse', tran_o: 'Seal', bay_sang: 'Fly over', them_luot: 'Extra turn', ganh_doi: 'Double load', giu_nha: 'Guard the house', guardian: 'Quan guardian' },
   spd: {

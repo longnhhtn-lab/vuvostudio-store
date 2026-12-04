@@ -120,6 +120,7 @@ function renderBox() {
   $('#bName').textContent = b.name[L];
   $('#bList').innerHTML = G[L].box.map(([n, s]) => `<li><b>${esc(n)}</b><span>${esc(s)}</span></li>`).join('');
   $('#bPrice').textContent = vnd(b.price);
+  $('#bShip').textContent = C.priceNote?.[L] || '';
   $('#bDep').textContent = `${t('deposit')} ${Math.round(rate() * 100)}%: ${vnd(b.price * rate())}`;
 }
 function goSlide(i) { const n = COL.box.img[L].length; slide = (i + n) % n; const s = $('#slides'); s.scrollTo({ left: s.clientWidth * slide, behavior: 'smooth' }) }
