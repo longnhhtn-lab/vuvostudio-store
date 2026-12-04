@@ -1,10 +1,16 @@
 /**
- * VuVo Studio · nhận đơn từ web về Google Sheets + gửi mail báo đơn.
+ * VuVo Studio · nhận đơn từ web về Google Sheets + mail báo đơn cho shop + mail xác nhận cho khách.
  * Cách dùng: xem tools/HUONG_DAN_GOOGLE_SHEET.md
  */
-const EMAIL = 'longnh.htn@gmail.com';      // nơi nhận mail báo đơn
+const EMAIL = 'longnh.htn@gmail.com';        // nơi nhận mail báo đơn (shop)
 const SHEET = 'Don hang';                    // tên tab trong Google Sheet
-const HEAD = ['Thời gian', 'Mã đơn', 'Trạng thái', 'Tên', 'Điện thoại', 'Địa chỉ', 'Ghi chú', 'Sản phẩm', 'Tổng (đ)', 'Cọc (đ)', 'Còn lại COD (đ)', 'Khách báo đã chuyển lúc', 'Ngôn ngữ', 'Đã xác nhận cọc', 'Đã giao'];
+const SHOP = {
+  bank: 'Techcombank', acc: '19032152828888', holder: 'NGUYEN HAI LONG', zalo: '0904 511 988',
+  store: 'Soular Coffee, số 19 ngõ 173/75 Hoàng Hoa Thám, Ba Đình, Hà Nội (đối diện nhà sinh hoạt cộng đồng phường Ngọc Hà; đi từ ngõ 279 Đội Cấn thẳng vào)'
+};
+const HEAD = ['Thời gian', 'Mã đơn', 'Trạng thái', 'Tên', 'Điện thoại', 'Email', 'Địa chỉ', 'Ghi chú', 'Sản phẩm', 'Tổng (đ)', 'Cọc (đ)', 'Còn lại COD (đ)',
+              'Khách báo đã chuyển lúc', 'Ngôn ngữ', 'Đã xác nhận cọc', 'Đã giao', 'Đã gửi mail xác nhận cọc'];
+const C = { status: 3, name: 4, email: 6, addr: 7, items: 9, tot: 10, dep: 11, rest: 12, paidAt: 13, lang: 14, ok: 15, shipped: 16, mailed: 17 };
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -13,37 +19,82 @@ function sheet_() {
     sh = ss.insertSheet(SHEET);
     sh.appendRow(HEAD); sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, HEAD.length).setFontWeight('bold').setBackground('#0d1f29').setFontColor('#f5c828');
-    sh.getRange('I:K').setNumberFormat('#,##0');
+    sh.getRange('J:L').setNumberFormat('#,##0');
   }
   return sh;
 }
+const vnd = n => Number(n).toLocaleString('vi-VN') + 'đ';
 
+/* ---------------- mail cho khách ---------------- */
+function mailCustomer_(kind, o) {
+  if (!o.email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email)) return false;
+  const en = o.lang === 'en'; let subject, body;
+  if (kind === 'moi') {
+    subject = en ? `VuVo Studio – order ${o.code} received` : `VuVo Studio – Đã nhận đơn ${o.code}`;
+    body = en
+      ? `Hi ${o.name},\n\nThanks for your order. Here is a summary:\n\n${o.summary}\n\nTo hold your box, please transfer the deposit:\n- Bank: ${SHOP.bank}\n- Account: ${SHOP.acc}\n- Name: ${SHOP.holder}\n- Amount: ${vnd(o.dep)}\n- Transfer note: ${o.code}\n\nThe rest (${vnd(o.rest)}) is paid on delivery (COD). Free shipping.\nHanoi: delivered 3 days after your deposit. Nationwide: within 7 days.\nYou can also pick it up at ${SHOP.store}.\n\nQuestions? Zalo ${SHOP.zalo} or just reply to this email.\n\nVuVo Studio`
+      : `Chào ${o.name},\n\nCảm ơn bạn đã đặt hàng. Tóm tắt đơn:\n\n${o.summary}\n\nĐể giữ suất, bạn chuyển khoản tiền cọc:\n- Ngân hàng: ${SHOP.bank}\n- Số tài khoản: ${SHOP.acc}\n- Chủ tài khoản: ${SHOP.holder}\n- Số tiền: ${vnd(o.dep)}\n- Nội dung: ${o.code}\n\nPhần còn lại (${vnd(o.rest)}) trả khi nhận hàng (COD), freeship.\nHà Nội: nhận hàng sau 3 ngày kể từ khi đặt cọc. Toàn quốc: trong vòng 7 ngày.\nBạn cũng có thể mua trực tiếp tại ${SHOP.store}.\n\nCần hỗ trợ: Zalo ${SHOP.zalo} hoặc trả lời mail này.\n\nVuVo Studio`;
+  } else if (kind === 'da_chuyen') {
+    subject = en ? `VuVo Studio – deposit notice for ${o.code} received` : `VuVo Studio – Đã nhận báo chuyển cọc đơn ${o.code}`;
+    body = en
+      ? `Hi ${o.name},\n\nWe got your note that the deposit for order ${o.code} has been sent. We will match it with our bank statement and email you a confirmation, usually within 24 hours.\n\nZalo: ${SHOP.zalo}\nVuVo Studio`
+      : `Chào ${o.name},\n\nShop đã nhận được thông báo bạn chuyển cọc cho đơn ${o.code}. Shop sẽ đối chiếu với sao kê và gửi mail xác nhận cho bạn, thường trong vòng 24 giờ.\n\nZalo: ${SHOP.zalo}\nVuVo Studio`;
+  } else {   // 'xac_nhan': shop ticked "Đã xác nhận cọc"
+    subject = en ? `VuVo Studio – deposit confirmed for ${o.code}` : `VuVo Studio – Xác nhận đã nhận cọc đơn ${o.code}`;
+    body = en
+      ? `Hi ${o.name},\n\nWe have received your deposit of ${vnd(o.dep)} for order ${o.code}. Thank you!\n\nItems: ${o.items}\nDelivery address: ${o.addr}\nHanoi: delivered within 3 days. Nationwide: within 7 days.\nPay the rest on delivery: ${vnd(o.rest)} (free shipping).\n\nZalo: ${SHOP.zalo}\nVuVo Studio`
+      : `Chào ${o.name},\n\nShop đã nhận được tiền cọc ${vnd(o.dep)} cho đơn ${o.code}. Cảm ơn bạn!\n\nSản phẩm: ${o.items}\nĐịa chỉ nhận: ${o.addr}\nHà Nội: giao trong vòng 3 ngày. Toàn quốc: trong vòng 7 ngày.\nKhi nhận hàng bạn trả nốt ${vnd(o.rest)} (freeship).\n\nZalo: ${SHOP.zalo}\nVuVo Studio`;
+  }
+  MailApp.sendEmail({ to: o.email, subject, body, name: 'VuVo Studio', replyTo: EMAIL });
+  return true;
+}
+
+/* ---------------- nhận đơn từ web ---------------- */
 function doPost(e) {
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
-    const d = JSON.parse(e.postData.contents);
-    if (!/^VUVO[A-Z0-9]{3,10}$/.test(d.code || '') || !/^(\+?84|0)\d{8,10}$/.test((d.buyer || {}).phone || '')) return out_('bad');
+    const d = JSON.parse(e.postData.contents), b = d.buyer || {};
+    if (!/^VUVO[A-Z0-9]{3,10}$/.test(d.code || '') || !/^(\+?84|0)\d{8,10}$/.test(b.phone || '')) return out_('bad');
     const sh = sheet_(), now = new Date();
     const codes = sh.getRange(2, 2, Math.max(sh.getLastRow() - 1, 1), 1).getValues().map(r => r[0]);
     const row = codes.indexOf(d.code);
     const items = (d.items || []).map(i => `${i.name} × ${i.qty}`).join('\n');
     const status = d.status === 'da_chuyen' ? 'Khách báo đã chuyển cọc' : 'Mới, chờ cọc';
     if (row < 0) {
-      sh.appendRow([now, d.code, status, d.buyer.name, "'" + d.buyer.phone, d.buyer.addr, d.buyer.note || '', items, d.tot, d.dep, d.tot - d.dep,
-                    d.status === 'da_chuyen' ? now : '', d.lang || 'vi', false, false]);
-      sh.getRange(sh.getLastRow(), 14, 1, 2).insertCheckboxes();
+      sh.appendRow([now, d.code, status, b.name, "'" + b.phone, b.email || '', b.addr, b.note || '', items, d.tot, d.dep, d.tot - d.dep,
+                    d.status === 'da_chuyen' ? now : '', d.lang || 'vi', false, false, '']);
+      sh.getRange(sh.getLastRow(), C.ok, 1, 2).insertCheckboxes();
     } else {
-      sh.getRange(row + 2, 3).setValue(status);
-      if (d.status === 'da_chuyen') sh.getRange(row + 2, 12).setValue(now);
+      sh.getRange(row + 2, C.status).setValue(status);
+      if (d.status === 'da_chuyen') sh.getRange(row + 2, C.paidAt).setValue(now);
     }
-    const subj = (d.status === 'da_chuyen' ? '[VuVo] Khách báo ĐÃ CHUYỂN CỌC ' : '[VuVo] Đơn mới ') + d.code + ' · ' + d.buyer.name + ' · ' + Number(d.tot).toLocaleString('vi-VN') + 'đ';
+    const subj = (d.status === 'da_chuyen' ? '[VuVo] Khách báo ĐÃ CHUYỂN CỌC ' : '[VuVo] Đơn mới ') + d.code + ' · ' + b.name + ' · ' + vnd(d.tot);
     MailApp.sendEmail(EMAIL, subj, d.summary + '\n\nGoogle Sheet: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+    mailCustomer_(d.status === 'da_chuyen' ? 'da_chuyen' : 'moi', { code: d.code, name: b.name, email: b.email, lang: d.lang, summary: d.summary, dep: d.dep, rest: d.tot - d.dep, items, addr: b.addr });
     return out_('ok');
   } finally { lock.releaseLock(); }
 }
+
+/* ---------------- shop tick "Đã xác nhận cọc" → mail xác nhận cho khách ---------------- */
+function onEditConfirm(e) {
+  const r = e.range, sh = r.getSheet();
+  if (sh.getName() !== SHEET || r.getColumn() !== C.ok || r.getRow() < 2 || r.getValue() !== true) return;
+  const v = sh.getRange(r.getRow(), 1, 1, HEAD.length).getValues()[0];
+  if (v[C.mailed - 1]) return;                         // đã gửi rồi
+  const sent = mailCustomer_('xac_nhan', { code: v[1], name: v[C.name - 1], email: v[C.email - 1], lang: v[C.lang - 1], dep: v[C.dep - 1], rest: v[C.rest - 1], items: String(v[C.items - 1]).replace(/\n/g, ', '), addr: v[C.addr - 1] });
+  sh.getRange(r.getRow(), C.status).setValue('Đã xác nhận cọc');
+  sh.getRange(r.getRow(), C.mailed).setValue(sent ? new Date() : 'Khách không có email');
+}
+
 function doGet() { return out_('VuVo order endpoint is running'); }
 function out_(s) { return ContentService.createTextOutput(s); }
-/** Chạy hàm này 1 lần trong trình soạn script để cấp quyền và tạo tab "Don hang". */
-function setup() { sheet_(); MailApp.sendEmail(EMAIL, '[VuVo] Đã nối web với Google Sheet', 'Từ giờ mỗi đơn đặt trên web sẽ về sheet này và báo mail.'); }
+/** Chạy 1 lần: cấp quyền, tạo tab "Don hang" và cài trigger gửi mail xác nhận khi tick ô "Đã xác nhận cọc". */
+function setup() {
+  sheet_();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'onEditConfirm').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('onEditConfirm').forSpreadsheet(ss).onEdit().create();
+  MailApp.sendEmail(EMAIL, '[VuVo] Đã nối web với Google Sheet', 'Từ giờ mỗi đơn đặt trên web sẽ về sheet này, báo mail cho shop và gửi mail xác nhận cho khách (nếu khách để lại email).');
+}
 /** Xoá tab "Don hang" và tạo lại sạch (chỉ dùng khi cần làm lại từ đầu). */
 function resetSheet() { const ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(SHEET); if (sh) ss.deleteSheet(sh); sheet_(); }

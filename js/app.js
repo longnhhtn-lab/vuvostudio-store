@@ -18,7 +18,7 @@ const UI = {
     add: 'Thêm', added: 'Đã thêm', addCart: 'Thêm vào giỏ', duo: 'Cặp đối thủ', duoT: 'Tượng + đối thủ của nó, giá cặp', rival: 'Đối thủ',
     assembled: 'Tượng hoàn thiện', clicker: 'Bên trong: phím bấm', saveV: 'Tiết kiệm', items: 'tượng',
     cart: 'Giỏ hàng', empty: 'Giỏ đang trống. Chọn bộ hộp hoặc một tượng bạn thích.', total: 'Tổng đơn', deposit: 'Cọc', rest: 'Còn lại khi giao',
-    checkout: 'Đặt cọc', name: 'Họ tên', phone: 'Số điện thoại', addr: 'Địa chỉ nhận hàng', note: 'Ghi chú (tuỳ chọn)',
+    checkout: 'Đặt cọc', name: 'Họ tên', phone: 'Số điện thoại', email: 'Email (để nhận xác nhận đơn)', errEmail: 'Email chưa đúng.', addr: 'Địa chỉ nhận hàng', note: 'Ghi chú (tuỳ chọn)',
     next: 'Tiếp tục: lấy mã QR', back: 'Quay lại', errName: 'Nhập họ tên.', errPhone: 'Số điện thoại chưa đúng.', errAddr: 'Nhập địa chỉ nhận hàng.',
     payH: 'Quét QR để chuyển cọc', bank: 'Ngân hàng', acc: 'Số tài khoản', holder: 'Chủ tài khoản', amount: 'Số tiền cọc', content: 'Nội dung', copy: 'Chép', copied: 'Đã chép',
     payTip: 'Mở app ngân hàng, chọn Quét QR. Số tiền và nội dung đã điền sẵn, giữ nguyên nội dung để shop nhận ra đơn của bạn.',
@@ -37,7 +37,7 @@ const UI = {
     add: 'Add', added: 'Added', addCart: 'Add to cart', duo: 'Rival pair', duoT: 'A figure and its rival, pair price', rival: 'Rival',
     assembled: 'Finished figure', clicker: 'Inside: the click key', saveV: 'Save', items: 'figures',
     cart: 'Cart', empty: 'Your cart is empty. Pick the boxed set or a figure you like.', total: 'Order total', deposit: 'Deposit', rest: 'Balance on delivery',
-    checkout: 'Pay deposit', name: 'Full name', phone: 'Phone number', addr: 'Shipping address', note: 'Note (optional)',
+    checkout: 'Pay deposit', name: 'Full name', phone: 'Phone number', email: 'Email (for your order confirmation)', errEmail: 'Check the email address.', addr: 'Shipping address', note: 'Note (optional)',
     next: 'Continue: get QR code', back: 'Back', errName: 'Enter your name.', errPhone: 'Check the phone number.', errAddr: 'Enter a shipping address.',
     payH: 'Scan the QR to pay the deposit', bank: 'Bank', acc: 'Account number', holder: 'Account holder', amount: 'Deposit amount', content: 'Transfer note', copy: 'Copy', copied: 'Copied',
     payTip: 'Open your banking app and choose Scan QR. Amount and note are filled in; keep the note so we can match your order.',
@@ -158,20 +158,21 @@ function openFig(id) {
 }
 
 /* ---------- checkout ---------- */
-let buyer = store.get('vv_buyer', { name: '', phone: '', addr: '', note: '' }), orderCode = '';
+let buyer = Object.assign({ name: '', phone: '', email: '', addr: '', note: '' }, store.get('vv_buyer', {})), orderCode = '';
 function stepInfo() {
   const { tot, dep } = totals();
   modal(`<h2>${esc(t('checkout'))}</h2><div class="pay"><form class="form" id="f" novalidate style="width:min(440px,100%)">
     <label>${esc(t('name'))}<input id="fn" autocomplete="name" value="${esc(buyer.name)}"></label>
     <label>${esc(t('phone'))}<input id="fp" type="tel" inputmode="tel" autocomplete="tel" value="${esc(buyer.phone)}"></label>
+    <label>${esc(t('email'))}<input id="fe" type="email" inputmode="email" autocomplete="email" value="${esc(buyer.email || '')}"></label>
     <label>${esc(t('addr'))}<textarea id="fa" autocomplete="street-address">${esc(buyer.addr)}</textarea></label>
     <label>${esc(t('note'))}<input id="fo" value="${esc(buyer.note)}"></label><div class="err" id="ferr"></div>
     <button class="btn gold" type="submit">${esc(t('next'))}</button></form>
     <dl class="kv" style="min-width:240px">${Object.keys(cart).filter(product).map(id => `<div><dt>${esc(product(id).name)} × ${cart[id]}</dt><dd>${vnd(product(id).price * cart[id])}</dd></div>`).join('')}
     <div><dt>${esc(t('total'))}</dt><dd>${vnd(tot)}</dd></div><div><dt>${esc(t('deposit'))}</dt><dd style="color:var(--jade)">${vnd(dep)}</dd></div></dl></div>`);
   $('#f').addEventListener('submit', e => {
-    e.preventDefault(); buyer = { name: $('#fn').value.trim(), phone: $('#fp').value.replace(/[^\d+]/g, ''), addr: $('#fa').value.trim(), note: $('#fo').value.trim() };
-    const er = !buyer.name ? t('errName') : !/^(\+?84|0)\d{8,10}$/.test(buyer.phone) ? t('errPhone') : !buyer.addr ? t('errAddr') : '';
+    e.preventDefault(); buyer = { name: $('#fn').value.trim(), phone: $('#fp').value.replace(/[^\d+]/g, ''), email: $('#fe').value.trim(), addr: $('#fa').value.trim(), note: $('#fo').value.trim() };
+    const er = !buyer.name ? t('errName') : !/^(\+?84|0)\d{8,10}$/.test(buyer.phone) ? t('errPhone') : (buyer.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(buyer.email)) ? t('errEmail') : !buyer.addr ? t('errAddr') : '';
     $('#ferr').textContent = er; if (er) return; store.set('vv_buyer', buyer);
     orderCode = (C.orderPrefix || 'VUVO') + Date.now().toString(36).toUpperCase().slice(-6); stepPay();
   });
@@ -202,7 +203,7 @@ function stepPay() {
 function summary() {
   const { tot, dep } = totals();
   return [`${t('order')}: ${orderCode}`, ...Object.keys(cart).filter(product).map(id => `- ${product(id).name} × ${cart[id]}: ${vnd(product(id).price * cart[id])}`),
-    `${t('total')}: ${vnd(tot)}`, `${t('deposit')}: ${vnd(dep)}`, `${t('name')}: ${buyer.name}`, `${t('phone')}: ${buyer.phone}`, `${t('addr')}: ${buyer.addr}`, buyer.note && `${t('note')}: ${buyer.note}`].filter(Boolean).join('\n');
+    `${t('total')}: ${vnd(tot)}`, `${t('deposit')}: ${vnd(dep)}`, `${t('name')}: ${buyer.name}`, `${t('phone')}: ${buyer.phone}`, buyer.email && `Email: ${buyer.email}`, `${t('addr')}: ${buyer.addr}`, buyer.note && `${t('note')}: ${buyer.note}`].filter(Boolean).join('\n');
 }
 function stepDone() {
   const s = summary();

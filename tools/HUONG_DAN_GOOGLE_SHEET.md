@@ -9,4 +9,4 @@
    → **Triển khai** → chép **URL ứng dụng web** (dạng `https://script.google.com/macros/s/.../exec`).
 5. Gửi URL đó cho Claude (hoặc tự dán vào `config.js`, dòng `sheetEndpoint: ''`) rồi đẩy web lên lại.
 
-Mỗi đơn sẽ ghi 2 lần: lúc khách tới bước quét QR (**Mới, chờ cọc**) và lúc khách bấm **Tôi đã chuyển khoản** (**Khách báo đã chuyển cọc**). Hai cột cuối là ô tick để bạn đánh dấu **Đã xác nhận cọc** và **Đã giao**.
+Mỗi đơn sẽ ghi 2 lần: lúc khách tới bước quét QR (**Mới, chờ cọc**) và lúc khách bấm **Tôi đã chuyển khoản** (**Khách báo đã chuyển cọc**). Tick ô **Đã xác nhận cọc** là script tự gửi mail xác nhận cho khách (nếu khách để lại email); ô **Đã giao** để bạn theo dõi.
