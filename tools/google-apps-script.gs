@@ -32,8 +32,8 @@ function mailCustomer_(kind, o) {
   if (kind === 'moi') {
     subject = en ? `VuVo Studio – order ${o.code} received` : `VuVo Studio – Đã nhận đơn ${o.code}`;
     body = en
-      ? `Hi ${o.name},\n\nThanks for your order. Here is a summary:\n\n${o.summary}\n\nTo hold your box, please transfer the deposit:\n- Bank: ${SHOP.bank}\n- Account: ${SHOP.acc}\n- Name: ${SHOP.holder}\n- Amount: ${vnd(o.dep)}\n- Transfer note: ${o.code}\n\nThe rest (${vnd(o.rest)}) is paid on delivery (COD). Free shipping.\nHanoi: delivered 3 days after your deposit. Nationwide: within 7 days.\nYou can also pick it up at ${SHOP.store}.\n\nQuestions? Zalo ${SHOP.zalo} or just reply to this email.\n\nVuVo Studio`
-      : `Chào ${o.name},\n\nCảm ơn bạn đã đặt hàng. Tóm tắt đơn:\n\n${o.summary}\n\nĐể giữ suất, bạn chuyển khoản tiền cọc:\n- Ngân hàng: ${SHOP.bank}\n- Số tài khoản: ${SHOP.acc}\n- Chủ tài khoản: ${SHOP.holder}\n- Số tiền: ${vnd(o.dep)}\n- Nội dung: ${o.code}\n\nPhần còn lại (${vnd(o.rest)}) trả khi nhận hàng (COD), freeship.\nHà Nội: nhận hàng sau 3 ngày kể từ khi đặt cọc. Toàn quốc: trong vòng 7 ngày.\nBạn cũng có thể mua trực tiếp tại ${SHOP.store}.\n\nCần hỗ trợ: Zalo ${SHOP.zalo} hoặc trả lời mail này.\n\nVuVo Studio`;
+      ? `Hi ${o.name},\n\nThanks for your order. Here is a summary:\n\n${o.summary}\n\nTo hold your box, please transfer the deposit:\n- Bank: ${SHOP.bank}\n- Account: ${SHOP.acc}\n- Name: ${SHOP.holder}\n- Amount: ${vnd(o.dep)}\n- Transfer note: ${o.code}\n\nThe rest (${vnd(o.rest)}) is paid on delivery (COD). COD shipping 30k, free from 500k.\nHanoi: delivered 3 days after your deposit. Nationwide: within 7 days.\nYou can also pick it up at ${SHOP.store}.\n\nQuestions? Zalo ${SHOP.zalo} or just reply to this email.\n\nVuVo Studio`
+      : `Chào ${o.name},\n\nCảm ơn bạn đã đặt hàng. Tóm tắt đơn:\n\n${o.summary}\n\nĐể giữ suất, bạn chuyển khoản tiền cọc:\n- Ngân hàng: ${SHOP.bank}\n- Số tài khoản: ${SHOP.acc}\n- Chủ tài khoản: ${SHOP.holder}\n- Số tiền: ${vnd(o.dep)}\n- Nội dung: ${o.code}\n\nPhần còn lại (${vnd(o.rest)}) trả khi nhận hàng (COD). Phí ship 30k, freeship đơn từ 500k.\nHà Nội: nhận hàng sau 3 ngày kể từ khi đặt cọc. Toàn quốc: trong vòng 7 ngày.\nBạn cũng có thể mua trực tiếp tại ${SHOP.store}.\n\nCần hỗ trợ: Zalo ${SHOP.zalo} hoặc trả lời mail này.\n\nVuVo Studio`;
   } else if (kind === 'da_chuyen') {
     subject = en ? `VuVo Studio – deposit notice for ${o.code} received` : `VuVo Studio – Đã nhận báo chuyển cọc đơn ${o.code}`;
     body = en
@@ -42,8 +42,8 @@ function mailCustomer_(kind, o) {
   } else {   // 'xac_nhan': shop ticked "Đã xác nhận cọc"
     subject = en ? `VuVo Studio – deposit confirmed for ${o.code}` : `VuVo Studio – Xác nhận đã nhận cọc đơn ${o.code}`;
     body = en
-      ? `Hi ${o.name},\n\nWe have received your deposit of ${vnd(o.dep)} for order ${o.code}. Thank you!\n\nItems: ${o.items}\nDelivery address: ${o.addr}\nHanoi: delivered within 3 days. Nationwide: within 7 days.\nPay the rest on delivery: ${vnd(o.rest)} (free shipping).\n\nZalo: ${SHOP.zalo}\nVuVo Studio`
-      : `Chào ${o.name},\n\nShop đã nhận được tiền cọc ${vnd(o.dep)} cho đơn ${o.code}. Cảm ơn bạn!\n\nSản phẩm: ${o.items}\nĐịa chỉ nhận: ${o.addr}\nHà Nội: giao trong vòng 3 ngày. Toàn quốc: trong vòng 7 ngày.\nKhi nhận hàng bạn trả nốt ${vnd(o.rest)} (freeship).\n\nZalo: ${SHOP.zalo}\nVuVo Studio`;
+      ? `Hi ${o.name},\n\nWe have received your deposit of ${vnd(o.dep)} for order ${o.code}. Thank you!\n\nItems: ${o.items}\nDelivery address: ${o.addr}\nHanoi: delivered within 3 days. Nationwide: within 7 days.\nPay the rest on delivery: ${vnd(o.rest)}.\n\nZalo: ${SHOP.zalo}\nVuVo Studio`
+      : `Chào ${o.name},\n\nShop đã nhận được tiền cọc ${vnd(o.dep)} cho đơn ${o.code}. Cảm ơn bạn!\n\nSản phẩm: ${o.items}\nĐịa chỉ nhận: ${o.addr}\nHà Nội: giao trong vòng 3 ngày. Toàn quốc: trong vòng 7 ngày.\nKhi nhận hàng bạn trả nốt ${vnd(o.rest)} (đã gồm phí ship nếu có).\n\nZalo: ${SHOP.zalo}\nVuVo Studio`;
   }
   MailApp.sendEmail({ to: o.email, subject, body, name: 'VuVo Studio', replyTo: EMAIL });
   return true;

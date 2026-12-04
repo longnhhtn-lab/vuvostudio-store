@@ -248,3 +248,5 @@ details p{margin:0 0 14px;color:var(--mute)}
 .zoom button{position:absolute;top:14px;right:18px;font-size:22px;background:none;border:0;color:#fff;cursor:pointer}
 @media (max-width:760px){.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw}.gt.wide{grid-column:span 2}}
 @media (prefers-reduced-motion:reduce){.gt img{transition:none}}
+
+.dsum .ln.hint span{font-size:12.5px;color:var(--gold)}

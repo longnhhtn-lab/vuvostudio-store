@@ -17,7 +17,7 @@ const UI = {
     tabs: { all: 'Tất cả', h: 'Phe Người', g: 'Phe Ma', q: 'Thần canh Quan' }, side: { h: 'Người', g: 'Ma', q: 'Thần' },
     add: 'Thêm', added: 'Đã thêm', addCart: 'Thêm vào giỏ', duo: 'Cặp đối thủ', duoT: 'Tượng + đối thủ của nó, giá cặp', rival: 'Đối thủ',
     assembled: 'Tượng hoàn thiện', clicker: 'Bên trong: phím bấm', saveV: 'Tiết kiệm', items: 'tượng',
-    cart: 'Giỏ hàng', empty: 'Giỏ đang trống. Chọn bộ hộp hoặc một tượng bạn thích.', total: 'Tổng đơn', deposit: 'Cọc', rest: 'Còn lại khi giao',
+    cart: 'Giỏ hàng', empty: 'Giỏ đang trống. Chọn bộ hộp hoặc một tượng bạn thích.', total: 'Tổng đơn', sub: 'Tiền hàng', ship: 'Phí ship COD', shipFree: 'Miễn phí', shipHint: 'Mua thêm {x} để được freeship', deposit: 'Cọc', rest: 'Còn lại khi giao',
     checkout: 'Đặt cọc', name: 'Họ tên', phone: 'Số điện thoại', email: 'Email (để nhận xác nhận đơn)', errEmail: 'Email chưa đúng.', addr: 'Địa chỉ nhận hàng', note: 'Ghi chú (tuỳ chọn)',
     next: 'Tiếp tục: lấy mã QR', back: 'Quay lại', errName: 'Nhập họ tên.', errPhone: 'Số điện thoại chưa đúng.', errAddr: 'Nhập địa chỉ nhận hàng.',
     payH: 'Quét QR để chuyển cọc', bank: 'Ngân hàng', acc: 'Số tài khoản', holder: 'Chủ tài khoản', amount: 'Số tiền cọc', content: 'Nội dung', copy: 'Chép', copied: 'Đã chép',
@@ -36,7 +36,7 @@ const UI = {
     tabs: { all: 'All', h: 'Humans', g: 'Ghosts', q: 'Guardians' }, side: { h: 'Human', g: 'Ghost', q: 'Guardian' },
     add: 'Add', added: 'Added', addCart: 'Add to cart', duo: 'Rival pair', duoT: 'A figure and its rival, pair price', rival: 'Rival',
     assembled: 'Finished figure', clicker: 'Inside: the click key', saveV: 'Save', items: 'figures',
-    cart: 'Cart', empty: 'Your cart is empty. Pick the boxed set or a figure you like.', total: 'Order total', deposit: 'Deposit', rest: 'Balance on delivery',
+    cart: 'Cart', empty: 'Your cart is empty. Pick the boxed set or a figure you like.', total: 'Order total', sub: 'Items', ship: 'COD shipping', shipFree: 'Free', shipHint: 'Add {x} more for free shipping', deposit: 'Deposit', rest: 'Balance on delivery',
     checkout: 'Pay deposit', name: 'Full name', phone: 'Phone number', email: 'Email (for your order confirmation)', errEmail: 'Check the email address.', addr: 'Shipping address', note: 'Note (optional)',
     next: 'Continue: get QR code', back: 'Back', errName: 'Enter your name.', errPhone: 'Check the phone number.', errAddr: 'Enter a shipping address.',
     payH: 'Scan the QR to pay the deposit', bank: 'Bank', acc: 'Account number', holder: 'Account holder', amount: 'Deposit amount', content: 'Transfer note', copy: 'Copy', copied: 'Copied',
@@ -131,14 +131,22 @@ function goSlide(i) { const n = COL.box.img[L].length; slide = (i + n) % n; cons
 /* ---------- cart ---------- */
 function save() { store.set('vv_cart', cart); renderCartCount() }
 function add(id) { cart[id] = (cart[id] || 0) + 1; save(); renderGrid(); renderBundles(); const b = $('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); toast(`${t('added')}: ${product(id).name}`) }
-function totals() { const tot = Object.entries(cart).reduce((s, [id, q]) => s + (product(id)?.price || 0) * q, 0); const dep = Math.round(tot * rate() / 1000) * 1000; return { tot, dep } }
+function totals() {
+  const sub = Object.entries(cart).reduce((s, [id, q]) => s + (product(id)?.price || 0) * q, 0);
+  const free = C.freeShipFrom || 500000, ship = sub && sub < free ? (C.shipFee || 30000) : 0;
+  const dep = Math.round(sub * rate() / 1000) * 1000;
+  return { sub, ship, tot: sub + ship, dep };
+}
+const shipRows = (cls = 'ln') => { const { sub, ship } = totals(), free = C.freeShipFrom || 500000;
+  return `<div class="${cls}"><span>${esc(t('sub'))}</span><span>${vnd(sub)}</span></div><div class="${cls}"><span>${esc(t('ship'))}</span><span>${ship ? vnd(ship) : esc(t('shipFree'))}</span></div>` +
+    (ship ? `<div class="${cls} hint"><span>${esc(t('shipHint').replace('{x}', vnd(free - sub)))}</span></div>` : '') };
 function renderCartCount() { $('#cartN').textContent = Object.values(cart).reduce((a, b) => a + b, 0) }
 function openDrawer() {
   const { tot, dep } = totals(), ids = Object.keys(cart).filter(id => product(id));
   $('#drawer').innerHTML = `<div class="dh"><h3>${esc(t('cart'))}</h3><button class="x" data-close aria-label="${esc(t('close'))}">✕</button></div>
     <div class="items">${ids.length ? ids.map(id => { const p = product(id); return `<div class="it"><img src="${p.img}" alt=""><div><div class="t">${esc(p.name)}</div><div class="p">${vnd(p.price)}</div></div>
       <div class="qty"><button data-q="${id}" data-d="-1" aria-label="-">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="+">+</button></div></div>` }).join('') : `<p class="empty">${esc(t('empty'))}</p>`}</div>
-    <div class="dsum"><div class="ln"><span>${esc(t('total'))}</span><b>${vnd(tot)}</b></div><div class="ln dp"><span>${esc(t('deposit'))} ${Math.round(rate() * 100)}%</span><span>${vnd(dep)}</span></div>
+    <div class="dsum">${ids.length ? shipRows() : ''}<div class="ln"><span>${esc(t('total'))}</span><b>${vnd(tot)}</b></div><div class="ln dp"><span>${esc(t('deposit'))} ${Math.round(rate() * 100)}%</span><span>${vnd(dep)}</span></div>
       <button class="btn gold" data-checkout ${ids.length ? '' : 'disabled'}>${esc(t('checkout'))} · ${vnd(dep)}</button></div>`;
   $('#drawer').hidden = false; $('#scrim').hidden = false;
 }
@@ -169,7 +177,7 @@ function stepInfo() {
     <label>${esc(t('note'))}<input id="fo" value="${esc(buyer.note)}"></label><div class="err" id="ferr"></div>
     <button class="btn gold" type="submit">${esc(t('next'))}</button></form>
     <dl class="kv" style="min-width:240px">${Object.keys(cart).filter(product).map(id => `<div><dt>${esc(product(id).name)} × ${cart[id]}</dt><dd>${vnd(product(id).price * cart[id])}</dd></div>`).join('')}
-    <div><dt>${esc(t('total'))}</dt><dd>${vnd(tot)}</dd></div><div><dt>${esc(t('deposit'))}</dt><dd style="color:var(--jade)">${vnd(dep)}</dd></div></dl></div>`);
+    <div><dt>${esc(t('ship'))}</dt><dd>${totals().ship ? vnd(totals().ship) : esc(t('shipFree'))}</dd></div><div><dt>${esc(t('total'))}</dt><dd>${vnd(tot)}</dd></div><div><dt>${esc(t('deposit'))}</dt><dd style="color:var(--jade)">${vnd(dep)}</dd></div></dl></div>`);
   $('#f').addEventListener('submit', e => {
     e.preventDefault(); buyer = { name: $('#fn').value.trim(), phone: $('#fp').value.replace(/[^\d+]/g, ''), email: $('#fe').value.trim(), addr: $('#fa').value.trim(), note: $('#fo').value.trim() };
     const er = !buyer.name ? t('errName') : !/^(\+?84|0)\d{8,10}$/.test(buyer.phone) ? t('errPhone') : (buyer.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(buyer.email)) ? t('errEmail') : !buyer.addr ? t('errAddr') : '';
@@ -203,7 +211,7 @@ function stepPay() {
 function summary() {
   const { tot, dep } = totals();
   return [`${t('order')}: ${orderCode}`, ...Object.keys(cart).filter(product).map(id => `- ${product(id).name} × ${cart[id]}: ${vnd(product(id).price * cart[id])}`),
-    `${t('total')}: ${vnd(tot)}`, `${t('deposit')}: ${vnd(dep)}`, `${t('name')}: ${buyer.name}`, `${t('phone')}: ${buyer.phone}`, buyer.email && `Email: ${buyer.email}`, `${t('addr')}: ${buyer.addr}`, buyer.note && `${t('note')}: ${buyer.note}`].filter(Boolean).join('\n');
+    `${t('ship')}: ${totals().ship ? vnd(totals().ship) : t('shipFree')}`, `${t('total')}: ${vnd(tot)}`, `${t('deposit')}: ${vnd(dep)}`, `${t('name')}: ${buyer.name}`, `${t('phone')}: ${buyer.phone}`, buyer.email && `Email: ${buyer.email}`, `${t('addr')}: ${buyer.addr}`, buyer.note && `${t('note')}: ${buyer.note}`].filter(Boolean).join('\n');
 }
 function stepDone() {
   const s = summary();
