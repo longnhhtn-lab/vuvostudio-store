@@ -220,3 +220,15 @@ details p{margin:0 0 14px;color:var(--mute)}
 
 .ship{color:#ffe27a;font-weight:700;font-size:14px;margin:2px 0}
 .ship:empty{display:none}
+
+/* where to buy */
+.wbuy .buyg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.wbuy .bcard{background:rgba(10,24,32,.6);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.wbuy .bcard h3{margin:0 0 4px;font-size:18px;color:var(--gold)}
+.wbuy .bcard p{margin:0;color:var(--mute)}
+.wbuy .bcard ul{margin:0;padding-left:18px;color:var(--mute)}
+.wbuy .bcard li{margin:4px 0}
+.wbuy .bcard .big{font-size:26px;font-weight:800;color:var(--ink)}
+.wbuy .bcard .btn{margin-top:auto}
+@media (max-width:760px){.wbuy .buyg{grid-template-columns:1fr}}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}

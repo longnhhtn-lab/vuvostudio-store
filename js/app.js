@@ -6,7 +6,7 @@ const rich = s => esc(s).replace(/&lt;(\/?)(b|i)&gt;/g, '<$1$2>');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
 
 const UI = {
-  vi: { nStory: 'Câu chuyện', nPlay: 'Cách chơi', nFig: 'Nhân vật', nBox: 'Bộ hộp', nFaq: 'Hỏi đáp', nTry: 'Chơi thử', ctaTry: 'Chơi thử miễn phí', tryH: 'Chơi thử ngay trên trình duyệt', tryP: 'Đấu với máy bằng đúng luật của bộ in: chọn phe, xếp tượng, dùng phép. Có hướng dẫn 2 phút cho người mới.', tryBtn: 'Chơi với máy', tryTut: 'Hướng dẫn 2 phút', ks: 'Phiên bản giới hạn Kickstarter',
+  vi: { nStory: 'Câu chuyện', nPlay: 'Cách chơi', nFig: 'Nhân vật', nBox: 'Bộ hộp', nFaq: 'Hỏi đáp', nBuy: 'Mua ở đâu', buyH: 'Mua ở đâu, giao khi nào', buyShop: 'Mua trực tiếp tại Hà Nội', buyMap: 'Xem bản đồ', buyShip: 'Mua online', buyZalo: 'Tư vấn qua Zalo', buyChat: 'Nhắn Zalo', nTry: 'Chơi thử', ctaTry: 'Chơi thử miễn phí', tryH: 'Chơi thử ngay trên trình duyệt', tryP: 'Đấu với máy bằng đúng luật của bộ in: chọn phe, xếp tượng, dùng phép. Có hướng dẫn 2 phút cho người mới.', tryBtn: 'Chơi với máy', tryTut: 'Hướng dẫn 2 phút', ks: 'Phiên bản giới hạn Kickstarter',
     folk: 'Mô phỏng theo một trò chơi dân gian huyền thoại. Sáu người phố cổ, sáu hồn ma, một đêm để giành lại linh hồn trước khi gà gáy.',
     ctaBox: 'Đặt cọc bộ hộp', ctaTrailer: 'Xem trailer 30 giây', playH: 'Luật chơi gói trong 15 giây',
     figH: '14 tượng clicker, mua lẻ từng nhân vật', figLead: 'Mỗi tượng là một mô hình pixel in 3D. Đế giấu một phím cơ: ấn đầu tượng xuống là nghe “tách”. Mua lẻ để sưu tầm, thay tượng hỏng, hoặc ghép cặp đối thủ.',
@@ -25,7 +25,7 @@ const UI = {
     demo: 'QR mẫu. Shop chưa điền tài khoản nhận cọc trong config.js nên chưa thể chuyển khoản.', demoWarn: 'Trang đang ở chế độ thử: chưa có tài khoản nhận cọc.',
     paid: 'Tôi đã chuyển khoản', doneH: 'Cảm ơn bạn! Đơn đã được ghi nhận', doneT: 'Gửi tóm tắt đơn dưới đây cho shop để được xác nhận nhanh. Shop sẽ liên hệ khi đối soát xong khoản cọc.',
     copyOrder: 'Chép tóm tắt đơn', zalo: 'Gửi qua Zalo', close: 'Đóng', order: 'Mã đơn', contact: 'Liên hệ', trailer: 'Trailer' },
-  en: { nStory: 'Story', nPlay: 'How to play', nFig: 'Characters', nBox: 'Boxed set', nFaq: 'FAQ', nTry: 'Play online', ctaTry: 'Play free online', tryH: 'Play it now in your browser', tryP: 'Play the computer with the same rules as the printed box: pick a side, place your figures, cast spells. A 2-minute tutorial gets you started.', tryBtn: 'Play vs computer', tryTut: '2-minute tutorial', ks: 'Limited Kickstarter Edition',
+  en: { nStory: 'Story', nPlay: 'How to play', nFig: 'Characters', nBox: 'Boxed set', nFaq: 'FAQ', nBuy: 'Where to buy', buyH: 'Where to buy, when it arrives', buyShop: 'Buy in person in Hanoi', buyMap: 'Open map', buyShip: 'Order online', buyZalo: 'Ask us on Zalo', buyChat: 'Chat on Zalo', nTry: 'Play online', ctaTry: 'Play free online', tryH: 'Play it now in your browser', tryP: 'Play the computer with the same rules as the printed box: pick a side, place your figures, cast spells. A 2-minute tutorial gets you started.', tryBtn: 'Play vs computer', tryTut: '2-minute tutorial', ks: 'Limited Kickstarter Edition',
     folk: 'Inspired by a legendary Vietnamese folk game. Six townsfolk, six ghosts, one night to win the souls back before the rooster crows.',
     ctaBox: 'Reserve the boxed set', ctaTrailer: 'Watch the 30s trailer', playH: 'The rules in 15 seconds',
     figH: '14 clicker figures, sold one by one', figLead: 'Each figure is a 3D-printed pixel model. Its base hides a mechanical key: press the head down and it clicks. Collect them, replace a broken one, or pair up rivals.',
@@ -87,6 +87,9 @@ function renderStatic() {
   $('#fList').innerHTML = g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${rich(a)}</p></details>`).join('');
   $('#upcoming').innerHTML = D.upcoming.map(u => `<li>${esc(u.name[L])}<span>${esc(t('soon'))}</span></li>`).join('');
   const c = [C.zalo && `Zalo ${C.zalo}`, C.email, C.facebook && `<a href="${esc(C.facebook)}">Facebook</a>`].filter(Boolean);
+  if (C.shop) { $('#shopName').textContent = C.shop.name; $('#shopAddr').textContent = C.shop.addr[L]; $('#shopMap').href = C.shop.map; }
+  if (C.delivery) $('#shipList').innerHTML = C.delivery[L].map(x => `<li>${esc(x)}</li>`).join('');
+  if (C.zalo) { $('#zaloNum').textContent = C.zalo.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3'); $('#zaloBtn').href = `https://zalo.me/${C.zalo.replace(/\D/g, '')}`; }
   $('#contact').innerHTML = c.length ? `${esc(t('contact'))}: ${c.map(x => x.startsWith('<a') ? x : esc(x)).join(' · ')}` : '';
   renderTabs(); renderGrid(); renderBundles(); renderBox(); renderCartCount();
 }
@@ -180,8 +183,13 @@ function vietqr(bin, acc, amount, note) {
     tlv('53', '704') + tlv('54', String(amount)) + tlv('58', 'VN') + tlv('62', tlv('08', note)) + '6304';
   return p + crc16(p);
 }
+function postOrder(status) {
+  if (!C.sheetEndpoint) return;
+  fetch(C.sheetEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ status, code: orderCode, lang: L, summary: summary(), buyer, items: Object.keys(cart).filter(product).map(id => ({ id, name: product(id).name, qty: cart[id], price: product(id).price })), ...totals() }) }).catch(() => {});
+}
 function stepPay() {
   const { tot, dep } = totals(), b = C.bank || {}, live = b.bin && b.account;
+  postOrder('moi');
   let qr = `<div class="demo">${esc(t('demo'))}</div>`;
   if (live && window.qrcode) { const q = qrcode(0, 'M'); q.addData(vietqr(b.bin, b.account, dep, orderCode)); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }) }
   modal(`<h2>${esc(t('payH'))}</h2>${live ? '' : `<p class="warn">${esc(t('demoWarn'))}</p>`}<div class="pay"><div class="qr">${qr}<small>VietQR · NAPAS 247</small></div><div>
@@ -198,7 +206,7 @@ function summary() {
 }
 function stepDone() {
   const s = summary();
-  if (C.sheetEndpoint) fetch(C.sheetEndpoint, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ code: orderCode, summary: s, buyer, cart, ...totals() }) }).catch(() => {});
+  postOrder('da_chuyen');
   const zl = C.zalo ? `https://zalo.me/${C.zalo.replace(/\D/g, '')}` : '';
   modal(`<h2>${esc(t('doneH'))}</h2><p class="lead">${esc(t('doneT'))}</p><div class="sum">${esc(s)}</div>
     <div class="acts"><button class="btn gold" data-copy="${esc(s)}">${esc(t('copyOrder'))}</button>${zl ? `<a class="btn line" href="${esc(zl)}" target="_blank" rel="noopener">${esc(t('zalo'))}</a>` : ''}<button class="btn line" data-close>${esc(t('close'))}</button></div>
