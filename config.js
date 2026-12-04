@@ -7,7 +7,7 @@ window.SHOP = {
   zalo: '0904511988',                    // số Zalo nhận đơn, ví dụ '0912345678'
   facebook: '',                // link fanpage
   email: 'longnh.htn@gmail.com',
-  sheetEndpoint: '',           // (tuỳ chọn) URL Google Apps Script để lưu đơn vào Google Sheets
+  sheetEndpoint: 'https://script.google.com/macros/s/AKfycbzm4cfMz-k0x3VIs0mdc_ZSe6hlqu9jtjeWvdZcB1ockag44o5SJ9yVrDSES8R4WDVTcw/exec',           // (tuỳ chọn) URL Google Apps Script để lưu đơn vào Google Sheets
   priceNote: { vi: 'Freeship COD toàn quốc.', en: 'Free nationwide shipping, cash on delivery (COD) in Vietnam.' },
   depositNote: {
     vi: 'Cọc 30% để giữ suất phiên bản giới hạn. Phần còn lại trả khi nhận hàng (COD).',
