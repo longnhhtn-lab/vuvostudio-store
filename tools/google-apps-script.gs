@@ -14,7 +14,6 @@ function sheet_() {
     sh.appendRow(HEAD); sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, HEAD.length).setFontWeight('bold').setBackground('#0d1f29').setFontColor('#f5c828');
     sh.getRange('I:K').setNumberFormat('#,##0');
-    sh.getRange('N2:O1000').insertCheckboxes();
   }
   return sh;
 }
@@ -32,6 +31,7 @@ function doPost(e) {
     if (row < 0) {
       sh.appendRow([now, d.code, status, d.buyer.name, "'" + d.buyer.phone, d.buyer.addr, d.buyer.note || '', items, d.tot, d.dep, d.tot - d.dep,
                     d.status === 'da_chuyen' ? now : '', d.lang || 'vi', false, false]);
+      sh.getRange(sh.getLastRow(), 14, 1, 2).insertCheckboxes();
     } else {
       sh.getRange(row + 2, 3).setValue(status);
       if (d.status === 'da_chuyen') sh.getRange(row + 2, 12).setValue(now);
@@ -45,3 +45,5 @@ function doGet() { return out_('VuVo order endpoint is running'); }
 function out_(s) { return ContentService.createTextOutput(s); }
 /** Chạy hàm này 1 lần trong trình soạn script để cấp quyền và tạo tab "Don hang". */
 function setup() { sheet_(); MailApp.sendEmail(EMAIL, '[VuVo] Đã nối web với Google Sheet', 'Từ giờ mỗi đơn đặt trên web sẽ về sheet này và báo mail.'); }
+/** Xoá tab "Don hang" và tạo lại sạch (chỉ dùng khi cần làm lại từ đầu). */
+function resetSheet() { const ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(SHEET); if (sh) ss.deleteSheet(sh); sheet_(); }
