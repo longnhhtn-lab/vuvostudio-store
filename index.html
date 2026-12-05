@@ -9,7 +9,7 @@
 <meta property="og:image" content="assets/media/poster_sm.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261205c">
+<link rel="stylesheet" href="css/site.css?v=20261205d">
 </head>
 <body>
 <header class="nav" id="top">
@@ -65,10 +65,10 @@
 
 <section class="band play" id="play">
   <div class="wrap">
-    <h2 data-i="playH">Luật chơi gói trong 15 giây</h2>
+    <h2 data-i="playH">Luật chơi trong 60 giây</h2>
     <p class="lead" id="pGoal"></p>
     <div class="two">
-      <figure class="video"><video id="rulesV" autoplay muted loop playsinline preload="metadata" poster="assets/media/poster_sm.webp"><source src="assets/media/rules_vi.mp4" type="video/mp4"></video></figure>
+      <figure class="video"><video id="rulesV" controls muted playsinline preload="metadata" poster="assets/video/poster_luat_vi.jpg"><source src="assets/video/luat_choi_60s_vi.mp4" type="video/mp4"></video></figure>
       <ol class="steps" id="pTurn"></ol>
     </div>
     <div class="click">
@@ -82,11 +82,11 @@
   <div class="wrap two">
     <div>
       <h2 data-i="gdH">Hướng dẫn chơi chi tiết</h2>
-      <p class="lead" data-i="gdP">Xem 60 giây là chơi được. Bản PDF 13 trang tóm lại luật ô ăn quan truyền thống, chỉ ra điểm mới của Ô Ăn Quan Ma, rồi đi từng bước một lượt chơi có hình minh hoạ.</p>
+      <p class="lead" data-i="gdP">Bản PDF 13 trang tóm lại luật ô ăn quan truyền thống, chỉ ra điểm mới của Ô Ăn Quan Ma, rồi đi từng bước một lượt chơi có hình minh hoạ.</p>
       <ul class="gdl"><li data-i="gd1">Luật ô ăn quan truyền thống, tóm tắt</li><li data-i="gd2">Giữ gì, thêm gì: bảng so sánh</li><li data-i="gd3">Từng bước một lượt, ví dụ rải và ăn dây</li><li data-i="gd4">Tượng canh ô, 6 cặp phép, thần canh Quan</li><li data-i="gd5">Tính điểm, lượt mẫu có phép, hỏi đáp</li></ul>
       <div class="cta"><a class="btn gold" id="gdPdf" href="assets/docs/O_An_Quan_Ma_Huong_dan_chi_tiet_VI.pdf" target="_blank" rel="noopener" data-i="gdBtn">Tải hướng dẫn PDF</a><a class="btn line" id="gdPdf2" href="assets/docs/O_An_Quan_Ma_Detailed_Guide_EN.pdf" target="_blank" rel="noopener" data-i="gdBtn2">English PDF</a></div>
     </div>
-    <video id="gdVid" class="gdvid" controls playsinline preload="none" poster="assets/video/poster_vi.jpg" src="assets/video/huong_dan_60s_vi.mp4"></video>
+    <a class="gdcover" id="gdCover" href="assets/docs/O_An_Quan_Ma_Huong_dan_chi_tiet_VI.pdf" target="_blank" rel="noopener"><img id="gdImg" src="assets/docs/guide_cover_vi.webp" alt="Hướng dẫn chơi chi tiết (PDF)" width="579" height="819" loading="lazy"></a>
   </div>
 </section>
 
@@ -177,8 +177,8 @@
 <aside class="drawer" id="drawer" aria-label="Giỏ hàng" hidden></aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="mbox" id="mbox"></div></div>
 
-<script src="config.js?v=20261205c"></script>
+<script src="config.js?v=20261205d"></script>
 <script src="js/qrcode.js"></script>
-<script src="js/app.js?v=20261205c"></script>
+<script src="js/app.js?v=20261205d"></script>
 </body>
 </html>

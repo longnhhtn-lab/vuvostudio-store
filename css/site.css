@@ -279,3 +279,7 @@ details p{margin:0 0 14px;color:var(--mute)}
 .wbuy .shopimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .wbuy .shopimg:hover img{transform:scale(1.06)}
 .wbuy .shoprow p+p{margin-top:6px}
+
+.gdcover{display:block;justify-self:center;max-width:340px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.45);transition:transform .25s}
+.gdcover:hover{transform:translateY(-4px)}
+.gdcover img{display:block;width:100%;height:auto}
