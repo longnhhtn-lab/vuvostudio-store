@@ -173,7 +173,59 @@
    "Khay tượng: cắm đế từng tượng vào lỗ theo sơ đồ.",
    "Trên cùng: sách luật chơi và tập truyện (130 × 160 mm) đặt phẳng lên trên tượng, rồi đậy nắp."
   ],
-  "material": "Chất liệu: nhựa PETG cao cấp, in 3D và lắp ráp thủ công tại Việt Nam"
+  "material": "Chất liệu: nhựa PETG cao cấp, in 3D và lắp ráp thủ công tại Việt Nam",
+  "h_legends": "Sự tích các giống ma và hai thần canh Quan",
+  "legends_intro": "Trước khi thành quân cờ, mỗi nhân vật phe Ma là một câu chuyện ông bà kể bên bếp lửa những đêm mất điện, còn hai vị thần canh Quan bước ra từ chính sử sách Thăng Long. Bấm vào từng nhân vật để đọc.",
+  "legends": [
+   [
+    "ma_tranh",
+    "Ma Trành",
+    "Đổi chiều",
+    "Người miền núi kể rằng ai đi rừng thiêng mà không trở về thì hồn bị chúa sơn lâm giữ lại, thành ma trành, đêm đêm đi trước dẫn lối cho hổ. Ma trành biết gọi tên người qua đường bằng giọng của người thân. Vì thế, đi rừng đêm, nghe ai gọi tên mình từ phía sau, người xưa dặn: đừng quay đầu, đừng đáp lời. Muốn được tự do, ma trành phải dụ được một người khác đổi chỗ cho mình."
+   ],
+   [
+    "co_ao_trang",
+    "Cô Áo Trắng",
+    "Trấn ô",
+    "Phố cổ có một chuyện truyền tai: đêm khuya, ở đầu một con ngõ vắng, có cô gái tóc dài, áo trắng, đứng quay mặt vào tường. Người đi qua hỏi cô cần gì, cô chỉ xin đi nhờ một đoạn đường. Đến ngã tư, yên xe phía sau nhẹ bẫng, chỉ còn vương mùi hương nhang và một chiếc lá khô. Người phố tin cô vẫn đứng đó chờ một ai đó đã hẹn mà không đến, và nơi cô đứng, đường như bị khoá lại."
+   ],
+   [
+    "ma_lai",
+    "Ma Lai",
+    "Bay sang",
+    "Ban ngày, ma lai sống như mọi người: hiền lành, ít nói, ngủ sớm. Nửa đêm, cái đầu lặng lẽ rời khỏi thân, bay qua những mái nhà với đốm sáng lập loè như đom đóm, đi tìm những nhà có người ốm. Gà gáy là đầu phải bay về. Dân gian truyền rằng nếu ai lỡ xoay thân người ngủ nằm ngược chiều, cái đầu sẽ không tìm được đường về trước khi trời sáng."
+   ],
+   [
+    "ma_da",
+    "Ma Da",
+    "Thêm lượt",
+    "Ở những khúc sông sâu và hồ nước lặng, người ta tin có ma da: những linh hồn vương dưới nước, chiều chiều ngồi chải tóc trên bến vắng. Ma da chỉ được đi đầu thai khi có người thế chỗ, nên chúng kiên nhẫn chờ, hết lần này đến lần khác. Ông bà dặn: chiều tà đừng tắm sông một mình, thấy mặt nước bỗng xoáy tròn không gió thì lên bờ ngay."
+   ],
+   [
+    "ma_xo",
+    "Ma Xó",
+    "Gánh đôi",
+    "Ma xó ở góc nhà, góc bếp, chỗ tối nhất mà không ai quét tới. Có nhà nuôi ma xó để giữ của: đồ đạc để đâu nó biết hết, ai lấy trộm là đêm đó nghe tiếng lục cục không ngủ được. Nhưng ma xó tham ăn: bát cơm cúng thiếu là nó giấu chìa khoá, giấu đôi dép, làm cả nhà đi tìm suốt buổi. Người xưa gọi kẻ biết tuốt chuyện trong nhà là \"ma xó\" cũng vì thế."
+   ],
+   [
+    "quy_nhap_trang",
+    "Quỷ Nhập Tràng",
+    "Giữ nhà",
+    "Đám tang ngày trước, người nhà phải thức canh linh cữu suốt đêm và nhất định không để mèo đen nhảy qua. Người ta tin rằng nếu lỡ, một hồn lạ đi lang thang sẽ mượn thân người đã khuất để đứng dậy, cứng đờ, bước những bước không biết mỏi. Nó không nhận ra ai, chỉ khư khư đòi ở lại ngôi nhà ấy. Vì thế quanh linh cữu luôn có đèn sáng, có người ngồi, và cánh cửa đóng then."
+   ],
+   [
+    "bach_ma",
+    "Bạch Mã",
+    "Thần canh Quan bên Người",
+    "Năm 1010, vua Lý Thái Tổ dời đô ra Thăng Long. Thành đắp đến đâu sụt đến đó. Nhà vua đến đền thờ thần Long Đỗ cầu đảo, thì thấy một con ngựa trắng từ trong đền đi ra, vòng quanh một lượt rồi biến mất. Vua cho đắp thành theo đúng vết chân ngựa, thành vững từ đấy. Thần được phong là Bạch Mã, đền ở phố Hàng Buồm ngày nay, giữ phía đông kinh thành."
+   ],
+   [
+    "cao_bien",
+    "Cao Biền",
+    "Thần canh Quan bên Ma",
+    "Cao Biền là tướng nhà Đường, sang cai trị đất Giao Châu năm 866 và đắp thành Đại La. Tương truyền ông giỏi phong thuỷ, cưỡi diều giấy bay khắp nơi, chôn bùa yểm các long mạch để đất này không sinh được người tài. Đến sông Tô Lịch, thần sông hiện lên giữa mây ngũ sắc, sấm sét nổi lên làm bùa yểm tan cả. Trong game, Cao Biền vẫn chưa chịu thua: ông giữ ô Quan cho phe Ma."
+   ]
+  ]
  },
  "en": {
   "title": "Ô ĂN QUAN MA",
@@ -349,6 +401,58 @@
    "Figure tray: seat each figure's base in its pocket as shown.",
    "On top: lay the rulebook and story book (130 × 160 mm) flat over the figures, then close the lid."
   ],
-  "material": "Material: premium PETG, 3D-printed and hand-assembled in Vietnam"
+  "material": "Material: premium PETG, 3D-printed and hand-assembled in Vietnam",
+  "h_legends": "The legends behind the ghosts and guardians",
+  "legends_intro": "Before they became game pieces, every Ghost was a story grandparents told by the kitchen fire on blackout nights, and the two Quan guardians come straight out of Thăng Long's history. Tap a character to read.",
+  "legends": [
+   [
+    "ma_tranh",
+    "Ma Trành",
+    "Reverse",
+    "Hill folk say that whoever walks into a sacred forest and never comes back has their soul kept by the lord of the mountain, the tiger. They become a ma trành and walk ahead of the tiger at night, showing it the way. A ma trành can call your name in the voice of someone you love. So the old advice for the forest at night: if you hear your name behind you, do not turn around and do not answer. A ma trành is only free once it lures someone to take its place."
+   ],
+   [
+    "co_ao_trang",
+    "Cô Áo Trắng",
+    "Seal",
+    "An old-quarter whisper: late at night, at the mouth of an empty alley, a girl with long hair and a white áo dài stands facing the wall. Ask if she needs help and she only asks for a ride. At the next crossroads the seat behind you is suddenly light, with nothing left but the smell of incense and a dry leaf. People say she still waits for someone who never came, and where she stands, the way is shut."
+   ],
+   [
+    "ma_lai",
+    "Ma Lai",
+    "Fly over",
+    "By day a ma lai lives like anyone else: gentle, quiet, early to bed. At midnight the head slips away from the body and drifts over the rooftops, glowing like a firefly, looking for houses where someone is sick. At the first rooster it must fly home. Folk tales say that if someone turns the sleeping body the other way round, the head cannot find its way back before dawn."
+   ],
+   [
+    "ma_da",
+    "Ma Da",
+    "Extra turn",
+    "In deep river bends and still lakes live the ma da: souls that linger under the water and sit combing their hair on empty landings at dusk. A ma da can only be reborn when someone takes its place, so it waits, patient, again and again. Grandparents warn: do not swim alone at sunset, and if the water swirls with no wind, get out at once."
+   ],
+   [
+    "ma_xo",
+    "Ma Xó",
+    "Double load",
+    "The ma xó lives in the corner of the house, the darkest spot of the kitchen that no broom ever reaches. Some families keep one to guard their things: it knows where everything is, and a thief will hear rattling all night. But a ma xó is greedy: skimp on its offering bowl of rice and it hides the keys and the sandals until the whole house is searching. That is why Vietnamese call a know-it-all of family gossip a \"ma xó\"."
+   ],
+   [
+    "quy_nhap_trang",
+    "Quỷ Nhập Tràng",
+    "Guard the house",
+    "At funerals of old, the family kept watch over the coffin all night and never let a black cat leap over it. If one did, people believed a wandering spirit could borrow the body of the departed to stand up, stiff, walking without tiring. It knows no one; it only insists on staying in that house. So the coffin always had a lamp lit, someone sitting beside it, and the door bolted."
+   ],
+   [
+    "bach_ma",
+    "Bạch Mã",
+    "Quan guardian for the Humans",
+    "In 1010 Emperor Lý Thái Tổ moved the capital to Thăng Long, but the city walls kept sinking. He prayed at the temple of the god Long Đỗ and saw a white horse walk out, circle the land and vanish. The walls were rebuilt along its hoofprints and stood firm ever after. The god was honoured as Bạch Mã, the White Horse; his temple still stands on Hàng Buồm street, guarding the east of the old capital."
+   ],
+   [
+    "cao_bien",
+    "Cao Biền",
+    "Quan guardian for the Ghosts",
+    "Cao Biền was a Tang general who governed Giao Châu from 866 and built the citadel of Đại La. Legend says he mastered geomancy, flew a paper kite across the land and buried talismans to pin down its dragon veins so no great people would be born here. At the Tô Lịch river the river god rose from five-coloured clouds and thunder broke every charm. In this game Cao Biền has not given up: he guards the Quan pit for the Ghosts."
+   ]
+  ]
  }
 }

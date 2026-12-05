@@ -77,6 +77,8 @@ function renderStatic() {
   $('#hMeta').innerHTML = g.meta.map(m => `<li>${esc(m)}</li>`).join('');
   $('#sH').textContent = g.h_story;
   $('#sStory').innerHTML = g.story.map(p => `<p>${rich(p)}</p>`).join('');
+  $('#lgH').textContent = g.h_legends; $('#lgP').textContent = g.legends_intro;
+  $('#lg').innerHTML = g.legends.map(([k, n, s, t], i) => `<details class="lg${i > 5 ? ' gd' : ''}"${i < 2 ? ' open' : ''}><summary><img src="assets/art/${k}.webp" alt="" loading="lazy"><span><b>${esc(n)}</b><small>${i < 6 ? (L === "vi" ? "Phép: " : "Spell: ") : ""}${esc(s)}</small></span></summary><p>${rich(t)}</p></details>`).join('');
   $('#pGoal').innerHTML = rich(g.goal);
   $('#pTurn').innerHTML = g.turn.map(([h, p]) => `<li><h3>${esc(h.replace(/^\d+\s*·\s*/, ''))}</h3><p>${rich(p)}</p></li>`).join('');
   $('#cH').textContent = g.h_click;
