@@ -8,7 +8,7 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 const UI = {
   vi: { nGuide: 'Hướng dẫn', gdH: 'Hướng dẫn chơi chi tiết', gdP: 'Bản PDF 13 trang tóm lại luật ô ăn quan truyền thống, chỉ ra điểm mới của Ô Ăn Quan Ma, rồi đi từng bước một lượt chơi có hình minh hoạ.', gd1: 'Luật ô ăn quan truyền thống, tóm tắt', gd2: 'Giữ gì, thêm gì: bảng so sánh', gd3: 'Từng bước một lượt, ví dụ rải và ăn dây', gd4: 'Tượng canh ô, 6 cặp phép, thần canh Quan', gd5: 'Tính điểm, lượt mẫu có phép, hỏi đáp', gdBtn: 'Tải hướng dẫn PDF', gdBtn2: 'Bản tiếng Anh (PDF)', nStory: 'Câu chuyện', nPlay: 'Cách chơi', nFig: 'Nhân vật', nBox: 'Bộ hộp', nFaq: 'Hỏi đáp', nReal: 'Ảnh thật', realH: 'Ảnh thật, bộ thật', realP: 'Chụp tại Soular Coffee, Hà Nội: hộp in 3D, 14 tượng bấm “tách”, bàn chơi, thẻ và hai cuốn sách.', gHop: 'Hộp in 3D và hai cuốn sách', gBan: 'Một ván cùng bạn bè', gTuong: 'Hai phe tượng pixel', gTron: 'Trọn bộ trong hộp', gLuat: 'Giảng luật trong 2 phút', gThe: '14 thẻ nhân vật', gBanchoi: 'Bàn chơi và thần canh Quan', gMo: 'Tượng xếp gọn trong khay', nBuy: 'Mua ở đâu', buyH: 'Mua ở đâu, giao khi nào', buyShop: 'Mua trực tiếp tại Hà Nội', buyMap: 'Xem bản đồ', buyShip: 'Mua online', buyZalo: 'Tư vấn qua Zalo', buyChat: 'Nhắn Zalo', nTry: 'Chơi thử', ctaTry: 'Chơi thử miễn phí', tryH: 'Chơi thử ngay trên trình duyệt', tryP: 'Đấu với máy bằng đúng luật của bộ in: chọn phe, xếp tượng, dùng phép. Có hướng dẫn 2 phút cho người mới.', tryBtn: 'Chơi với máy', tryTut: 'Hướng dẫn 2 phút', ks: 'Phiên bản giới hạn Kickstarter',
     folk: 'Mô phỏng theo một trò chơi dân gian huyền thoại. Sáu người phố cổ, sáu hồn ma, một đêm để giành lại linh hồn trước khi gà gáy.',
-    ctaBox: 'Đặt cọc bộ hộp', ctaTrailer: 'Xem trailer 30 giây', playH: 'Luật chơi trong 60 giây',
+    ctaBox: 'Đặt cọc bộ hộp', ctaTrailer: 'Xem trailer 30 giây', playH: 'Luật chơi trong 90 giây',
     figH: '14 tượng clicker, mua lẻ từng nhân vật', figLead: 'Mỗi tượng là một mô hình pixel in 3D. Đế giấu một phím cơ: ấn đầu tượng xuống là nghe “tách”. Mua lẻ để sưu tầm, thay tượng hỏng, hoặc ghép cặp đối thủ.',
     bundleH: 'Combo', addBox: 'Đặt cọc ngay', howH: 'Đặt cọc qua QR, ba bước', h1: 'Chọn sản phẩm', h1t: 'Bộ hộp, tượng lẻ hoặc combo. Bỏ vào giỏ.',
     h2: 'Điền thông tin', h2t: 'Tên, số điện thoại và địa chỉ nhận hàng.', h3: 'Quét QR chuyển cọc', h3t: 'QR đã có sẵn số tiền và mã đơn. Mở app ngân hàng bất kỳ để quét.',
@@ -27,7 +27,7 @@ const UI = {
     copyOrder: 'Chép tóm tắt đơn', zalo: 'Gửi qua Zalo', close: 'Đóng', order: 'Mã đơn', contact: 'Liên hệ', trailer: 'Trailer' },
   en: { nGuide: 'Guide', gdH: 'Detailed play guide', gdP: 'The 13-page PDF sums up traditional Ô ăn quan, shows what is new in Ô Ăn Quan Ma, then walks through a turn step by step with diagrams.', gd1: 'Traditional Ô ăn quan in brief', gd2: 'What stays, what is new: a comparison table', gd3: 'A turn step by step, sowing and chain examples', gd4: 'Guarding figures, 6 spell pairs, Quan guardians', gd5: 'Scoring, a sample turn with a spell, FAQ', gdBtn: 'Download the PDF guide', gdBtn2: 'Vietnamese PDF', nStory: 'Story', nPlay: 'How to play', nFig: 'Characters', nBox: 'Boxed set', nFaq: 'FAQ', nReal: 'Real photos', realH: 'Real photos, real box', realP: 'Shot at Soular Coffee, Hanoi: the 3D-printed box, 14 clicking figures, board, cards and two booklets.', gHop: 'The 3D-printed box and booklets', gBan: 'A game night with friends', gTuong: 'Both sides of pixel figures', gTron: 'Everything in the box', gLuat: 'Learn the rules in 2 minutes', gThe: '14 character cards', gBanchoi: 'Board and the Quan guardians', gMo: 'Figures stored in the tray', nBuy: 'Where to buy', buyH: 'Where to buy, when it arrives', buyShop: 'Buy in person in Hanoi', buyMap: 'Open map', buyShip: 'Order online', buyZalo: 'Ask us on Zalo', buyChat: 'Chat on Zalo', nTry: 'Play online', ctaTry: 'Play free online', tryH: 'Play it now in your browser', tryP: 'Play the computer with the same rules as the printed box: pick a side, place your figures, cast spells. A 2-minute tutorial gets you started.', tryBtn: 'Play vs computer', tryTut: '2-minute tutorial', ks: 'Limited Kickstarter Edition',
     folk: 'Inspired by a legendary Vietnamese folk game. Six townsfolk, six ghosts, one night to win the souls back before the rooster crows.',
-    ctaBox: 'Reserve the boxed set', ctaTrailer: 'Watch the 30s trailer', playH: 'The rules in 60 seconds',
+    ctaBox: 'Reserve the boxed set', ctaTrailer: 'Watch the 30s trailer', playH: 'The rules in 90 seconds',
     figH: '14 clicker figures, sold one by one', figLead: 'Each figure is a 3D-printed pixel model. Its base hides a mechanical key: press the head down and it clicks. Collect them, replace a broken one, or pair up rivals.',
     bundleH: 'Bundles', addBox: 'Reserve now', howH: 'Reserve with a QR deposit in three steps', h1: 'Pick your items', h1t: 'Boxed set, single figures or bundles. Add them to the cart.',
     h2: 'Enter your details', h2t: 'Name, phone number and shipping address.', h3: 'Scan to pay the deposit', h3t: 'The QR already holds the amount and your order code. Scan it with any banking app.',
@@ -83,7 +83,7 @@ function renderStatic() {
   $('#pTurn').innerHTML = g.turn.map(([h, p]) => `<li><h3>${esc(h.replace(/^\d+\s*·\s*/, ''))}</h3><p>${rich(p)}</p></li>`).join('');
   $('#cH').textContent = g.h_click;
   $('#cList').innerHTML = g.click.slice(0, 3).map(p => `<li>${rich(p)}</li>`).join('');
-  for (const [id, f] of [['#tvc', `assets/media/tvc_${L}.mp4`], ['#rulesV', `assets/video/luat_choi_60s_${L}.mp4`]]) {
+  for (const [id, f] of [['#tvc', `assets/media/tvc_${L}.mp4`], ['#rulesV', `assets/video/luat_choi_90s_${L}.mp4`]]) {
     const v = $(id), s = v.querySelector('source'); if (!s.src.endsWith(f)) { s.src = f; v.load(); if (id === '#rulesV') v.poster = `assets/video/poster_luat_${L}.jpg` }
   }
   $('#priceNote').textContent = C.priceNote?.[L] || '';
@@ -254,7 +254,7 @@ document.addEventListener('keydown', e => {
 });
 $('#slides').addEventListener('scroll', () => { const s = $('#slides'); const i = Math.round(s.scrollLeft / s.clientWidth); if (i !== slide) { slide = i; document.querySelectorAll('#gDots i').forEach((d, k) => d.classList.toggle('on', k === i)) } }, { passive: true });
 
-Promise.all([fetch('data/products.json?v=20261205d', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261205d', {cache: 'no-cache'}).then(r => r.json())]).then(([p, g]) => {
+Promise.all([fetch('data/products.json?v=20261205e', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261205e', {cache: 'no-cache'}).then(r => r.json())]).then(([p, g]) => {
   D = p; G = g; COL = D.collections[0]; COL.figures.forEach(f => FIG[f.id] = f); renderStatic();
 }).catch(err => { document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="warn" style="margin:16px">Không tải được dữ liệu sản phẩm (${esc(err.message)}).</p>`) });
 }
