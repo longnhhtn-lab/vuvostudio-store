@@ -77,8 +77,8 @@ function renderStatic() {
   $('#hMeta').innerHTML = g.meta.map(m => `<li>${esc(m)}</li>`).join('');
   $('#sH').textContent = g.h_story;
   $('#sStory').innerHTML = g.story.map(p => `<p>${rich(p)}</p>`).join('');
-  $('#lgH').textContent = g.h_legends; $('#lgP').textContent = g.legends_intro;
-  $('#lg').innerHTML = g.legends.map(([k, n, s, t], i) => `<details class="lg${i > 5 ? ' gd' : ''}"${i < 2 ? ' open' : ''}><summary><img src="assets/art/${k}.webp" alt="" loading="lazy"><span><b>${esc(n)}</b><small>${i < 6 ? (L === "vi" ? "Phép: " : "Spell: ") : ""}${esc(s)}</small></span></summary><p>${rich(t)}</p></details>`).join('');
+  $('#lgH').textContent = g.h_legends || ''; $('#lgP').textContent = g.legends_intro || '';
+  $('#lg').innerHTML = (g.legends || []).map(([k, n, s, t], i) => `<details class="lg${i > 5 ? ' gd' : ''}" open><summary><img src="assets/art/${k}.webp" alt="" loading="lazy"><span><b>${esc(n)}</b><small>${i < 6 ? (L === "vi" ? "Phép: " : "Spell: ") : ""}${esc(s)}</small></span></summary><p>${rich(t)}</p></details>`).join('');
   $('#pGoal').innerHTML = rich(g.goal);
   $('#pTurn').innerHTML = g.turn.map(([h, p]) => `<li><h3>${esc(h.replace(/^\d+\s*·\s*/, ''))}</h3><p>${rich(p)}</p></li>`).join('');
   $('#cH').textContent = g.h_click;
@@ -254,7 +254,7 @@ document.addEventListener('keydown', e => {
 });
 $('#slides').addEventListener('scroll', () => { const s = $('#slides'); const i = Math.round(s.scrollLeft / s.clientWidth); if (i !== slide) { slide = i; document.querySelectorAll('#gDots i').forEach((d, k) => d.classList.toggle('on', k === i)) } }, { passive: true });
 
-Promise.all([fetch('data/products.json').then(r => r.json()), fetch('data/game.json').then(r => r.json())]).then(([p, g]) => {
+Promise.all([fetch('data/products.json?v=20261205b', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261205b', {cache: 'no-cache'}).then(r => r.json())]).then(([p, g]) => {
   D = p; G = g; COL = D.collections[0]; COL.figures.forEach(f => FIG[f.id] = f); renderStatic();
 }).catch(err => { document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="warn" style="margin:16px">Không tải được dữ liệu sản phẩm (${esc(err.message)}).</p>`) });
 }
