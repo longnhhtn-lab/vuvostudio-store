@@ -15,7 +15,7 @@
 <header class="nav" id="top">
   <a class="brand" href="#top" aria-label="VuVo Studio"><img src="assets/media/logo_cream.png" alt="VuVo Studio"></a>
   <nav class="links scroll">
-    <a href="#story" data-i="nStory">Câu chuyện</a><a href="#real" data-i="nReal">Ảnh thật</a><a href="#play" data-i="nPlay">Cách chơi</a><a href="choi-thu/" data-i="nTry">Chơi thử</a>
+    <a href="#story" data-i="nStory">Câu chuyện</a><a href="#real" data-i="nReal">Ảnh thật</a><a href="#play" data-i="nPlay">Cách chơi</a><a href="#guide" data-i="nGuide">Hướng dẫn</a><a href="choi-thu/" data-i="nTry">Chơi thử</a>
     <a href="#figures" data-i="nFig">Nhân vật</a><a href="#box" data-i="nBox">Bộ hộp</a><a href="#buy" data-i="nBuy">Mua ở đâu</a><a href="#faq" data-i="nFaq">Hỏi đáp</a>
   </nav>
   <div class="tools">
@@ -73,6 +73,18 @@
   </div>
 </section>
 
+<section class="band guide" id="guide">
+  <div class="wrap two">
+    <div>
+      <h2 data-i="gdH">Hướng dẫn chơi chi tiết</h2>
+      <p class="lead" data-i="gdP">Xem 60 giây là chơi được. Bản PDF 13 trang tóm lại luật ô ăn quan truyền thống, chỉ ra điểm mới của Ô Ăn Quan Ma, rồi đi từng bước một lượt chơi có hình minh hoạ.</p>
+      <ul class="gdl"><li data-i="gd1">Luật ô ăn quan truyền thống, tóm tắt</li><li data-i="gd2">Giữ gì, thêm gì: bảng so sánh</li><li data-i="gd3">Từng bước một lượt, ví dụ rải và ăn dây</li><li data-i="gd4">Tượng canh ô, 6 cặp phép, thần canh Quan</li><li data-i="gd5">Tính điểm, lượt mẫu có phép, hỏi đáp</li></ul>
+      <div class="cta"><a class="btn gold" id="gdPdf" href="assets/docs/O_An_Quan_Ma_Huong_dan_chi_tiet_VI.pdf" target="_blank" rel="noopener" data-i="gdBtn">Tải hướng dẫn PDF</a><a class="btn line" id="gdPdf2" href="assets/docs/O_An_Quan_Ma_Detailed_Guide_EN.pdf" target="_blank" rel="noopener" data-i="gdBtn2">English PDF</a></div>
+    </div>
+    <video id="gdVid" class="gdvid" controls playsinline preload="none" poster="assets/video/poster_vi.jpg" src="assets/video/huong_dan_60s_vi.mp4"></video>
+  </div>
+</section>
+
 <section class="band tryit" id="try">
   <div class="wrap two">
     <div>
@@ -107,6 +119,7 @@
     <div>
       <span class="ks" data-i="ks">Phiên bản giới hạn Kickstarter</span>
       <h2 id="bName"></h2>
+      <p class="mat" id="bMat"></p>
       <ul class="inbox" id="bList"></ul>
       <div class="buy">
         <div><div class="price" id="bPrice"></div><div class="ship" id="bShip"></div><div class="dep" id="bDep"></div></div>

@@ -49,9 +49,13 @@
    [
     "1",
     "Hộp in 3D có khay giữ tượng"
+   ],
+   [
+    "2",
+    "Cuốn sách: Luật chơi và tập truyện \"Đêm Xá Tội\""
    ]
   ],
-  "box_note": "Mỗi đế tượng giấu một phím cơ: ấn đầu tượng xuống là nghe \"tách\". Hộp có 4 tầng: bàn cờ, khay phụ kiện, khay tượng và tờ gấp (xem trang «Cất vào hộp»).",
+  "box_note": "Bàn chơi, tượng, khay và hộp in 3D bằng nhựa PETG cao cấp. Mỗi đế tượng giấu một phím cơ: ấn đầu tượng xuống là nghe \"tách\". Hộp có 4 tầng: bàn cờ, khay phụ kiện, khay tượng, và sách luật + tập truyện đặt trên cùng.",
   "h_turn": "Một lượt có 4 bước",
   "turn": [
    [
@@ -88,7 +92,7 @@
   "h_end": "Kết thúc và tính điểm",
   "end": [
    "Ván kết thúc ngay khi xảy ra một trong các điều sau:",
-   "<b>Cả hai Hồn Quan vàng</b> đã bị ăn.",
+   "<b>Cả hai ô Quan đều trống</b>: đã hết Hồn Quan vàng và hết cả hồn trắng.",
    "<b>Gà gáy:</b> mốc trên Thước canh lên tới nấc 10.",
    "Một bên phải rải lại nhưng <b>không đủ 5 hồn</b>.",
    "Một bên <b>mất cả 6 tượng</b> (không tính thần canh Quan) » bên kia thắng ngay, không cần tính điểm."
@@ -130,6 +134,22 @@
    [
     "Vặn thân tượng để xoay được không?",
     "Không. Nhấc cả tượng lẫn đế lên rồi xoay. Thân tượng cắm vào phím bấm, vặn mạnh sẽ lỏng."
+   ],
+   [
+    "Ô Quan đã mất Hồn Quan vàng nhưng còn hồn trắng?",
+    "Ván vẫn tiếp tục. Ô đó vẫn ăn được khi có từ 4 hồn trắng trở lên."
+   ],
+   [
+    "Tất cả ô còn hồn của tôi đều đang bị dán bùa?",
+    "Bạn mất lượt đó (vẫn được Tỉnh lại 1 tượng). Bùa sẽ được gỡ vào đầu lượt sau của đối thủ."
+   ],
+   [
+    "Hết ván, hồn còn trong ô Quan tính cho ai?",
+    "Không ai. Mỗi bên chỉ lấy hồn còn trong 5 ô dân của mình."
+   ],
+   [
+    "Bộ trò chơi làm bằng chất liệu gì?",
+    "Toàn bộ hộp, bàn chơi, tượng và quân được in 3D bằng nhựa PETG cao cấp: bền, dai, chịu va đập và không giòn gãy như PLA, an toàn khi cầm chơi. Mỗi bộ được lắp ráp và kiểm tra thủ công tại xưởng VuVo Studio, Hà Nội."
    ]
   ],
   "h_modes": "Cách chơi khác",
@@ -151,8 +171,9 @@
    "Dưới cùng: hai mảnh bàn cờ chồng lên nhau.",
    "Khay phụ kiện: thước canh, 2 Hồn Quan, 14 thẻ nhân vật, 54 hồn trắng, 2 lá bùa, khoá nơ và chốt — mỗi thứ một ngăn. Lỗ tròn dưới ngăn thẻ để đẩy thẻ lên.",
    "Khay tượng: cắm đế từng tượng vào lỗ theo sơ đồ.",
-   "Trên cùng: tờ luật chơi và tập truyện gấp lại, rồi đậy nắp."
-  ]
+   "Trên cùng: sách luật chơi và tập truyện (130 × 160 mm) đặt phẳng lên trên tượng, rồi đậy nắp."
+  ],
+  "material": "Chất liệu: nhựa PETG cao cấp, in 3D và lắp ráp thủ công tại Việt Nam"
  },
  "en": {
   "title": "Ô ĂN QUAN MA",
@@ -204,9 +225,13 @@
    [
     "1",
     "3D-printed box with a figure tray"
+   ],
+   [
+    "2",
+    "Booklets: Rulebook and the \"Night of Pardon\" story"
    ]
   ],
-  "box_note": "Every base hides a mechanical key switch: press the figure down and it clicks. The box has 4 layers: board, accessory tray, figure tray and folded sheets (see the Packing up page).",
+  "box_note": "Board, figures, trays and box are 3D-printed in premium PETG. Every base hides a mechanical key switch: press the figure down and it clicks. The box has 4 layers: board, accessory tray, figure tray, and the two booklets on top.",
   "h_turn": "A turn has 4 steps",
   "turn": [
    [
@@ -243,7 +268,7 @@
   "h_end": "End and scoring",
   "end": [
    "The game ends at once when any of these happens:",
-   "<b>Both golden Quan souls</b> have been captured.",
+   "<b>Both Quan pits are empty</b>: no golden soul and no white souls left in them.",
    "<b>Cock-crow:</b> the Night track marker reaches step 10.",
    "A side must re-seed but has <b>fewer than 5 souls</b>.",
    "A side has <b>lost all 6 figures</b> (guardians do not count) » the other side wins at once, no scoring."
@@ -285,6 +310,22 @@
    [
     "Can I twist the body to turn a figure?",
     "No. Lift the whole figure with its base and turn it. The body sits on the key switch; twisting loosens it."
+   ],
+   [
+    "A Quan pit has lost its golden soul but still has white souls?",
+    "The game goes on. That pit can still be captured once it has 4 or more white souls."
+   ],
+   [
+    "All my pits that still have souls are sealed?",
+    "You pass that turn (you still wake 1 figure). The seal comes off at the start of your opponent's next turn."
+   ],
+   [
+    "At the end, who gets the souls left in the Quan pits?",
+    "Nobody. Each side only collects the souls in its own 5 small pits."
+   ],
+   [
+    "What is the set made of?",
+    "The box, board, figures and pieces are 3D-printed in premium PETG: tough, impact-resistant and less brittle than PLA, safe to handle. Every set is hand-assembled and checked at the VuVo Studio workshop in Hanoi."
    ]
   ],
   "h_modes": "Other ways to play",
@@ -306,7 +347,8 @@
    "Bottom: the two board tiles, one on top of the other.",
    "Accessory tray: night track, 2 Quan souls, 14 character cards, 54 white souls, 2 seals, the key and pins — one pocket each. The round hole under the card pocket lets you push the cards up.",
    "Figure tray: seat each figure's base in its pocket as shown.",
-   "On top: the folded rules and story sheets, then close the lid."
-  ]
+   "On top: lay the rulebook and story book (130 × 160 mm) flat over the figures, then close the lid."
+  ],
+  "material": "Material: premium PETG, 3D-printed and hand-assembled in Vietnam"
  }
 }

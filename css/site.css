@@ -250,3 +250,10 @@ details p{margin:0 0 14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.gt img{transition:none}}
 
 .dsum .ln.hint span{font-size:12.5px;color:var(--gold)}
+
+.mat{display:inline-block;margin:-4px 0 12px;padding:5px 12px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:13.5px}
+
+.guide{background:linear-gradient(180deg,#0f2a35,var(--bg))}
+.guide .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.gdl{margin:14px 0 0;padding-left:20px;line-height:1.7}
+.gdvid{width:100%;aspect-ratio:16/9;border-radius:var(--r);border:1px solid var(--line);background:#0d1f29;box-shadow:0 20px 60px rgba(0,0,0,.45)}
