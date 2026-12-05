@@ -254,7 +254,7 @@ document.addEventListener('keydown', e => {
 });
 $('#slides').addEventListener('scroll', () => { const s = $('#slides'); const i = Math.round(s.scrollLeft / s.clientWidth); if (i !== slide) { slide = i; document.querySelectorAll('#gDots i').forEach((d, k) => d.classList.toggle('on', k === i)) } }, { passive: true });
 
-Promise.all([fetch('data/products.json?v=20261205b', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261205b', {cache: 'no-cache'}).then(r => r.json())]).then(([p, g]) => {
+Promise.all([fetch('data/products.json?v=20261205c', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261205c', {cache: 'no-cache'}).then(r => r.json())]).then(([p, g]) => {
   D = p; G = g; COL = D.collections[0]; COL.figures.forEach(f => FIG[f.id] = f); renderStatic();
 }).catch(err => { document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="warn" style="margin:16px">Không tải được dữ liệu sản phẩm (${esc(err.message)}).</p>`) });
 }

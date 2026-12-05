@@ -28,7 +28,7 @@
    ],
    [
     "54",
-    "Hồn trắng (50 trên bàn, 3 cho bên đi sau, 1 làm mốc)"
+    "Hồn trắng (50 trên bàn, 1 cho bên đi sau, 1 làm mốc, 2 dự phòng)"
    ],
    [
     "2",
@@ -91,11 +91,8 @@
   ],
   "h_end": "Kết thúc và tính điểm",
   "end": [
-   "Ván kết thúc ngay khi xảy ra một trong các điều sau:",
-   "<b>Cả hai ô Quan đều trống</b>: đã hết Hồn Quan vàng và hết cả hồn trắng.",
-   "<b>Gà gáy:</b> mốc trên Thước canh lên tới nấc 10.",
-   "Một bên phải rải lại nhưng <b>không đủ 5 hồn</b>.",
-   "Một bên <b>mất cả 6 tượng</b> (không tính thần canh Quan) » bên kia thắng ngay, không cần tính điểm."
+   "Ván kết thúc khi <b>gà gáy</b>:",
+   "Mốc trên Thước canh lên tới <b>nấc 6</b> (mỗi lần một bên phải rải lại, mốc lên 1 nấc)."
   ],
   "h_click": "Bấm \"tách\": luật của tiếng bấm",
   "click": [
@@ -121,7 +118,7 @@
    ],
    [
     "Tượng bị bắt rồi thì sao?",
-    "Khe của nó trống, ô đó không có ai canh, phép của nó mất cho tới khi được cứu."
+    "Nó nằm trước mặt người bắt đến hết ván (+3 điểm cho họ). Khe của nó trống, ô đó không còn ai canh."
    ],
    [
     "Hai phép cùng lúc được không?",
@@ -148,6 +145,18 @@
     "Không ai. Mỗi bên chỉ lấy hồn còn trong 5 ô dân của mình."
    ],
    [
+    "Cả hai ô Quan đều trống rồi thì sao?",
+    "Ván vẫn tiếp tục tới lúc gà gáy. Ô Quan sẽ có hồn lại khi có người rải qua, và lại ăn được khi đủ 4 hồn trắng."
+   ],
+   [
+    "Hai bên đều thiếu hồn để rải lại thì sao?",
+    "Rất hiếm. Nếu bát của cả hai bên cộng lại vẫn không đủ 5 hồn, ván kết thúc ngay và tính điểm."
+   ],
+   [
+    "Có luật nâng cao không?",
+    "Có. Luật in chính là luật cơ bản, dễ học. Sách có thêm 1 trang <b>Luật nâng cao</b> (phép theo ô, cứu tượng, bắt thần, kết thúc khi hai ô Quan trống…) cho ai muốn tính toán sâu hơn."
+   ],
+   [
     "Bộ trò chơi làm bằng chất liệu gì?",
     "Toàn bộ hộp, bàn chơi, tượng và quân được in 3D bằng nhựa PETG cao cấp: bền, dai, chịu va đập và không giòn gãy như PLA, an toàn khi cầm chơi. Mỗi bộ được lắp ráp và kiểm tra thủ công tại xưởng VuVo Studio, Hà Nội."
    ]
@@ -164,7 +173,7 @@
    ],
    [
     "Ván nhanh 20 phút",
-    "Không dùng hai thần canh Quan. Gà gáy ở nấc 6 của Thước canh thay vì nấc 10."
+    "Không dùng hai thần canh Quan. Gà gáy ở nấc 4 của Thước canh thay vì nấc 6."
    ]
   ],
   "store": [
@@ -256,7 +265,7 @@
    ],
    [
     "54",
-    "White souls (50 on the board, 3 for the second player, 1 marker)"
+    "White souls (50 on the board, 1 for the second player, 1 marker, 2 spare)"
    ],
    [
     "2",
@@ -319,11 +328,8 @@
   ],
   "h_end": "End and scoring",
   "end": [
-   "The game ends at once when any of these happens:",
-   "<b>Both Quan pits are empty</b>: no golden soul and no white souls left in them.",
-   "<b>Cock-crow:</b> the Night track marker reaches step 10.",
-   "A side must re-seed but has <b>fewer than 5 souls</b>.",
-   "A side has <b>lost all 6 figures</b> (guardians do not count) » the other side wins at once, no scoring."
+   "The game ends at <b>cock-crow</b>:",
+   "The Night track marker reaches <b>step 6</b> (it moves up 1 step every time a side re-seeds)."
   ],
   "h_click": "The click rules",
   "click": [
@@ -349,7 +355,7 @@
    ],
    [
     "What happens to a captured figure?",
-    "Its slot is empty, that pit has no guard, and its spell is gone until it is rescued."
+    "It stays in front of its captor until the end (+3 for them). Its slot is empty and that pit has no guard."
    ],
    [
     "Two spells in one turn?",
@@ -376,6 +382,18 @@
     "Nobody. Each side only collects the souls in its own 5 small pits."
    ],
    [
+    "Both Quan pits are empty. Now what?",
+    "Play on until cock-crow. The Quan pits fill up again as souls are sown into them, and can be captured again at 4 white souls."
+   ],
+   [
+    "Neither bowl has enough souls to re-seed?",
+    "Very rare. If both bowls together hold fewer than 5 souls, the game ends at once and you score."
+   ],
+   [
+    "Are there advanced rules?",
+    "Yes. The main rules are the easy basic rules. The rulebook adds an <b>Advanced rules</b> page (spells by pit, rescues, trophy guardians, ending when both Quan pits are empty…) for players who want more tactics."
+   ],
+   [
     "What is the set made of?",
     "The box, board, figures and pieces are 3D-printed in premium PETG: tough, impact-resistant and less brittle than PLA, safe to handle. Every set is hand-assembled and checked at the VuVo Studio workshop in Hanoi."
    ]
@@ -392,7 +410,7 @@
    ],
    [
     "Quick game, 20 min",
-    "Leave out the two guardians. The rooster crows at step 6 of the Night track instead of step 10."
+    "Leave out the two guardians. The rooster crows at step 4 of the Night track instead of step 6."
    ]
   ],
   "store": [

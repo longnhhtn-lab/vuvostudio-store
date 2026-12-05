@@ -2,9 +2,9 @@ window.I18N = {
 vi: {
   back: 'Về cửa hàng', title: 'Chơi thử', home_sub: 'Chơi thử trên trình duyệt: bạn đấu với máy, hai phút là biết luật.',
   play_ai: 'Chơi với máy', tutorial: 'Hướng dẫn 2 phút', rules: 'Luật nhanh', newgame: 'Ván mới', speed: 'Tốc độ', sound: 'Âm thanh',
-  pick_side: 'Chọn phe', side_H: 'Phe Người', side_G: 'Phe Ma', side_H_d: 'Sáu người phố cổ. Đi sau, được 3 hồn bù.', side_G_d: 'Sáu hồn ma cũ. Đi trước.',
+  pick_side: 'Chọn phe', side_H: 'Phe Người', side_G: 'Phe Ma', side_H_d: 'Sáu người phố cổ. Đi sau, được 1 hồn bù.', side_G_d: 'Sáu hồn ma cũ. Đi trước.',
   level: 'Độ khó', easy: 'Dễ', normal: 'Thường',
-  arrange: 'Xếp tượng vào khe', arrange_d: 'Tượng đứng sau ô nào thì canh ô đó, và phép rải của nó chỉ dùng khi bốc từ ô ấy. Tượng ở Miếu không canh ô nào, nhưng dùng phép với ô nào cũng được. Bấm 2 tượng để đổi chỗ.',
+  arrange: 'Xếp tượng vào khe', arrange_d: 'Tượng đứng sau ô nào thì canh ô đó. Phép của tượng dùng được với ô nào của bạn cũng được. Khe Miếu ở đầu bàn không canh ô nào. Bấm 2 tượng để đổi chỗ.',
   slot: 'Ô', shrine: 'Miếu', shuffle: 'Xếp ngẫu nhiên', start: 'Bắt đầu', next: 'Tiếp', skip: 'Bỏ qua', ok: 'Đã hiểu',
   you: 'Bạn', ai: 'Máy', bowl: 'Bát', night: 'Đêm', captured: 'Bắt được',
   st_front: 'Tỉnh', st_back: 'Quay lưng', st_cap: 'Bị bắt',
@@ -16,12 +16,12 @@ vi: {
   how_sow: 'Chọn ô {pits} rồi chọn chiều.', how_seal: 'Chọn 1 ô dân bất kỳ để dán bùa.',
   sealed_pick: 'Đã dán bùa. Giờ chọn ô để rải.',
   rev_pick: 'Đổi chiều sau hồn thứ mấy? Bấm vào ô có số.', no_rev: 'Không đổi chiều',
-  reseed: '{s} hết hồn trong 5 ô: lấy 5 hồn trong bát rải lại. Mốc đêm lên nấc {n}.',
+  reseed: '{s} hết hồn trong 5 ô: lấy 5 hồn trong bát rải lại (thiếu thì mượn đối thủ, cuối ván trả). Mốc đêm lên nấc {n}/6.',
   pass: '{s} không có ô nào rải được, mất lượt.',
   extra: 'Thêm lượt! Lần rải vừa rồi không ăn được gì, bạn rải thêm 1 lần (không dùng phép).',
   ai_extra: 'Máy được thêm lượt.',
   react_giu: '{opp} sắp ăn ô của bạn ({n} hồn). Bấm “tách” {f} (Giữ Nhà) để huỷ lần ăn và kết thúc lượt của họ?',
-  react_gd: '{opp} sắp ăn ô Quan {f} đang canh ({n} hồn trắng{g}). Bấm “tách” {f} để huỷ? Mỗi thần chỉ cứu được 1 lần.',
+  react_gd: '{opp} sắp ăn ô Quan {f} đang canh ({n} hồn trắng{g}). Bấm “tách” {f} để huỷ? Mỗi thần chỉ chặn được 1 lần mỗi ván.',
   with_gold: ' + Hồn Quan vàng', yes_click: 'Tách! Huỷ lần ăn', no_keep: 'Để dành',
   ev_cast: '{f}: {sp}!', ev_cap: '{s} ăn {n} hồn', ev_capg: '{s} ăn ô Quan: {n} hồn + Hồn Quan vàng!',
   ev_stun: '{f} bị choáng, quay lưng.', ev_figcap: '{f} bị bắt! (+3)', ev_block: '{f} tách! Lần ăn bị huỷ.',
@@ -34,13 +34,13 @@ vi: {
   buy_note: 'Bộ thật có 14 tượng pixel in 3D, mỗi tượng có phím cơ bấm kêu “tách”.',
   sp: { doi_chieu: 'Đổi chiều', tran_o: 'Trấn ô', bay_sang: 'Bay sang', them_luot: 'Thêm lượt', ganh_doi: 'Gánh đôi', giu_nha: 'Giữ nhà', guardian: 'Thần canh Quan' },
   spd: {
-    doi_chieu: 'Trong lần rải này, sau một hồn bất kỳ, bạn được đổi chiều rải một lần.',
+    doi_chieu: 'Đang rải nắm đầu tiên, bạn được quay đầu 1 lần ở ô bất kỳ. Các nắm sau đi theo chiều mới.',
     tran_o: 'Dán bùa lên 1 ô dân bất kỳ. Tới đầu lượt sau của bạn, ô đó không bị bốc, không bị ăn, mọi lần rải đều bỏ qua nó.',
     bay_sang: 'Hồn đầu tiên bay qua ô liền kề: bắt đầu thả từ ô thứ hai.',
     them_luot: 'Nếu lần rải này không ăn được gì, bạn rải thêm một lần (không dùng thêm phép).',
-    ganh_doi: 'Bốc cả ô tượng này canh và ô của bạn liền bên theo chiều rải. Rải tất cả, bắt đầu sau ô liền bên đó.',
+    ganh_doi: 'Bốc thêm cả ô của bạn nằm kế tiếp theo chiều rải, rồi rải gộp từ ô sau ô đó.',
     giu_nha: 'Phản ứng trong lượt đối thủ: khi họ sắp ăn 1 ô dân của bạn » huỷ lần ăn đó, lượt của họ kết thúc ngay.',
-    guardian: 'Phản ứng 1 lần mỗi ván: khi đối thủ sắp ăn ô Quan nó canh » huỷ lần ăn đó. Đã quay lưng mà ô Quan bị ăn thì thần bị bắt (+3).'
+    guardian: 'Phản ứng 1 lần mỗi ván: khi đối thủ sắp ăn ô Quan nó canh » huỷ lần ăn đó, lượt của họ kết thúc.'
   },
   names: { minh: 'Minh', hanh: 'Hạnh', tu: 'Tú', vy: 'Vy', co_lan: 'Cô Lan', hung: 'Chú Hùng', ma_tranh: 'Ma Trành', co_ao_trang: 'Cô Áo Trắng', ma_lai: 'Ma Lai', ma_da: 'Ma Da', ma_xo: 'Ma Xó', quy_nhap_trang: 'Quỷ Nhập Tràng', bach_ma: 'Bạch Mã', cao_bien: 'Cao Biền' },
   sideName: { H: 'Phe Người', G: 'Phe Ma' },
@@ -48,13 +48,13 @@ vi: {
   rules_html: `<h3>Mục tiêu</h3><p>Nhiều điểm hơn khi ván kết thúc: hồn trắng 1 điểm, Hồn Quan vàng 10 điểm, mỗi tượng (hoặc thần) đối thủ bắt được 3 điểm.</p>
 <h3>Một lượt</h3><ol><li><b>Tỉnh lại:</b> gỡ bùa của mình, cho 1 tượng đang quay lưng tỉnh lại.</li><li><b>Phép (tuỳ chọn):</b> tối đa 1 phép. Tượng dùng phép sẽ quay lưng.</li><li><b>Rải:</b> bốc hết hồn ở 1 ô của bạn, thả mỗi ô 1 hồn, kể cả ô Quan.</li><li><b>Nhìn ô kế tiếp:</b> có hồn » bốc rải tiếp · ô Quan » dừng · trống » ăn ô sau nó.</li></ol>
 <h3>Ăn</h3><p>Ô kế trống, ô sau có hồn » ăn hết ô đó. Lại gặp trống + có hồn » ăn dây. Hai ô trống liền nhau hoặc gặp ô có hồn » dừng. <b>Quan non:</b> ô Quan dưới 4 hồn trắng thì chưa ăn được.</p>
-<h3>Tượng</h3><p>Ăn ô đối thủ có tượng canh: tượng đang Tỉnh » bị choáng (quay lưng); đang quay lưng » bị bắt (+3). Ăn được Hồn Quan vàng » cứu 1 tượng bị bắt về.</p>
-<h3>Hết hồn</h3><p>Đầu lượt mà 5 ô của bạn trống: lấy 5 hồn trong bát rải lại, mốc đêm lên 1 nấc. Không đủ 5 hồn thì ván kết thúc.</p>
-<h3>Kết thúc</h3><p>Cả hai ô Quan trống (hết Hồn Quan vàng và hồn trắng) · gà gáy ở nấc 10 · một bên không đủ hồn rải lại · một bên mất cả 6 tượng (bên kia thắng ngay). Cuối ván, hồn còn trong hàng ô của ai thì về bát người đó.</p>`,
+<h3>Tượng</h3><p>Ăn ô đối thủ có tượng canh: tượng đang Tỉnh » bị choáng (quay lưng); đang quay lưng » bị bắt (+3). Phép dùng được với ô nào của bạn cũng được.</p>
+<h3>Hết hồn</h3><p>Đầu lượt mà 5 ô của bạn trống: lấy 5 hồn trong bát rải lại (thiếu thì mượn đối thủ, cuối ván trả), mốc đêm lên 1 nấc.</p>
+<h3>Kết thúc</h3><p><b>Gà gáy:</b> mốc đêm lên tới nấc 6 là ván kết thúc. Hồn còn trong hàng ô của ai thì về bát người đó, rồi tính điểm.</p>`,
   tut: [
     'Chào mừng tới phố cổ đêm Rằm! Bàn có 10 ô dân và 2 ô Quan ở hai đầu. Hàng ô phía dưới là của bạn (Phe Người).',
     'Mỗi ô Quan giữ 1 Hồn Quan vàng (10 điểm). Mỗi hồn trắng 1 điểm. Bắt được tượng đối thủ: 3 điểm.',
-    'Mỗi tượng đứng sau 1 ô và canh ô đó. Tượng sáng là đang Tỉnh, dùng được phép. Tượng tối là đang Quay lưng.',
+    'Mỗi tượng đứng sau 1 ô và canh ô đó. Tượng sáng là đang Tỉnh, dùng được phép (với ô nào của bạn cũng được). Tượng tối là đang Quay lưng.',
     'Đến lượt bạn: bốc hết hồn ở 1 ô, thả mỗi ô 1 hồn. Thử nhé: bấm ô sáng (ô thứ 4, 2 hồn), rồi bấm mũi tên ▶.',
     'Hồn cuối rơi vào ô Quan. Ô kế trống, ô sau có hồn » bạn ĂN. Lại trống + có hồn » ĂN DÂY. Hai tượng Ma canh các ô đó bị choáng: lần sau ăn trúng ô của chúng là bắt được (+3).',
     'Nhớ quy tắc nhìn ô kế tiếp: có hồn » bốc rải tiếp · ô Quan » dừng · trống » ăn ô sau nó. Ô Quan dưới 4 hồn trắng là Quan non, chưa ăn được.',
@@ -62,8 +62,8 @@ vi: {
     'Bay sang: hồn đầu tiên bay qua ô liền kề. Bấm ô Tú đang canh (ô sáng) rồi bấm ▶.',
     'Không có phép thì lượt này dừng ở ô Quan. Nhờ Bay sang, bạn ăn được 4 hồn và làm choáng một tượng Ma!',
     'Chú Hùng (Giữ Nhà) và thần Bạch Mã là phép phản ứng: dùng trong lượt đối thủ để huỷ một lần ăn. Khi cần, game sẽ hỏi bạn.',
-    'Đầu mỗi lượt, 1 tượng quay lưng của bạn tỉnh lại. Ăn được Hồn Quan vàng thì cứu được 1 tượng bị bắt.',
-    'Khi 5 ô của bạn trống: lấy 5 hồn trong bát rải lại, mốc đêm lên 1 nấc. Tới nấc 10 gà gáy, ván kết thúc. Ván cũng kết thúc khi cả hai ô Quan trống.',
+    'Đầu mỗi lượt, 1 tượng quay lưng của bạn tỉnh lại. Tượng đang quay lưng mà bị ăn ô thì bị bắt luôn, nên dùng phép phải tính.',
+    'Khi 5 ô của bạn trống: lấy 5 hồn trong bát rải lại (thiếu thì mượn), mốc đêm lên 1 nấc. Tới nấc 6 gà gáy, ván kết thúc và tính điểm.',
     'Xong rồi! Giờ chọn phe, xếp tượng và đấu với máy.'
   ],
   tut_play: 'Chơi ngay'
@@ -71,9 +71,9 @@ vi: {
 en: {
   back: 'Back to shop', title: 'Play online', home_sub: 'Play in your browser against the computer. Two minutes to learn.',
   play_ai: 'Play vs computer', tutorial: '2-minute tutorial', rules: 'Quick rules', newgame: 'New game', speed: 'Speed', sound: 'Sound',
-  pick_side: 'Pick a side', side_H: 'Humans', side_G: 'Ghosts', side_H_d: 'Six people of the Old Quarter. Move second, start with 3 souls.', side_G_d: 'Six old ghosts. Move first.',
+  pick_side: 'Pick a side', side_H: 'Humans', side_G: 'Ghosts', side_H_d: 'Six people of the Old Quarter. Move second, start with 1 soul.', side_G_d: 'Six old ghosts. Move first.',
   level: 'Difficulty', easy: 'Easy', normal: 'Normal',
-  arrange: 'Place your figures', arrange_d: 'A figure guards the pit it stands behind, and its sowing spell only works from that pit. The Shrine figure guards nothing but can cast from any of your pits. Tap two figures to swap them.',
+  arrange: 'Place your figures', arrange_d: 'A figure guards the pit it stands behind. Its spell works with any of your pits. The Shrine slot at the end guards nothing. Tap two figures to swap them.',
   slot: 'Pit', shrine: 'Shrine', shuffle: 'Shuffle', start: 'Start', next: 'Next', skip: 'Skip', ok: 'Got it',
   you: 'You', ai: 'Computer', bowl: 'Bowl', night: 'Night', captured: 'Captured',
   st_front: 'Awake', st_back: 'Turned away', st_cap: 'Captured',
@@ -85,12 +85,12 @@ en: {
   how_sow: 'Pick pit {pits}, then a direction.', how_seal: 'Pick any small pit to seal.',
   sealed_pick: 'Seal placed. Now pick a pit to sow.',
   rev_pick: 'Reverse after which soul? Tap a numbered pit.', no_rev: 'Don\'t reverse',
-  reseed: '{s} has no souls left in its 5 pits: re-seed 5 from the bowl. Night marker moves to step {n}.',
+  reseed: '{s} has no souls left in its 5 pits: re-seed 5 from the bowl. Short? Borrow from the opponent, pay back at the end. Night marker moves to step {n}/6.',
   pass: '{s} has no pit to sow and passes.',
   extra: 'Extra turn! That sowing captured nothing, so sow once more (no spell).',
   ai_extra: 'The computer gets an extra turn.',
   react_giu: '{opp} is about to capture your pit ({n} souls). Click {f} (Guard the House) to cancel it and end their turn?',
-  react_gd: '{opp} is about to capture the Quan pit {f} guards ({n} white souls{g}). Click {f} to cancel? Each guardian saves only once.',
+  react_gd: '{opp} is about to capture the Quan pit {f} guards ({n} white souls{g}). Click {f} to cancel? Each guardian blocks only once per game.',
   with_gold: ' + the golden soul', yes_click: 'Click! Cancel it', no_keep: 'Save it',
   ev_cast: '{f}: {sp}!', ev_cap: '{s} captures {n} souls', ev_capg: '{s} captures a Quan pit: {n} souls + the golden soul!',
   ev_stun: '{f} is stunned and turns away.', ev_figcap: '{f} is captured! (+3)', ev_block: '{f} clicks! The capture is cancelled.',
@@ -103,13 +103,13 @@ en: {
   buy_note: 'The real box has 14 3D-printed pixel figures, each with a mechanical key that clicks.',
   sp: { doi_chieu: 'Reverse', tran_o: 'Seal', bay_sang: 'Fly over', them_luot: 'Extra turn', ganh_doi: 'Double load', giu_nha: 'Guard the house', guardian: 'Quan guardian' },
   spd: {
-    doi_chieu: 'During this sowing, after any soul, you may switch direction once.',
+    doi_chieu: 'While sowing your first handful, turn around once at any pit. Later handfuls follow the new direction.',
     tran_o: 'Seal any small pit. Until the start of your next turn it can\'t be picked up or captured, and all sowing skips it.',
     bay_sang: 'Your first soul flies over the next pit: start dropping in the second pit.',
     them_luot: 'If this sowing captures nothing, sow once more (no further spell).',
-    ganh_doi: 'Pick up this figure\'s pit and your neighbouring pit in the sowing direction. Sow them all, starting after that neighbour.',
+    ganh_doi: 'Also scoop up your next pit in the sowing direction, then sow it all from the pit after it.',
     giu_nha: 'Reaction in your opponent\'s turn: when they are about to capture one of your small pits » cancel it and their turn ends.',
-    guardian: 'Reaction, once a game: when the opponent is about to capture the Quan pit it guards » cancel it. If it is already turned away and that Quan falls, it is taken (+3).'
+    guardian: 'Reaction, once a game: when the opponent is about to capture the Quan pit it guards » cancel it and end their turn.'
   },
   names: { minh: 'Minh', hanh: 'Hạnh', tu: 'Tú', vy: 'Vy', co_lan: 'Auntie Lan', hung: 'Uncle Hùng', ma_tranh: 'Tiger Thrall', co_ao_trang: 'Lady in White', ma_lai: 'Flying Head', ma_da: 'Water Wraith', ma_xo: 'Corner Spirit', quy_nhap_trang: 'Risen Corpse', bach_ma: 'Bạch Mã', cao_bien: 'Cao Biền' },
   sideName: { H: 'Humans', G: 'Ghosts' },
@@ -117,13 +117,13 @@ en: {
   rules_html: `<h3>Goal</h3><p>Score more when the game ends: white soul 1 point, golden Quan soul 10, each enemy figure (or guardian) you captured 3.</p>
 <h3>A turn</h3><ol><li><b>Wake up:</b> take back your seal, wake 1 turned-away figure.</li><li><b>Spell (optional):</b> at most 1. The figure that casts turns away.</li><li><b>Sow:</b> pick up all souls in one of your pits, drop 1 in each pit, Quan pits included.</li><li><b>Look at the next pit:</b> souls » pick up and keep sowing · Quan pit » stop · empty » capture the pit after it.</li></ol>
 <h3>Capture</h3><p>Next pit empty, the one after has souls » take them. Another empty pit then souls » chain. Two empty pits in a row or a pit with souls » stop. <b>Young Quan:</b> a Quan pit with fewer than 4 white souls can't be captured yet.</p>
-<h3>Figures</h3><p>Capture an enemy pit with a guard: Awake » stunned (turns away); turned away » captured (+3). Capture a golden soul » rescue 1 of your captured figures.</p>
-<h3>Out of souls</h3><p>If your 5 pits are empty at the start of your turn: re-seed 5 from your bowl and move the night marker 1 step. Fewer than 5 » the game ends.</p>
-<h3>Game end</h3><p>Both Quan pits empty (no golden or white souls) · rooster crows at step 10 · a side can't re-seed · a side loses all 6 figures (the other side wins at once). At the end, souls left in your row go to your bowl.</p>`,
+<h3>Figures</h3><p>Capture an enemy pit with a guard: Awake » stunned (turns away); turned away » captured (+3). Spells work with any of your pits.</p>
+<h3>Out of souls</h3><p>If your 5 pits are empty at the start of your turn: re-seed 5 from your bowl (short? borrow from the opponent, pay back at the end) and move the night marker 1 step.</p>
+<h3>Game end</h3><p><b>Dawn:</b> when the night marker reaches step 6 the game ends. Souls left in your row go to your bowl, then score.</p>`,
   tut: [
     'Welcome to the Old Quarter on Ghost Night! The board has 10 small pits and a Quan pit at each end. The bottom row is yours (Humans).',
     'Each Quan pit holds a golden soul (10 points). Each white soul is 1 point. Each enemy figure you capture is 3.',
-    'Each figure stands behind a pit and guards it. A bright figure is Awake and can cast. A dark one is Turned away.',
+    'Each figure stands behind a pit and guards it. A bright figure is Awake and can cast (with any of your pits). A dark one is Turned away.',
     'Your turn: pick up all souls in one pit and drop one in each pit. Try it: tap the glowing pit (4th, 2 souls), then tap ▶.',
     'The last soul landed in the Quan pit. Next pit empty, the one after has souls » you CAPTURE. Empty again + souls » CHAIN. The two Ghost guards of those pits are stunned: capture their pits again and you take them (+3).',
     'Remember the next-pit rule: souls » keep sowing · Quan pit » stop · empty » capture the pit after it. A Quan pit with under 4 white souls is young and can\'t be captured.',
@@ -131,8 +131,8 @@ en: {
     'Fly over: your first soul skips the next pit. Tap the pit Tú guards (glowing), then ▶.',
     'Without the spell this turn would stop at the Quan pit. With Fly over you captured 4 souls and stunned a Ghost!',
     'Uncle Hùng (Guard the house) and the guardian Bạch Mã are reactions: used in the opponent\'s turn to cancel one capture. The game will ask you when it matters.',
-    'At the start of each turn, 1 of your turned-away figures wakes. Capturing a golden soul rescues 1 captured figure.',
-    'When your 5 pits are empty: re-seed 5 from your bowl and the night marker moves 1 step. At step 10 the rooster crows and the game ends. It also ends when both Quan pits are empty.',
+    'At the start of each turn, 1 of your turned-away figures wakes. A turned-away figure whose pit is captured is taken, so cast with care.',
+    'When your 5 pits are empty: re-seed 5 from your bowl and the night marker moves 1 step. At step 6 the rooster crows, the game ends and you score.',
     'Done! Now pick a side, place your figures and play the computer.'
   ],
   tut_play: 'Play now'

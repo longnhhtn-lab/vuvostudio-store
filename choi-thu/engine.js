@@ -7,7 +7,7 @@
   const OWN = { H: ['h0', 'h1', 'h2', 'h3', 'h4'], G: ['g0', 'g1', 'g2', 'g3', 'g4'] };
   const OPP = { H: 'G', G: 'H' };
   const QUAN_OF = { H: 'L', G: 'R' };          // Quan pit each side's guardian watches
-  const QUAN_MIN = 4, DAWN = 10, KOMI = 3, LAP_CAP = 36;
+  const QUAN_MIN = 4, DAWN = 10, DAWN_BASIC = 6, KOMI = 1, LAP_CAP = 36;   // v7: komi 1 (sim-balanced for both rule sets)
   const FIGS = {
     H: [['minh', 'doi_chieu'], ['hanh', 'tran_o'], ['tu', 'bay_sang'], ['vy', 'them_luot'], ['co_lan', 'ganh_doi'], ['hung', 'giu_nha']],
     G: [['ma_tranh', 'doi_chieu'], ['co_ao_trang', 'tran_o'], ['ma_lai', 'bay_sang'], ['ma_da', 'them_luot'], ['ma_xo', 'ganh_doi'], ['quy_nhap_trang', 'giu_nha']]
@@ -15,8 +15,9 @@
   const GUARDIAN = { H: 'bach_ma', G: 'cao_bien' };
   const isQuan = k => k === 'L' || k === 'R';
 
-  function newGame(order) {            // order: {H:[ids in slot order 0..5], G:[...]}
+  function newGame(order, mode) {      // order: {H:[ids in slot order 0..5], G:[...]}; mode: 'basic' (default) | 'adv'
     const s = {
+      mode: mode === 'adv' ? 'adv' : 'basic', debt: { H: 0, G: 0 },
       c: {}, gold: { L: 1, R: 1 }, store: { H: KOMI, G: 0 }, sgold: { H: 0, G: 0 }, capf: { H: 0, G: 0 },
       fig: { H: [], G: [] }, gd: { H: 'front', G: 'front' }, seal: null, night: 0,
       turn: 'G', turns: 0, end: null, extra: null
@@ -48,9 +49,12 @@
   function prepare(s) {
     const P = s.turn;
     if (OWN[P].every(k => s.c[k] === 0)) {
+      if (s.mode === 'basic' && s.store[P] < 5 && s.store[P] + s.store[OPP[P]] >= 5) {   // basic: borrow the shortfall, paid back at the end
+        const need = 5 - s.store[P]; s.store[OPP[P]] -= need; s.store[P] += need; s.debt[P] += need;
+      }
       if (s.store[P] >= 5) {
         OWN[P].forEach(k => s.c[k] += 1); s.store[P] -= 5; s.night += 1;
-        if (s.night >= DAWN) { s.end = 'dawn'; return 'dawn'; }
+        if (s.night >= (s.mode === 'basic' ? DAWN_BASIC : DAWN)) { s.end = 'dawn'; return 'dawn'; }
         return 'reseed';
       }
       s.end = 'starve'; s.starved = P; return 'starve';
@@ -63,7 +67,7 @@
   // move: {pit, dir, sk?, fid?, seal?, rev?}  rev = reverse after the rev-th drop of the first hand
   function canCast(s, P, f) { return f.st === 'front' && f.sk !== 'giu_nha'; }
   function spellPits(s, P, f) {   // pits this figure's sowing spell can start from
-    return f.slot === 5 ? OWN[P].slice() : [OWN[P][f.slot]];
+    return (s.mode === 'basic' || f.slot === 5) ? OWN[P].slice() : [OWN[P][f.slot]];
   }
   function startable(s, P) { return OWN[P].filter(k => s.c[k] > 0 && k !== sealPit(s)); }
   function ganhOk(s, P, pit, dir) { const j = RING[nxt(s, IDX[pit], dir)]; return OWN[P].includes(j); }
@@ -109,7 +113,7 @@
     if (f) { f.st = 'back'; rec('cast', { side: P, fid: f.id, sk: f.sk }); }
     if (m.sk === 'tran_o') { s.seal = { pit: m.seal, by: P }; rec('seal', { pit: m.seal }); }
     let res = sow(s, P, m, rec, ask);
-    if (m.sk === 'them_luot' && res.cap === 0 && !res.blocked && !s.end) s.extra = P;
+    if (m.sk === 'them_luot' && res.cap === 0 && (s.mode === 'basic' || !res.blocked) && !s.end) s.extra = P;
     endCheck(s);
     return res;
   }
@@ -134,7 +138,7 @@
       gold = s.gold[k]; s.sgold[P] += gold; s.gold[k] = 0;
     }
     rec('cap', { pit: k, n, goldN: gold, side: P });
-    if (gold) {      // rescue one of my captured figures
+    if (gold && s.mode !== 'basic') {      // advanced: rescue one of my captured figures
       const lost = s.fig[P].filter(f => f.st === 'cap');
       const used = new Set(s.fig[P].filter(f => f.st !== 'cap').map(f => f.slot));
       const free = [0, 1, 2, 3, 4, 5].filter(i => !used.has(i));
@@ -142,7 +146,7 @@
         const f = lost[0]; f.st = 'back'; f.slot = free[0]; s.capf[O] -= 1; rec('rescue', { side: P, fid: f.id });
       }
     }
-    if (k === QUAN_OF[O] && s.gd[O] === 'back') { s.gd[O] = 'cap'; s.capf[P] += 1; rec('gdcap', { side: P, fid: GUARDIAN[O] }); }
+    if (s.mode !== 'basic' && k === QUAN_OF[O] && s.gd[O] === 'back') { s.gd[O] = 'cap'; s.capf[P] += 1; rec('gdcap', { side: P, fid: GUARDIAN[O] }); }
     const g = OWN[O].includes(k) ? guardOf(s, O, k) : null;
     if (g) {
       if (g.st === 'front') { g.st = 'back'; rec('stun', { side: O, fid: g.id }); }
@@ -191,13 +195,14 @@
   }
   function endCheck(s) {
     if (s.end) return;
-    if (!s.gold.L && !s.gold.R && !s.c.L && !s.c.R) { s.end = 'quan'; return; }   // both Quan pits empty
-    for (const P of 'HG') if (s.fig[P].every(f => f.st === 'cap')) { s.end = 'figs'; s.allLost = P; return; }
+    if (s.mode !== 'basic' && !s.gold.L && !s.gold.R && !s.c.L && !s.c.R) { s.end = 'quan'; return; }   // advanced: both Quan pits empty
+    if (s.mode !== 'basic') for (const P of 'HG') if (s.fig[P].every(f => f.st === 'cap')) { s.end = 'figs'; s.allLost = P; return; }
     if (s.turns > 300) s.end = 'cap';
   }
   function score(s, collect) {
     const t = collect ? clone(s) : s;
     if (collect) for (const P of 'HG') OWN[P].forEach(k => { t.store[P] += t.c[k]; t.c[k] = 0; });
+    if (collect && t.debt) for (const P of 'HG') if (t.debt[P]) { t.store[P] -= t.debt[P]; t.store[OPP[P]] += t.debt[P]; t.debt[P] = 0; }
     const sc = {};
     for (const P of 'HG') sc[P] = { white: t.store[P], gold: t.sgold[P], figs: t.capf[P], total: t.store[P] + 10 * t.sgold[P] + 3 * t.capf[P] };
     return sc;
@@ -250,7 +255,7 @@
     return best;
   }
 
-  const API = { RING, OWN, OPP, QUAN_OF, GUARDIAN, FIGS, QUAN_MIN, DAWN, KOMI, isQuan, newGame, clone, startTurn, wake, prepare,
+  const API = { RING, OWN, OPP, QUAN_OF, GUARDIAN, FIGS, QUAN_MIN, DAWN, DAWN_BASIC, KOMI, isQuan, newGame, clone, startTurn, wake, prepare,
     legalMoves, startable, spellPits, canCast, ganhOk, firstHand, apply, Interrupt, score, finish, aiMove, aiReact, aiWake, guardOf, sealPit };
   if (typeof module !== 'undefined') module.exports = API; else root.OAQ = API;
 })(this);

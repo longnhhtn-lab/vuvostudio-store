@@ -159,7 +159,7 @@ function bar(side, view) {
   if (s.gd[E.OPP[side]] === 'cap') caps.push(E.GUARDIAN[E.OPP[side]]);
   const tot = v.store[side] + 10 * v.sgold[side] + 3 * s.capf[side];
   let night = '';
-  if (side === G.me) { night = `<span class="night">${T('night')} `; for (let i = 1; i <= 10; i++) night += `<i class="${i <= s.night ? 'on' : ''}${i === 10 ? ' last' : ''}"></i>`; night += '</span>'; }
+  if (side === G.me) { night = `<span class="night">${T('night')} `; const D = s.mode === 'basic' ? E.DAWN_BASIC : E.DAWN; for (let i = 1; i <= D; i++) night += `<i class="${i <= s.night ? 'on' : ''}${i === D ? ' last' : ''}"></i>`; night += '</span>'; }
   return `<span class="who"><span class="dot"></span>${sideLabel(side)} · ${side === G.me ? T('you') : T('ai')}</span>
    <span class="stat" title="${T('bowl')}"><svg viewBox="0 0 20 24"><use href="#drop"/></svg>${v.store[side]}</span>
    <span class="stat"><svg viewBox="0 0 20 24"><use href="#gdrop"/></svg>${v.sgold[side]}</span>
