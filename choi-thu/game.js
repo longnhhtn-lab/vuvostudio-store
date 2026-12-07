@@ -116,6 +116,7 @@ function buildBoard() {
     b.appendChild(el);
   }
 }
+const TALI = '<svg viewBox="0 0 18 9" width="78%" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h18v1H0zM0 8h18v1H0zM0 1h1v7H0zM17 1h1v7h-1zM2 2h1v5H2zM3 3h1v1H3zM3 5h1v1H3zM15 2h1v5h-1zM14 3h1v1h-1zM14 5h1v1h-1zM6 2h6v1H6zM6 6h6v1H6zM6 3h1v3H6zM11 3h1v3h-1zM8 4h2v1H8z"/></svg>';
 function drawPits(view, extra) {
   view = view || G.s; extra = extra || {};
   const seals = extra.seals !== undefined ? extra.seals : G.s.seals;
@@ -129,7 +130,7 @@ function drawPits(view, extra) {
     el.querySelector('.n').textContent = n + (gd ? ' + ★' : '');
     el.setAttribute('aria-label', `${k}: ${n}${gd ? ' + gold' : ''}`);
     el.querySelectorAll('.seal,.hand,.dirs,.revn').forEach(x => x.remove());
-    for (const by of 'HG') if (seals && seals[by] === k) el.insertAdjacentHTML('beforeend', `<div class="seal ${by}">卍</div>`);
+    for (const by of 'HG') if (seals && seals[by] === k) el.insertAdjacentHTML('beforeend', `<div class="seal ${by}" title="bùa">${TALI}</div>`);
     if (extra.hand && extra.hand.pit === k && extra.hand.n > 0) el.insertAdjacentHTML('beforeend', `<span class="hand">✋ ${extra.hand.n}</span>`);
     el.classList.toggle('hot', extra.hot === k);
   }
@@ -250,7 +251,7 @@ function onPit(k) {
   if (G.armed && FIGSK[G.armed] === 'tran_o' && !G.sealPick) { if (!E.startable(G.s, G.me).some(x => x !== k)) { sfx.bad(); return; } G.sealPick = k; sfx.click(); renderAll(); drawSealPreview(); promptMove(); return; }
   G.sel = G.sel === k ? null : k; renderAll(); if (G.sealPick) drawSealPreview(); promptMove();
 }
-function drawSealPreview() { const el = $(`.pit[data-pit="${G.sealPick}"]`); if (el && !el.querySelector('.seal')) el.insertAdjacentHTML('beforeend', `<div class="seal ${G.me}">卍</div>`); }
+function drawSealPreview() { const el = $(`.pit[data-pit="${G.sealPick}"]`); if (el && !el.querySelector('.seal')) el.insertAdjacentHTML('beforeend', `<div class="seal ${G.me}" title="bùa">${TALI}</div>`); }
 function onDir(d) {
   const m = { pit: G.sel, dir: d };
   if (G.armed) { const f = G.s.fig[G.me].find(x => x.id === G.armed); m.sk = f.sk; m.fid = f.id; if (f.sk === 'tran_o') m.seal = G.sealPick; }
