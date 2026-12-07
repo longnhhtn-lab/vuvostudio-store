@@ -164,7 +164,7 @@ function bar(side, view) {
   return `<span class="who"><span class="dot"></span>${sideLabel(side)} · ${side === G.me ? T('you') : T('ai')}</span>
    <span class="stat" title="${T('bowl')}"><svg viewBox="0 0 20 24"><use href="#drop"/></svg>${v.store[side]}</span>
    <span class="stat"><svg viewBox="0 0 20 24"><use href="#gdrop"/></svg>${v.sgold[side]}</span>
-   <span class="caps">${caps.map(id => `<img src="${FIG(id)}" alt="${nm(id)}" title="${nm(id)}">`).join('')}</span>${night}
+   ${s.shield[side] ? `<span class="shieldtag">${T('sp').giu_nha}</span>` : ''}<span class="caps">${caps.map(id => `<img src="${FIG(id)}" alt="${nm(id)}" title="${nm(id)}">`).join('')}</span>${night}
    <span class="score">= <b>${tot}</b></span>`;
 }
 function renderBars(view) {
@@ -255,13 +255,7 @@ function drawSealPreview() { const el = $(`.pit[data-pit="${G.sealPick}"]`); if 
 function onDir(d) {
   const m = { pit: G.sel, dir: d };
   if (G.armed) { const f = G.s.fig[G.me].find(x => x.id === G.armed); m.sk = f.sk; m.fid = f.id; if (f.sk === 'tran_o') m.seal = G.sealPick; }
-  if (m.sk === 'doi_chieu') {
-    G.phase = 'rev'; G.pending = m; G.revList = E.firstHand(G.s, G.me, m.pit, d, null); G.sel = null;
-    renderAll(); setMsg('rev_pick');
-    acts(`<button class="chip" id="aNoRev">${T('no_rev')}</button>`); $('#aNoRev').onclick = () => finishMove({ pit: m.pit, dir: m.dir });
-    return;
-  }
-  finishMove(m);
+  finishMove(m);   // v10: Reverse is asked at the moment of a relay pick-up (askReact 'reverse')
 }
 function finishMove(m) { const r = G.resolve; G.phase = null; G.sel = null; G.resolve = null; acts(''); setMsg(null); renderAll(); r(m); }
 function onFig(side, id) {
@@ -284,9 +278,11 @@ function onFig(side, id) {
 function askReact(q) {
   return new Promise(res => {
     const id = q.info.fid, opp = sideLabel(G.ai);
-    const txt = q.kind === 'giu_nha' ? fmt(T('react_giu'), { opp, n: q.info.n, f: nm(id) }) : fmt(T('react_gd'), { opp, n: q.info.n, f: nm(id), g: q.info.gold ? T('with_gold') : '' });
+    const isRev = q.kind === 'reverse';
+    const txt = isRev ? fmt(T('ask_rev'), { n: q.info.hand }) : q.kind === 'giu_nha' ? fmt(T('react_giu'), { opp, n: q.info.n, f: nm(id) }) : fmt(T('react_gd'), { opp, n: q.info.n, f: nm(id), g: q.info.gold ? T('with_gold') : '' });
+    const pic = isRev ? (G.s.fig[G.me].find(f => f.sk === 'doi_chieu') || {}).id : id;
     dlg.dataset.lock = 1;
-    openDlg(`<div class="react"><img src="${FIG(id)}" alt=""><p>${txt}</p></div><div class="row"><button class="btn line sm" id="rNo">${T('no_keep')}</button><button class="btn gold sm" id="rYes">${T('yes_click')}</button></div>`);
+    openDlg(`<div class="react"><img src="${FIG(pic)}" alt=""><p>${txt}</p></div><div class="row"><button class="btn line sm" id="rNo">${isRev ? T('rev_no') : T('no_keep')}</button><button class="btn gold sm" id="rYes">${isRev ? T('rev_yes') : T('yes_click')}</button></div>`);
     $('#rYes').onclick = () => { delete dlg.dataset.lock; closeDlg(); sfx.click(); res(true); };
     $('#rNo').onclick = () => { delete dlg.dataset.lock; closeDlg(); res(false); };
   });
@@ -319,6 +315,8 @@ async function animate(evs, P, g, m) {
     switch (e.t) {
       case 'cast': { const el = fe(e.fid); if (el) { el.classList.add('click', 'back'); } sfx.click(); toast(fmt(T('ev_cast'), { f: nm(e.fid), sp: T('sp')[e.sk] })); await sleep(650, g); break; }
       case 'seal': toast(T('ev_seal')); await sleep(400, g); break;
+      case 'shield': toast(fmt(T('ev_shield'), { s: sideLabel(e.side) })); await sleep(500, g); break;
+      case 'shielded': sfx.bad(); toast(fmt(T('ev_shielded'), { s: sideLabel(e.side) }), 1); await sleep(900, g); break;
       case 'pick': await sleep(340, g); break;
       case 'fly': await sleep(300, g); break;
       case 'drop': sfx.drop(); await sleep(230, g); break;
@@ -359,7 +357,7 @@ async function loop(g) {
         E.wake(s, P, id); renderAll(); toast(fmt(T(P === g.me ? 'woke' : 'ai_woke'), { f: nm(id) }));
       }
       const r = E.prepare(s); renderAll();
-      if (r === 'reseed') { toast(fmt(T('reseed'), { s: sideLabel(P), n: s.night })); await sleep(1200, g); }
+      if (r === 'reseed' || (r === 'dawn' && s.night)) { sfx.gold(); toast(fmt(T('reseed'), { s: sideLabel(P), n: s.night })); await sleep(1400, g); }
       if (s.end) break;
       if (r === 'pass') { toast(fmt(T('pass'), { s: sideLabel(P) })); await sleep(900, g); s.turn = E.OPP[P]; continue; }
       if (P === g.me) {

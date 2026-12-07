@@ -4,9 +4,9 @@
   "sub": "Lời nguyền phố cổ",
   "edition": "Bản Pixel in 3D · tượng bấm \"tách\"",
   "meta": [
-   "2 người · đồng đội 4–6 · luyện tập 1 người",
-   "16+ tuổi",
-   "30–45 phút"
+   "2 người · 1 trận = 2 ván đổi phe",
+   "Từ 10 tuổi",
+   "15–25 phút mỗi ván"
   ],
   "h_story": "Câu chuyện",
   "story": [
@@ -16,7 +16,7 @@
    "Ở hai đầu bàn vẫn còn hai kẻ canh cũ. <b>Bạch Mã</b> — con ngựa trắng từng chỉ đường xây thành — đứng giữ ô Quan bên trái cho người phố. <b>Cao Biền</b>, kẻ đã chôn Ấn năm 866, đứng giữ ô Quan bên phải: hắn muốn lời nguyền của mình còn mãi."
   ],
   "h_goal": "Mục tiêu",
-  "goal": "Khi ván kết thúc, bên có <b>nhiều điểm hơn</b> thắng: mỗi <b>hồn trắng</b> 1 điểm · mỗi <b>Hồn Quan vàng</b> 10 điểm · mỗi <b>tượng đối thủ bạn bắt được</b> 3 điểm.",
+  "goal": "Khi hết ván, ai <b>nhiều điểm hơn</b> thắng: mỗi <b>hồn trắng</b> 1 điểm · mỗi <b>Hồn Quan vàng</b> 10 điểm · mỗi <b>tượng bắt được</b> 3 điểm. Một trận gồm <b>2 ván đổi phe</b>, cộng điểm cả hai ván.",
   "box": [
    [
     "1",
@@ -56,164 +56,139 @@
    ]
   ],
   "box_note": "Bàn chơi, tượng, khay và hộp in 3D bằng nhựa PETG cao cấp. Mỗi đế tượng giấu một phím cơ: ấn đầu tượng xuống là nghe \"tách\". Hộp có 4 tầng: bàn cờ, khay phụ kiện, khay tượng, và sách luật + tập truyện đặt trên cùng.",
-  "h_turn": "Một lượt có 4 bước",
+  "h_turn": "Một lượt",
   "turn": [
    [
-    "1 · Tỉnh lại",
-    "Lá bùa của bạn đang nằm trên một ô? Gỡ về. Rồi <b>bắt buộc</b> xoay <b>một</b> tượng đang quay lưng của bạn về thế Tỉnh (nếu có). Hai thần canh Quan không bao giờ tỉnh lại."
+    "1 · Kiểm tra đầu lượt",
+    "Lá bùa của bạn đang trên bàn? Gỡ về. Cả 5 ô của bạn trống? <b>Cạn nhà</b>: gà gáy, dấu canh lên 1 nấc, gọi dân về."
    ],
    [
-    "2 · Phép (tuỳ chọn)",
-    "Dùng <b>tối đa 1 phép</b>: <b>bấm tượng \"tách\"</b>, đọc tên phép, rồi xoay tượng sang <b>Quay lưng</b>. Tượng phải đang Tỉnh mới dùng được."
+    "2 · Dùng phép (tuỳ chọn)",
+    "Bấm \"tách\" một tượng còn Tỉnh, đọc to tên phép, dùng. Mỗi tượng là <b>phép dùng 1 lần</b>: xong thì quay lưng tới hết ván."
    ],
    [
     "3 · Rải hồn",
-    "Bốc hết hồn ở một ô dân của bạn, chọn chiều trái hoặc phải, thả <b>mỗi ô 1 hồn</b> — kể cả ô Quan."
+    "Bốc hết hồn ở 1 ô dân của bạn, chọn trái hoặc phải, thả <b>mỗi ô 1 hồn</b>, kể cả ô quan."
    ],
    [
-    "4 · Ăn ô",
-    "Khi hết hồn trong tay, nhìn ô kế tiếp để biết bạn rải tiếp, ăn, hay dừng."
+    "4 · Xem ô kế tiếp",
+    "Có hồn » bốc rải tiếp · trống rồi có hồn » <b>ăn</b> · ô quan hoặc 2 ô trống » hết lượt."
    ]
   ],
-  "h_sow": "Rải hồn và bốc tiếp",
+  "h_sow": "Rải và bốc tiếp",
   "sow": [
-   "Thả hồn cuối cùng xong, nhìn <b>ô kế tiếp</b> theo chiều đang rải:",
-   "<b>Ô kế có hồn</b> (ô dân) » bốc hết ô đó và rải tiếp, cùng chiều.",
-   "<b>Ô kế là ô Quan</b> » dừng. Hết lượt.",
-   "<b>Ô kế trống</b> » xem trang sau: bạn có thể được ăn."
+   "Thả hồn cuối xong, nhìn <b>ô kế tiếp</b>:",
+   "<b>Ô kế có hồn</b> (ô dân của ai cũng được) » bốc hết, rải tiếp cùng chiều.",
+   "<b>Ô kế là ô quan</b>, hoặc <b>2 ô trống liền nhau</b> » hết lượt.",
+   "<b>Ô kế trống, ô sau có hồn</b> » ăn (xem dưới)."
   ],
-  "h_cap": "Ăn ô và ăn dây",
+  "h_cap": "Ăn, bắt tượng, thần chặn",
   "cap": [
-   "<b>Ô kế trống, ô sau nó có hồn</b> » ăn hết ô sau đó: cho hồn vào bát của bạn.",
-   "<b>Ăn dây:</b> sau khi ăn, nếu lại gặp 1 ô trống rồi 1 ô có hồn » ăn tiếp. Cứ thế cho đến khi gặp ô có hồn ngay sau, hoặc 2 ô trống liền nhau.",
-   "Được ăn cả ô của mình và ô Quan.",
-   "<b>Quan non:</b> ô Quan có dưới 4 hồn trắng thì chưa ăn được — lượt dừng tại đó. Hồn Quan vàng không tính vào 4."
+   "<b>Ăn:</b> ô kế trống, ô sau có hồn » lấy hết ô đó. Lại 1 ô trống rồi 1 ô có hồn » ăn tiếp. Ăn được cả ô của mình.",
+   "<b>Bắt tượng:</b> ăn ô đối thủ mà tượng gác đang quay lưng (đã dùng phép) » bắt luôn tượng, +3. Tượng ở khe Miếu không bao giờ bị bắt.",
+   "<b>Thần canh Quan:</b> lần đầu có người ăn được ô quan, Bạch Mã hoặc Cao Biền đứng cạnh <b>tự chặn</b>, hết lượt.",
+   "<b>Quan non:</b> ô quan dưới 4 hồn trắng thì chưa ăn được."
   ],
-  "h_end": "Kết thúc và tính điểm",
+  "h_end": "Hết ván và tính điểm",
   "end": [
-   "Ván kết thúc khi <b>gà gáy</b>:",
-   "Mốc trên Thước canh lên tới <b>nấc 6</b> (mỗi lần một bên phải rải lại, mốc lên 1 nấc)."
+   "Ván kết thúc khi <b>trời sáng</b> (dấu canh chạm ô đỏ, nấc 6), khi <b>cả hai ô quan trống trơn</b>, hoặc khi có người Cạn nhà mà không còn hồn.",
+   "Mỗi người lấy hồn trong 5 ô của mình; hồn trong ô quan không ai được. Một trận = 2 ván đổi phe, cộng điểm."
   ],
-  "h_click": "Bấm \"tách\": luật của tiếng bấm",
+  "h_click": "Bấm \"tách\": phép dùng 1 lần",
   "click": [
-   "<b>Đã bấm là đã dùng.</b> Tiếng \"tách\" là lời tuyên bố phép. Bấm rồi thì phải dùng phép đó ngay.",
-   "<b>Phép phản ứng</b> (Giữ Nhà, thần canh Quan): bấm <b>trước khi đối thủ nhấc hồn</b> ra khỏi ô bị ăn. Hồn đã nhấc lên rồi thì muộn.",
-   "Đối thủ đang ăn chuỗi? Bạn được bấm vào đúng ô bị ăn trong chuỗi. Những ô đã ăn trước đó vẫn tính.",
-   "<b>Bị bắt:</b> người bắt bấm tượng 3 tiếng \"tách tách tách\" rồi đặt nó trước mặt mình.",
-   "Không bấm tượng của đối thủ, trừ khi bạn vừa bắt nó."
+   "<b>Đã bấm là đã dùng.</b> Tiếng \"tách\" là lời tuyên bố phép. Mỗi tượng dùng 1 lần mỗi ván.",
+   "Dùng xong, tượng <b>quay lưng tới hết ván</b>: ô nó gác mà bị đối thủ ăn thì tượng bị bắt.",
+   "Không có phép nào chen vào lượt của đối thủ: thần canh Quan tự chặn, Giữ Nhà tự có hiệu lực.",
+   "<b>Bị bắt:</b> người bắt bấm tượng 3 tiếng \"tách tách tách\" rồi đặt trước mặt mình."
   ],
   "h_faq": "Hỏi nhanh",
   "faq": [
    [
-    "Ai đi trước? Chọn phe thế nào?",
-    "Thoả thuận hoặc tung đồng xu để chọn phe, ván sau đổi phe. Bên <b>Ma luôn đi trước</b>; bên Người đi sau được bù 1 hồn trắng vào bát ngay từ đầu."
+    "Phép đã dùng rồi, tượng có Tỉnh lại được không?",
+    "Không. Mỗi tượng là phép dùng 1 lần mỗi ván. Quay lưng là tới hết ván."
    ],
    [
-    "Lá bùa dùng để làm gì?",
-    "Mỗi bên có 1 lá. Chỉ dùng khi tượng của bạn tung phép <b>Trấn ô</b> (Hạnh hoặc Cô Áo Trắng): đặt lên 1 ô dân bất kỳ, ô đó bị khoá (không bốc, không ăn, rải bỏ qua) tới đầu lượt sau của bạn thì gỡ về."
+    "Ô kế tiếp còn hồn mà là ô của đối thủ, có bốc rải tiếp không?",
+    "Có. Ô dân của ai cũng bốc tiếp được. Chỉ ô quan là dừng."
    ],
    [
-    "\"Bát\" là đồ vật nào?",
-    "Không phải đồ vật riêng: là khoảng bàn ngay trước mặt bạn, nơi để hồn đã ăn và tượng đã bắt. Cuối ván đếm điểm ở đó."
+    "Rải hết vòng, gặp lại ô vừa bốc thì sao?",
+    "Vẫn thả 1 hồn vào đó như mọi ô khác."
    ],
    [
-    "Thước canh và thẻ nhân vật dùng thế nào?",
-    "Thước canh là đồng hồ của đêm: 1 hồn trắng làm mốc ở nấc 0, mỗi lần một bên rải lại thì mốc lên 1 nấc, tới nấc 6 là gà gáy, hết ván. Thẻ nhân vật để tra phép và đọc truyện: bày trước mặt theo thứ tự khe tượng; tượng bị bắt thì úp thẻ lại."
+    "Tôi ăn ô của chính mình được không?",
+    "Được, và tượng của bạn gác ô đó không sao."
    ],
    [
-    "Rải qua ô có bùa thì sao?",
-    "Bỏ qua ô đó như nó không có trên bàn. Lúc nhìn \"ô kế tiếp\" cũng bỏ qua nó."
+    "Ăn ô có tượng đối thủ đang Tỉnh thì sao?",
+    "Ô vẫn bị ăn, tượng không bị bắt."
    ],
    [
-    "Ăn ô của chính mình có làm tượng mình bị choáng?",
-    "Không. Tượng chỉ bị ảnh hưởng khi đối thủ ăn ô nó canh."
+    "Thần chặn ai?",
+    "Bất kỳ ai ăn được ô quan cạnh thần lần đầu tiên, kể cả phe mà thần đứng gần."
    ],
    [
-    "Hồn trong ô Quan có được bốc để rải?",
-    "Không bao giờ. Chỉ bốc từ ô dân của bạn."
+    "Ô quan chỉ có Hồn Quan vàng, không có hồn trắng, ăn được không?",
+    "Không. Phải có ít nhất 4 hồn trắng. Lượt dừng ở đó, thần vẫn Tỉnh."
    ],
    [
-    "Tượng bị bắt rồi thì sao?",
-    "Nó nằm trước mặt người bắt đến hết ván (+3 điểm cho họ). Khe của nó trống, ô đó không còn ai canh."
+    "Đang ăn liền 3 ô thì bị chặn ở ô thứ 3. Hai ô trước có mất không?",
+    "Không. Chỉ lần ăn bị chặn không tính, và hết lượt ngay."
    ],
    [
-    "Hai phép cùng lúc được không?",
-    "Mỗi lượt tối đa 1 phép (Trấn Ô cũng tính). Giữ Nhà dùng trong lượt đối thủ nên không tính."
+    "Bị chặn thì phép Thêm lượt còn không?",
+    "Không. Bị thần hoặc Giữ Nhà chặn là hết lượt."
    ],
    [
-    "Thần canh Quan có bị choáng như tượng thường?",
-    "Không. Thần chỉ phản ứng khi đối thủ ăn ô Quan nó canh, và chỉ một lần."
+    "Gánh đôi mà một trong hai ô trống?",
+    "Không dùng được. Cả hai ô phải có hồn và liền nhau trong hàng của bạn."
    ],
    [
-    "Vặn thân tượng để xoay được không?",
-    "Không. Nhấc cả tượng lẫn đế lên rồi xoay. Thân tượng cắm vào phím bấm, vặn mạnh sẽ lỏng."
+    "Đổi chiều mà không có lần bốc tiếp nào?",
+    "Phép không có tác dụng, nhưng vẫn tính là đã dùng."
    ],
    [
-    "Ô Quan đã mất Hồn Quan vàng nhưng còn hồn trắng?",
-    "Ván vẫn tiếp tục. Ô đó vẫn ăn được khi có từ 4 hồn trắng trở lên."
+    "Bấm tượng rồi mới thấy phép không dùng được?",
+    "Tượng vẫn quay lưng, mất phép đó. Bạn rải bình thường."
    ],
    [
-    "Tất cả ô còn hồn của tôi đều đang bị dán bùa?",
-    "Bạn mất lượt đó (vẫn được Tỉnh lại 1 tượng). Bùa sẽ được gỡ vào đầu lượt sau của đối thủ."
+    "Hai lá bùa cùng nằm trên bàn được không?",
+    "Được, nhưng mỗi ô chỉ một lá."
    ],
    [
-    "Hết ván, hồn còn trong ô Quan tính cho ai?",
-    "Không ai. Mỗi bên chỉ lấy hồn còn trong 5 ô dân của mình."
+    "Rải lại có phải là gà gáy không?",
+    "Không có \"rải lại\". Chỉ khi 5 ô của bạn trống sạch lúc đầu lượt (Cạn nhà) mới đẩy dấu canh."
    ],
    [
-    "Cả hai ô Quan đều trống rồi thì sao?",
-    "Ván vẫn tiếp tục tới lúc gà gáy. Ô Quan sẽ có hồn lại khi có người rải qua, và lại ăn được khi đủ 4 hồn trắng."
+    "Dấu chạm ô đỏ đúng lúc tôi Cạn nhà, tôi còn đi lượt đó không?",
+    "Không. Trời sáng là hết ván ngay, tính điểm."
    ],
    [
-    "Hai bên đều thiếu hồn để rải lại thì sao?",
-    "Rất hiếm. Nếu bát của cả hai bên cộng lại vẫn không đủ 5 hồn, ván kết thúc ngay và tính điểm."
+    "Hồn bù của phe Người có tính điểm không?",
+    "Có, và dùng được khi gọi dân về."
    ],
    [
-    "Có luật nâng cao không?",
-    "Có. Luật in chính là luật cơ bản, dễ học. Sách có thêm 1 trang <b>Luật nâng cao</b> (phép theo ô, cứu tượng, bắt thần, kết thúc khi hai ô Quan trống…) cho ai muốn tính toán sâu hơn."
+    "Hết ván, hồn trong ô quan tính cho ai?",
+    "Không ai. Mỗi người chỉ lấy hồn trong 5 ô của mình."
+   ],
+   [
+    "Ván 2 ai đi trước?",
+    "Phe Ma, tức là người chơi Người ở ván 1."
    ],
    [
     "Bộ trò chơi làm bằng chất liệu gì?",
     "Toàn bộ hộp, bàn chơi, tượng và quân được in 3D bằng nhựa PETG cao cấp: bền, dai, chịu va đập và không giòn gãy như PLA, an toàn khi cầm chơi. Mỗi bộ được lắp ráp và kiểm tra thủ công tại xưởng VuVo Studio, Hà Nội."
-   ],
-   [
-    "Lá bùa đã bày trước mặt từ đầu. Lượt đầu tôi có phải làm gì với nó không?",
-    "Không. Lúc bày bàn, bùa chỉ để trước mặt, chưa nằm trên ô nào. Bước 1 chỉ gỡ bùa khi nó đang nằm trên một ô."
-   ],
-   [
-    "Hai lá bùa cùng nằm trên bàn được không?",
-    "Được, nhưng không chung một ô. Mỗi bên gỡ lá của mình ở bước 1 lượt của mình."
-   ],
-   [
-    "Đánh thức tượng có bắt buộc không?",
-    "Có. Có tượng quay lưng thì mỗi lượt phải đánh thức đúng 1 tượng (trừ hai thần)."
-   ],
-   [
-    "Đối thủ ăn liền 3 ô, tôi chặn ô thứ 3. Hai ô trước có bị trả lại?",
-    "Không. Chỉ lần ăn bị chặn mới huỷ, và đối thủ hết lượt ngay."
-   ],
-   [
-    "Bị chặn thì phép Thêm lượt còn không?",
-    "Không. Bị chặn là hết lượt."
-   ],
-   [
-    "Mốc lên nấc 6 đúng lúc tôi rải lại, tôi còn đi lượt đó không?",
-    "Không. Gà gáy là hết ván ngay, tính điểm."
    ]
   ],
   "h_modes": "Cách chơi khác",
   "modes": [
    [
-    "Đồng đội 4–6 người",
-    "Chia mỗi bên thành 2 hoặc 3 người, mỗi người giữ 3 hoặc 2 tượng. Đồng đội thay phiên quyết định lượt rải. Phép của tượng nào chỉ chủ của tượng đó được dùng. Được bàn nhau, nhưng phải nói to."
+    "Ván đầu tiên",
+    "Mỗi bên chỉ 3 tượng (Đổi chiều, Bay sang, Thêm lượt), dấu canh bắt đầu ở nấc 2, không bù hồn. Học trong 5 phút."
    ],
    [
-    "Luyện tập 1 người",
-    "Bạn chơi bên Người. Ma tự động: luôn bốc ô Ma nhiều hồn nhất, rải về phía hàng Người; tự dùng Giữ Nhà khi bạn sắp ăn từ 3 hồn trở lên; không dùng phép khác. Thắng nếu hơn Ma từ 10 điểm."
-   ],
-   [
-    "Ván nhanh 20 phút",
-    "Không dùng hai thần canh Quan. Gà gáy ở nấc 4 của Thước canh thay vì nấc 6."
+    "Đồng đội 4 người",
+    "Mỗi phe 2 người, mỗi người giữ 3 tượng; hai người thay nhau rải, được bàn nhau nhưng phải nói to."
    ]
   ],
   "store": [
@@ -281,9 +256,9 @@
   "sub": "Curse of the Old Quarter",
   "edition": "3D-printed pixel edition · clicky figures",
   "meta": [
-   "2 players · teams 4–6 · solo practice",
-   "Ages 16+",
-   "30–45 min"
+   "2 players · a match = 2 games, swap sides",
+   "Ages 10+",
+   "15–25 min per game"
   ],
   "h_story": "The story",
   "story": [
@@ -293,7 +268,7 @@
    "At the two ends of the board, two old keepers still stand. <b>Bạch Mã</b>, the White Horse who once showed where to build the citadel, guards the left Quan pit for the people. <b>Cao Biền</b>, who buried the Seal in 866, guards the right Quan pit: he wants his curse to last forever."
   ],
   "h_goal": "Goal",
-  "goal": "When the game ends, the side with <b>more points</b> wins: each <b>white soul</b> 1 · each <b>golden Quan soul</b> 10 · each <b>enemy figure you captured</b> 3.",
+  "goal": "When the game ends, the higher score wins: each <b>white soul</b> 1 · each <b>golden Quan soul</b> 10 · each <b>figure you captured</b> 3. A match is <b>2 games, swapping sides</b>, scores added.",
   "box": [
    [
     "1",
@@ -333,164 +308,119 @@
    ]
   ],
   "box_note": "Board, figures, trays and box are 3D-printed in premium PETG. Every base hides a mechanical key switch: press the figure down and it clicks. The box has 4 layers: board, accessory tray, figure tray, and the two booklets on top.",
-  "h_turn": "A turn has 4 steps",
+  "h_turn": "A turn",
   "turn": [
    [
-    "1 · Wake up",
-    "Is your talisman on a pit? Take it back. Then you <b>must</b> turn <b>one</b> of your turned-away figures back to Awake (if any). The two guardians never wake up again."
+    "1 · Check",
+    "Your talisman on the board? Take it back. All 5 of your pits empty? <b>Empty house</b>: the rooster crows, marker up 1 step, call the villagers back."
    ],
    [
-    "2 · Spell (optional)",
-    "Use <b>at most 1 spell</b>: <b>click the figure</b>, call the spell's name, then turn it <b>away</b>. Only an Awake figure can cast."
+    "2 · Cast (optional)",
+    "Click an Awake figure, say the spell, use it. Each figure is a <b>one-shot spell</b>: afterwards it stays turned away."
    ],
    [
     "3 · Sow",
-    "Pick up every soul from one of your small pits, choose left or right, and drop <b>1 soul in each pit</b> — Quan pits too."
+    "Take all souls from one of your small pits, choose left or right, drop <b>1 in each pit</b>, Quan pits included."
    ],
    [
-    "4 · Capture",
-    "When your hand is empty, look at the next pit to see whether you keep sowing, capture, or stop."
+    "4 · Next pit",
+    "Souls » keep sowing · empty then souls » <b>capture</b> · a Quan pit or 2 empty pits » turn over."
    ]
   ],
-  "h_sow": "Sowing and relay",
+  "h_sow": "Sowing and relays",
   "sow": [
-   "After the last soul drops, look at the <b>next pit</b> in the same direction:",
-   "<b>It has souls</b> (small pit) » pick them all up and keep sowing, same direction.",
-   "<b>It is a Quan pit</b> » stop. Your turn ends.",
-   "<b>It is empty</b> » see the next page: you may capture."
+   "After your last soul, look at the <b>next pit</b>:",
+   "<b>It has souls</b> (anyone's small pit) » pick them up, keep sowing the same way.",
+   "<b>A Quan pit</b>, or <b>2 empty pits in a row</b> » turn over.",
+   "<b>Empty, then a pit with souls</b> » capture (below)."
   ],
-  "h_cap": "Capture and chain capture",
+  "h_cap": "Capturing, figures, guardians",
   "cap": [
-   "<b>Next pit empty, the one after it has souls</b> » capture that pit: its souls go into your bowl.",
-   "<b>Chain:</b> after a capture, if you meet another empty pit followed by a pit with souls, capture again. Keep going until a pit with souls comes straight after, or two empty pits in a row.",
-   "You may capture your own pits and the Quan pits.",
-   "<b>Young Quan:</b> a Quan pit with fewer than 4 white souls cannot be captured yet — your turn stops there. The golden soul does not count toward the 4."
+   "<b>Capture:</b> next pit empty, the one after has souls » take them all. Another empty pit then souls » chain. Your own pits count too.",
+   "<b>Capturing figures:</b> capture an enemy pit whose guard is turned away (its spell used) » take the figure, +3. Shrine figures are never captured.",
+   "<b>Quan guardians:</b> the first time anyone captures a Quan pit, Bạch Mã or Cao Biền next to it <b>blocks automatically</b>; turn over.",
+   "<b>Young Quan:</b> a Quan pit with under 4 white souls can't be captured."
   ],
-  "h_end": "End and scoring",
+  "h_end": "Game end and scoring",
   "end": [
-   "The game ends at <b>cock-crow</b>:",
-   "The Night track marker reaches <b>step 6</b> (it moves up 1 step every time a side re-seeds)."
+   "The game ends at <b>dawn</b> (marker on the red step 6), when <b>both Quan pits are empty</b>, or when an empty house has no souls left.",
+   "Each player takes the souls in their own 5 pits; Quan-pit souls count for nobody. A match = 2 games, swap sides, add the scores."
   ],
-  "h_click": "The click rules",
+  "h_click": "The click: one-shot spells",
   "click": [
-   "<b>A click is a promise.</b> The click announces a spell. Once you click, you must use that spell right away.",
-   "<b>Reactions</b> (Guard the House, the Quan guardians): click <b>before your opponent lifts the souls</b> out of the pit. Once the souls are lifted, it is too late.",
-   "Opponent in the middle of a chain capture? You may click on any pit in the chain. Pits already taken stay taken.",
-   "<b>Captured:</b> the capturer clicks the figure three times — click, click, click — and puts it in front of them.",
-   "Never click an opponent's figure, unless you have just captured it."
+   "<b>Clicked means cast.</b> The click announces the spell. Each figure casts once per game.",
+   "Afterwards the figure <b>stays turned away</b>: if its pit is captured, the figure is captured.",
+   "No spell interrupts your opponent's turn: guardians block automatically, Guard the House just works.",
+   "<b>Captured:</b> the captor clicks it 3 times, \"click click click\", and keeps it."
   ],
   "h_faq": "Quick answers",
   "faq": [
    [
-    "Who goes first? How do we pick sides?",
-    "Agree or flip a coin, and swap sides next game. The <b>Ghosts always go first</b>; the Humans start with 1 white soul in their bowl."
+    "Can a figure wake up again after casting?",
+    "No. Each figure is a one-shot spell per game; once turned away it stays turned away."
    ],
    [
-    "What are the talismans for?",
-    "One per side, used only when your figure casts <b>Seal</b> (Hạnh or Cô Áo Trắng): place it on any small pit, which is locked (no pick-up, no capture, sowing skips it) until the start of your next turn."
+    "The next pit has souls but belongs to my opponent. Do I keep sowing?",
+    "Yes. Any small pit is picked up. Only a Quan pit stops you."
    ],
    [
-    "What is the \"bowl\"?",
-    "Not a separate item: the table space in front of you for your captured souls and figures. You score it at the end."
+    "Can I capture my own pit?",
+    "Yes, and the figure guarding it is not affected."
    ],
    [
-    "How do the night track and character cards work?",
-    "The night track is the night's clock: a white soul marker starts on 0 and moves up 1 step each time a side re-seeds; at step 6 the rooster crows and the game ends. Character cards are your spell reference and story: lay them out in slot order; turn a card face down when its figure is captured."
+    "I capture a pit whose guard is Awake?",
+    "The pit is captured; the figure is not."
    ],
    [
-    "What about a sealed pit when sowing?",
-    "Skip it as if it were not on the board — also when you look at \"the next pit\"."
+    "Who do the guardians block?",
+    "Anyone who captures the Quan pit next to them for the first time, either side."
    ],
    [
-    "If I capture my own pit, is my guard stunned?",
-    "No. Guards are only affected when the opponent captures the pit they guard."
+    "A Quan pit holds only its golden soul. Can I capture it?",
+    "No. It needs at least 4 white souls. Your turn stops there; the guardian stays Awake."
    ],
    [
-    "Can I pick up souls from a Quan pit to sow?",
-    "Never. You only pick up from your own small pits."
+    "I captured 3 pits in a row and was blocked on the 3rd. Do I lose the first two?",
+    "No. Only the blocked capture is cancelled, and the turn ends."
    ],
    [
-    "What happens to a captured figure?",
-    "It stays in front of its captor until the end (+3 for them). Its slot is empty and that pit has no guard."
+    "Does Extra turn work after a block?",
+    "No. A block by a guardian or Guard the House ends the turn."
    ],
    [
-    "Two spells in one turn?",
-    "At most 1 spell per turn (Seal counts). Guard the House is used in the opponent's turn, so it does not count."
+    "Can both talismans be on the board at once?",
+    "Yes, but only one per pit."
    ],
    [
-    "Can a guardian be stunned like other figures?",
-    "No. A guardian only reacts when the opponent captures its Quan pit, and only once."
+    "Does normal sowing move the night marker?",
+    "No. Only an empty house (all 5 of your pits empty at the start of your turn) moves it."
    ],
    [
-    "Can I twist the body to turn a figure?",
-    "No. Lift the whole figure with its base and turn it. The body sits on the key switch; twisting loosens it."
+    "The marker reaches the red step during my empty house. Do I still play?",
+    "No. Dawn ends the game at once; score it."
    ],
    [
-    "A Quan pit has lost its golden soul but still has white souls?",
-    "The game goes on. That pit can still be captured once it has 4 or more white souls."
+    "Does the Humans' bonus soul score?",
+    "Yes, and it can be called back onto the board."
    ],
    [
-    "All my pits that still have souls are sealed?",
-    "You pass that turn (you still wake 1 figure). The talisman comes off at the start of your opponent's next turn."
-   ],
-   [
-    "At the end, who gets the souls left in the Quan pits?",
-    "Nobody. Each side only collects the souls in its own 5 small pits."
-   ],
-   [
-    "Both Quan pits are empty. Now what?",
-    "Play on until cock-crow. The Quan pits fill up again as souls are sown into them, and can be captured again at 4 white souls."
-   ],
-   [
-    "Neither bowl has enough souls to re-seed?",
-    "Very rare. If both bowls together hold fewer than 5 souls, the game ends at once and you score."
-   ],
-   [
-    "Are there advanced rules?",
-    "Yes. The main rules are the easy basic rules. The rulebook adds an <b>Advanced rules</b> page (spells by pit, rescues, trophy guardians, ending when both Quan pits are empty…) for players who want more tactics."
+    "Who goes first in game 2?",
+    "The Ghosts, played by whoever was Humans in game 1."
    ],
    [
     "What is the set made of?",
     "The box, board, figures and pieces are 3D-printed in premium PETG: tough, impact-resistant and less brittle than PLA, safe to handle. Every set is hand-assembled and checked at the VuVo Studio workshop in Hanoi."
-   ],
-   [
-    "My talisman was laid out at setup. Do I do anything with it on the first turn?",
-    "No. At setup it sits in front of you, not on a pit. Step 1 only takes it back when it is on a pit."
-   ],
-   [
-    "Can both talismans be on the board at once?",
-    "Yes, but not on the same pit. Each side takes its own back in step 1 of its own turn."
-   ],
-   [
-    "Is waking a figure compulsory?",
-    "Yes. If you have a turned-away figure, wake exactly 1 each turn (not the guardians)."
-   ],
-   [
-    "They capture 3 pits in a row and I block the 3rd. Do they give back the first two?",
-    "No. Only the blocked capture is cancelled, and their turn ends at once."
-   ],
-   [
-    "Does Extra turn still work after a block?",
-    "No. A block ends the turn."
-   ],
-   [
-    "The marker reaches step 6 when I re-seed. Do I still play?",
-    "No. Cock-crow ends the game at once; score it."
    ]
   ],
   "h_modes": "Other ways to play",
   "modes": [
    [
-    "Teams, 4–6 players",
-    "Split each side into 2 or 3 players holding 3 or 2 figures each. Teammates take turns choosing the sowing. Only a figure's owner may cast its spell. Talk it over — out loud."
+    "First game",
+    "3 figures each (Reverse, Fly over, Extra turn), marker starts on step 2, no bonus soul. Learn it in 5 minutes."
    ],
    [
-    "Solo practice",
-    "You play the Humans. The automatic Ghosts always pick up their richest pit and sow towards your row; they use Guard the House when you are about to capture 3 or more souls; they cast no other spell. Win by 10 points or more."
-   ],
-   [
-    "Quick game, 20 min",
-    "Leave out the two guardians. The rooster crows at step 4 of the Night track instead of step 6."
+    "Teams of 4",
+    "2 players per side, each holds 3 figures; take turns sowing, talk it over out loud."
    ]
   ],
   "store": [

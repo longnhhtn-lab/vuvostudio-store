@@ -137,3 +137,82 @@ en: {
   ],
   tut_play: 'Play now'
 }};
+
+/* ===== v10 rules (bản rút gọn, 07/12/2026) ===== */
+Object.assign(window.I18N.vi, {
+  side_H_d: 'Sáu người phố cổ. Đi sau, được 1 hồn bù.', side_G_d: 'Sáu hồn ma cũ. Đi trước.',
+  arrange_d: 'Mỗi tượng là một phép dùng 1 lần. Tượng đứng sau ô nào thì gác ô đó. Khe Miếu ở đầu bàn không gác ô nào nên tượng ở đó không bao giờ bị bắt. Bấm 2 tượng để đổi chỗ.',
+  your_turn: 'Lượt của bạn. Chọn một ô sáng để rải, hoặc bấm một tượng còn Tỉnh để dùng phép (mỗi tượng dùng 1 lần).',
+  ask_rev: 'Đổi chiều: bạn vừa bốc {n} hồn để rải tiếp. Đổi hướng rải tại đây?', rev_yes: 'Đổi chiều!', rev_no: 'Chưa, để lần sau',
+  reseed: '{s} Cạn nhà! Ò ó o! Gà gáy, dấu canh lên nấc {n}/6. Gọi dân về: mỗi ô 1 hồn, từ ô 1 (thiếu thì đặt tới đâu hay tới đó).',
+  extra: 'Thêm lượt! Lần rải vừa rồi không ăn được gì, bạn rải thêm 1 lần (không dùng phép).',
+  ev_block: '{f} chặn! Lần đầu có người ăn ô quan này: không tính, hết lượt.',
+  ev_shield: '{s} dùng Giữ Nhà: tới lượt sau của họ, không ai ăn được ô dân của họ.', ev_shielded: 'Giữ Nhà! Không ăn được ô của {s}. Hết lượt.',
+  end_starve: '{s} Cạn nhà mà không còn hồn nào để gọi dân về.', end_dawn: 'Ò ó o! Dấu canh chạm ô đỏ: trời sáng.',
+  rules_html: `<h3>Mục tiêu</h3><p>Nhiều điểm hơn khi hết ván: hồn trắng 1 điểm, Hồn Quan vàng 10 điểm, mỗi tượng bắt được 3 điểm. Một trận thật gồm 2 ván, đổi phe, cộng điểm.</p>
+<h3>Một lượt</h3><ol><li><b>Kiểm tra đầu lượt:</b> gỡ lá bùa của mình (nếu đang trên bàn). 5 ô của bạn đều trống » Cạn nhà.</li><li><b>Phép (tuỳ chọn):</b> tối đa 1 phép. Mỗi tượng là <b>phép dùng 1 lần</b>: dùng xong quay lưng tới hết ván.</li><li><b>Rải:</b> bốc hết hồn ở 1 ô của bạn, thả mỗi ô 1 hồn, kể cả ô quan.</li><li><b>Nhìn ô kế tiếp:</b> có hồn » bốc rải tiếp · ô quan hoặc 2 ô trống » dừng · trống rồi có hồn » ăn, lặp lại » ăn tiếp.</li></ol>
+<h3>4 điều mới</h3><p><b>Quan non:</b> ô quan dưới 4 hồn trắng thì chưa ăn được.<br><b>Bắt tượng:</b> ăn ô đối thủ mà tượng gác đang quay lưng » bắt luôn tượng (+3). Tượng còn Tỉnh thì không sao; tượng ở khe Miếu không bao giờ bị bắt.<br><b>Thần canh Quan:</b> lần đầu có người ăn được ô quan, thần đứng cạnh tự chặn, hết lượt.<br><b>Cạn nhà – Gà gáy:</b> đầu lượt 5 ô trống » dấu canh +1, gọi dân về (tối đa 5 hồn, từ ô 1). Rải bình thường không đẩy thước.</p>
+<h3>Hết ván</h3><p>Dấu canh chạm ô đỏ (nấc 6) · cả hai ô quan trống trơn · Cạn nhà mà không còn hồn. Hồn trong 5 ô của ai thì về người đó; hồn trong ô quan không ai được.</p>`,
+  tut: [
+    'Chào mừng tới phố cổ đêm Rằm! Bàn có 10 ô dân và 2 ô quan ở hai đầu. Hàng ô phía dưới là của bạn (Phe Người).',
+    'Mỗi ô quan giữ 1 Hồn Quan vàng (10 điểm). Mỗi hồn trắng 1 điểm. Bắt được tượng đối thủ: 3 điểm.',
+    'Mỗi tượng là một phép dùng 1 lần, và gác ô nó đứng sau. Tượng sáng là còn Tỉnh (chưa dùng phép). Tượng tối là đã Quay lưng.',
+    'Đến lượt bạn: bốc hết hồn ở 1 ô, thả mỗi ô 1 hồn. Thử nhé: bấm ô sáng (ô thứ 4, 2 hồn), rồi bấm mũi tên ▶.',
+    'Hồn cuối rơi vào ô quan. Ô kế trống, ô sau có hồn » bạn ĂN. Lại trống + có hồn » ĂN TIẾP. Hai tượng Ma gác các ô đó còn Tỉnh nên không sao. Tượng đã quay lưng thì sẽ bị bắt (+3).',
+    'Nhớ quy tắc nhìn ô kế tiếp: có hồn » bốc rải tiếp · ô quan » dừng · trống rồi có hồn » ăn. Ô quan dưới 4 hồn trắng là quan non, chưa ăn được.',
+    'Giờ đến phép. Mỗi lượt được dùng 1 phép: bấm tượng “tách”, dùng xong tượng quay lưng tới hết ván. Thử: bấm Tú (phép Bay sang).',
+    'Bay sang: hồn đầu tiên bay qua 1 ô. Bấm ô sáng thứ 3 rồi bấm ▶.',
+    'Không có phép thì lượt này dừng ở ô quan. Nhờ Bay sang, bạn ăn được 4 hồn! Nhưng Tú giờ đã quay lưng: ô 3 của bạn mà bị ăn thì mất Tú.',
+    'Bạch Mã và Cao Biền đứng cạnh hai ô quan: lần đầu có người ăn được ô quan, thần tự chặn. Chú Hùng có phép Giữ Nhà: lượt tới đối thủ không ăn được ô nào của bạn.',
+    'Tượng đã dùng phép thì quay lưng mãi. Ô nó gác mà bị đối thủ ăn thì tượng bị bắt luôn, nên dùng phép phải tính.',
+    'Đầu lượt mà 5 ô của bạn trống sạch: Cạn nhà! Gà gáy, dấu canh lên 1 nấc, gọi dân về. Dấu chạm ô đỏ (nấc 6): trời sáng, hết ván, tính điểm.',
+    'Xong rồi! Giờ chọn phe, xếp tượng và đấu với máy. Ngoài đời, một trận gồm 2 ván đổi phe.'
+  ]
+});
+Object.assign(window.I18N.vi.spd, {
+  doi_chieu: 'Một lần trong lượt, đúng lúc bốc một ô lên để rải tiếp, bạn được đổi hướng rải. (Game sẽ hỏi bạn lúc đó.)',
+  tran_o: 'Đặt lá bùa lên 1 ô dân chưa có bùa (không phải ô bạn sắp bốc). Tới đầu lượt sau của bạn, ô đó coi như không có trên bàn.',
+  bay_sang: 'Hồn đầu tiên bay qua 1 ô (kể cả ô quan): bắt đầu thả từ ô thứ hai.',
+  them_luot: 'Rải xong mà không ăn được gì thì rải thêm 1 lần (không dùng thêm phép). Bị chặn thì không được.',
+  ganh_doi: 'Bốc cùng lúc 2 ô liền nhau của bạn (cả hai phải có hồn), rải từ ô ngay sau ô thứ hai.',
+  giu_nha: 'Đặt bùa vào rãnh cạnh khe Miếu. Tới đầu lượt sau của bạn, đối thủ không ăn được ô dân nào của bạn.',
+  guardian: 'Tự động: lần đầu tiên có người (bất kỳ phe nào) ăn được ô quan cạnh thần, thần chặn lại, hết lượt.'
+});
+Object.assign(window.I18N.en, {
+  arrange_d: 'Each figure is a one-shot spell and guards the pit it stands behind. The Shrine slot at the end guards nothing, so a figure there is never captured. Tap two figures to swap them.',
+  your_turn: 'Your turn. Pick one of your glowing pits to sow, or tap an Awake figure to cast its spell (each figure casts once).',
+  ask_rev: 'Reverse: you just picked up {n} souls to keep sowing. Turn around here?', rev_yes: 'Reverse!', rev_no: 'Not yet',
+  reseed: '{s}: empty house! The rooster crows, marker to step {n}/6. Call the villagers back: 1 per pit from pit 1 (as many as you have).',
+  extra: 'Extra turn! That sowing captured nothing, so sow once more (no spell).',
+  ev_block: '{f} blocks! First capture of this Quan pit: cancelled, turn over.',
+  ev_shield: '{s} casts Guard the House: until their next turn, none of their small pits can be captured.', ev_shielded: 'Guard the House! {s}\'s pits are protected. Turn over.',
+  end_starve: '{s} has an empty house and no souls to call back.', end_dawn: 'The rooster crows! The marker reached the red step: dawn.',
+  rules_html: `<h3>Goal</h3><p>Score more when the game ends: white soul 1, golden Quan soul 10, each figure you captured 3. A real match is 2 games, swapping sides, scores added.</p>
+<h3>A turn</h3><ol><li><b>Check:</b> take your talisman back (if it is on the board). All 5 of your pits empty » empty house.</li><li><b>Spell (optional):</b> at most 1. Each figure is a <b>one-shot spell</b>: afterwards it stays turned away.</li><li><b>Sow:</b> pick up all souls in one of your pits, drop 1 in each pit, Quan pits included.</li><li><b>Next pit:</b> souls » keep sowing · Quan pit or 2 empty pits » stop · empty then souls » capture, repeat » chain.</li></ol>
+<h3>4 new things</h3><p><b>Young Quan:</b> a Quan pit with under 4 white souls can't be captured.<br><b>Capturing figures:</b> capture an enemy pit whose guard is turned away » take the figure too (+3). Awake guards are safe; Shrine figures are never captured.<br><b>Quan guardians:</b> the first time anyone captures a Quan pit, the guardian next to it blocks it; turn over.<br><b>Empty house – cock-crow:</b> all 5 pits empty at your turn start » marker +1, call back up to 5 souls from pit 1. Normal sowing never moves the marker.</p>
+<h3>Game end</h3><p>Marker reaches the red step 6 · both Quan pits empty · an empty house with no souls. Souls in your 5 pits are yours; souls in Quan pits count for nobody.</p>`,
+  tut: [
+    'Welcome to the Old Quarter on Ghost Night! The board has 10 small pits and a Quan pit at each end. The bottom row is yours (Humans).',
+    'Each Quan pit holds a golden soul (10 points). Each white soul is 1 point. Each enemy figure you capture is 3.',
+    'Each figure is a one-shot spell and guards the pit it stands behind. Bright = Awake (spell unused). Dark = Turned away.',
+    'Your turn: pick up all souls in one pit and drop one in each pit. Try it: tap the glowing pit (4th, 2 souls), then tap ▶.',
+    'The last soul landed in the Quan pit. Next pit empty, the one after has souls » you CAPTURE. Empty again + souls » CHAIN. The Ghost guards of those pits are Awake, so they are safe. Turned-away guards would be captured (+3).',
+    'Remember the next-pit rule: souls » keep sowing · Quan pit » stop · empty then souls » capture. A Quan pit with under 4 white souls is young and can\'t be captured.',
+    'Now spells. You may cast 1 spell a turn: click the figure; afterwards it stays turned away for the rest of the game. Try it: tap Tú (Fly over).',
+    'Fly over: your first soul skips one pit. Tap the 3rd glowing pit, then ▶.',
+    'Without the spell this turn would stop at the Quan pit. With Fly over you captured 4 souls! But Tú is now turned away: if your pit 3 is captured, you lose Tú.',
+    'Bạch Mã and Cao Biền stand by the Quan pits: the first time anyone captures a Quan pit, its guardian blocks it. Uncle Hùng\'s Guard the House protects all your pits until your next turn.',
+    'A figure that has cast stays turned away. If its pit is captured, the figure is captured too, so cast with care.',
+    'If your 5 pits are empty at the start of your turn: empty house! The rooster crows, the marker moves 1 step, call the villagers back. Red step 6: dawn, the game ends.',
+    'Done! Now pick a side, place your figures and play the computer. At the table, a match is 2 games swapping sides.'
+  ]
+});
+Object.assign(window.I18N.en.spd, {
+  doi_chieu: 'Once in the turn, at the moment you pick up a pit to keep sowing, you may turn around. (The game asks you then.)',
+  tran_o: 'Put your talisman on a small pit without one (not the pit you are about to sow). Until the start of your next turn that pit counts as not there.',
+  bay_sang: 'Your first soul flies over 1 pit (Quan pits too): start dropping in the second pit.',
+  them_luot: 'If your sowing captured nothing, sow once more (no further spell). Not after a block.',
+  ganh_doi: 'Pick up 2 neighbouring pits of yours together (both must have souls) and sow from the pit after the second one.',
+  giu_nha: 'Stand your talisman in the groove by your Shrine slot. Until the start of your next turn, none of your small pits can be captured.',
+  guardian: 'Automatic: the first time anyone captures the Quan pit next to it, the guardian blocks it; turn over.'
+});
