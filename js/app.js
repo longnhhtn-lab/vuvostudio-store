@@ -69,7 +69,7 @@ function renderStatic() {
   document.documentElement.lang = L;
   document.querySelectorAll('[data-i]').forEach(e => { const v = t(e.dataset.i); if (v) e.textContent = v });
   { const gi = $('#gdImg'); if (gi) gi.src = 'assets/docs/guide_cover_' + L + '.webp';
-    const pv = 'assets/docs/O_An_Quan_Ma_Huong_dan_chi_tiet_VI.pdf?v=20261207h', pe = 'assets/docs/O_An_Quan_Ma_Detailed_Guide_EN.pdf?v=20261207h';
+    const pv = 'assets/docs/O_An_Quan_Ma_Huong_dan_chi_tiet_VI.pdf?v=20261207i', pe = 'assets/docs/O_An_Quan_Ma_Detailed_Guide_EN.pdf?v=20261207i';
     $('#gdPdf').href = L === 'vi' ? pv : pe; $('#gdCover').href = $('#gdPdf').href; $('#gdPdf2').href = L === 'vi' ? pe : pv; }
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
   const g = G[L];
