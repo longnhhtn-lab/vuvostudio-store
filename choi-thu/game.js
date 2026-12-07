@@ -118,7 +118,7 @@ function buildBoard() {
 }
 function drawPits(view, extra) {
   view = view || G.s; extra = extra || {};
-  const seal = extra.seal !== undefined ? extra.seal : G.s.seal;
+  const seals = extra.seals !== undefined ? extra.seals : G.s.seals;
   for (const k of E.RING) {
     const el = $(`.pit[data-pit="${k}"]`); if (!el) continue;
     const n = view.c[k], gd = E.isQuan(k) ? view.gold[k] : 0, P = E.isQuan(k) ? POSQ : POS;
@@ -129,7 +129,7 @@ function drawPits(view, extra) {
     el.querySelector('.n').textContent = n + (gd ? ' + ★' : '');
     el.setAttribute('aria-label', `${k}: ${n}${gd ? ' + gold' : ''}`);
     el.querySelectorAll('.seal,.hand,.dirs,.revn').forEach(x => x.remove());
-    if (seal && seal.pit === k) el.insertAdjacentHTML('beforeend', `<div class="seal ${seal.by}">卍</div>`);
+    for (const by of 'HG') if (seals && seals[by] === k) el.insertAdjacentHTML('beforeend', `<div class="seal ${by}">卍</div>`);
     if (extra.hand && extra.hand.pit === k && extra.hand.n > 0) el.insertAdjacentHTML('beforeend', `<span class="hand">✋ ${extra.hand.n}</span>`);
     el.classList.toggle('hot', extra.hot === k);
   }
@@ -179,7 +179,7 @@ function renderAll() {
 function allowedPits() {
   const s = G.s, me = G.me;
   if (G.phase !== 'move') return [];
-  if (G.armed && FIGSK[G.armed] === 'tran_o' && !G.sealPick) return E.RING.filter(k => !E.isQuan(k));
+  if (G.armed && FIGSK[G.armed] === 'tran_o' && !G.sealPick) return E.RING.filter(k => !E.isQuan(k) && !E.sealPit(s).includes(k));
   let p = E.startable(s, me).filter(k => k !== G.sealPick);
   if (G.armed && FIGSK[G.armed] !== 'tran_o') {
     const f = s.fig[me].find(x => x.id === G.armed);
@@ -309,11 +309,11 @@ async function execute(P, m) {
   renderAll();
 }
 async function animate(evs, P, g, m) {
-  let seal = G.s.seal;
+  let seals = Object.assign({}, G.s.seals);
   for (const e of evs) {
     const view = e, hand = e.hand !== undefined ? { pit: e.pit, n: e.hand } : null;
-    if (e.t === 'seal') seal = { pit: e.pit, by: P };
-    drawPits(view, { seal, hand, hot: ['pick', 'drop', 'fly'].includes(e.t) ? e.pit : null }); renderBars(view);
+    if (e.t === 'seal') seals = Object.assign({}, seals, { [P]: e.pit });
+    drawPits(view, { seals, hand, hot: ['pick', 'drop', 'fly'].includes(e.t) ? e.pit : null }); renderBars(view);
     const fe = id => $(`.fig[data-fid="${id}"]`);
     switch (e.t) {
       case 'cast': { const el = fe(e.fid); if (el) { el.classList.add('click', 'back'); } sfx.click(); toast(fmt(T('ev_cast'), { f: nm(e.fid), sp: T('sp')[e.sk] })); await sleep(650, g); break; }

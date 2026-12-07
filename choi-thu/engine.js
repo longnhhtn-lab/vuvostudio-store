@@ -19,7 +19,7 @@
     const s = {
       mode: mode === 'adv' ? 'adv' : 'basic', debt: { H: 0, G: 0 },
       c: {}, gold: { L: 1, R: 1 }, store: { H: KOMI, G: 0 }, sgold: { H: 0, G: 0 }, capf: { H: 0, G: 0 },
-      fig: { H: [], G: [] }, gd: { H: 'front', G: 'front' }, seal: null, night: 0,
+      fig: { H: [], G: [] }, gd: { H: 'front', G: 'front' }, seals: { H: null, G: null }, night: 0,
       turn: 'G', turns: 0, end: null, extra: null
     };
     RING.forEach(k => s.c[k] = isQuan(k) ? 0 : 5);
@@ -30,8 +30,10 @@
     return s;
   }
   const clone = s => JSON.parse(JSON.stringify(s));
-  const sealPit = s => s.seal ? s.seal.pit : null;
-  function nxt(s, i, d) { for (;;) { i = (i + d + 12) % 12; if (RING[i] !== sealPit(s)) return i; } }
+  // v8.3: each side has its own talisman; both can be on the board at once (never on the same pit)
+  const sealPit = s => [s.seals.H, s.seals.G].filter(Boolean);
+  const isSealed = (s, k) => s.seals.H === k || s.seals.G === k;
+  function nxt(s, i, d) { for (;;) { i = (i + d + 12) % 12; if (!isSealed(s, RING[i])) return i; } }
   function guardOf(s, side, pit) {
     const k = OWN[side].indexOf(pit); if (k < 0) return null;
     return s.fig[side].find(f => f.slot === k && f.st !== 'cap') || null;
@@ -41,7 +43,7 @@
   /* ---- turn start ---- */
   function startTurn(s) {
     const P = s.turn;
-    if (s.seal && s.seal.by === P) s.seal = null;
+    s.seals[P] = null;
     return s.fig[P].filter(f => f.st === 'back');      // caller picks one to wake (if any)
   }
   function wake(s, P, id) { const f = s.fig[P].find(f => f.id === id); if (f && f.st === 'back') f.st = 'front'; }
@@ -59,7 +61,7 @@
       }
       s.end = 'starve'; s.starved = P; return 'starve';
     }
-    if (!OWN[P].some(k => s.c[k] > 0 && k !== sealPit(s))) return 'pass';
+    if (!OWN[P].some(k => s.c[k] > 0 && !isSealed(s, k))) return 'pass';
     return 'ok';
   }
 
@@ -69,7 +71,7 @@
   function spellPits(s, P, f) {   // pits this figure's sowing spell can start from
     return (s.mode === 'basic' || f.slot === 5) ? OWN[P].slice() : [OWN[P][f.slot]];
   }
-  function startable(s, P) { return OWN[P].filter(k => s.c[k] > 0 && k !== sealPit(s)); }
+  function startable(s, P) { return OWN[P].filter(k => s.c[k] > 0 && !isSealed(s, k)); }
   function ganhOk(s, P, pit, dir) { const j = RING[nxt(s, IDX[pit], dir)]; return OWN[P].includes(j); }
   function firstHand(s, P, pit, dir, sk) {     // pits that receive the first hand (for the reverse picker)
     let i = IDX[pit], hand = s.c[pit];
@@ -96,7 +98,7 @@
     }
     if (!opts.noSpell) {
       const t = fs.find(f => f.sk === 'tran_o');
-      if (t) for (const sp of RING.filter(k => !isQuan(k))) for (const pit of pits) if (pit !== sp) for (const dir of [1, -1])
+      if (t) for (const sp of RING.filter(k => !isQuan(k) && !isSealed(s, k))) for (const pit of pits) if (pit !== sp) for (const dir of [1, -1])
         mv.push({ pit, dir, sk: 'tran_o', fid: t.id, seal: sp });
     }
     return mv;
@@ -111,9 +113,9 @@
     const ask = (side, kind, info) => ctx.decide ? ctx.decide(side, kind, info, s) : false;
     let f = m.fid ? s.fig[P].find(x => x.id === m.fid) : null;
     if (f) { f.st = 'back'; rec('cast', { side: P, fid: f.id, sk: f.sk }); }
-    if (m.sk === 'tran_o') { s.seal = { pit: m.seal, by: P }; rec('seal', { pit: m.seal }); }
+    if (m.sk === 'tran_o') { s.seals[P] = m.seal; rec('seal', { pit: m.seal }); }
     let res = sow(s, P, m, rec, ask);
-    if (m.sk === 'them_luot' && res.cap === 0 && (s.mode === 'basic' || !res.blocked) && !s.end) s.extra = P;
+    if (m.sk === 'them_luot' && res.cap === 0 && !res.blocked && !s.end) s.extra = P;   // v8.3: a blocked sowing ends the turn in both rule sets
     endCheck(s);
     return res;
   }

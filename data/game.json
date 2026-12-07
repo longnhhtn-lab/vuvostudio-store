@@ -60,7 +60,7 @@
   "turn": [
    [
     "1 · Tỉnh lại",
-    "Gỡ lá bùa bạn đặt ở lượt trước (nếu có). Rồi xoay <b>một</b> tượng đang quay lưng của bạn về thế Tỉnh. Hai thần canh Quan không bao giờ tỉnh lại."
+    "Lá bùa của bạn đang nằm trên một ô? Gỡ về. Rồi <b>bắt buộc</b> xoay <b>một</b> tượng đang quay lưng của bạn về thế Tỉnh (nếu có). Hai thần canh Quan không bao giờ tỉnh lại."
    ],
    [
     "2 · Phép (tuỳ chọn)",
@@ -175,6 +175,30 @@
    [
     "Bộ trò chơi làm bằng chất liệu gì?",
     "Toàn bộ hộp, bàn chơi, tượng và quân được in 3D bằng nhựa PETG cao cấp: bền, dai, chịu va đập và không giòn gãy như PLA, an toàn khi cầm chơi. Mỗi bộ được lắp ráp và kiểm tra thủ công tại xưởng VuVo Studio, Hà Nội."
+   ],
+   [
+    "Lá bùa đã bày trước mặt từ đầu. Lượt đầu tôi có phải làm gì với nó không?",
+    "Không. Lúc bày bàn, bùa chỉ để trước mặt, chưa nằm trên ô nào. Bước 1 chỉ gỡ bùa khi nó đang nằm trên một ô."
+   ],
+   [
+    "Hai lá bùa cùng nằm trên bàn được không?",
+    "Được, nhưng không chung một ô. Mỗi bên gỡ lá của mình ở bước 1 lượt của mình."
+   ],
+   [
+    "Đánh thức tượng có bắt buộc không?",
+    "Có. Có tượng quay lưng thì mỗi lượt phải đánh thức đúng 1 tượng (trừ hai thần)."
+   ],
+   [
+    "Đối thủ ăn liền 3 ô, tôi chặn ô thứ 3. Hai ô trước có bị trả lại?",
+    "Không. Chỉ lần ăn bị chặn mới huỷ, và đối thủ hết lượt ngay."
+   ],
+   [
+    "Bị chặn thì phép Thêm lượt còn không?",
+    "Không. Bị chặn là hết lượt."
+   ],
+   [
+    "Mốc lên nấc 6 đúng lúc tôi rải lại, tôi còn đi lượt đó không?",
+    "Không. Gà gáy là hết ván ngay, tính điểm."
    ]
   ],
   "h_modes": "Cách chơi khác",
@@ -289,7 +313,7 @@
    ],
    [
     "2",
-    "Seals: red (Humans), green (Ghosts)"
+    "Talismans: red (Humans), green (Ghosts)"
    ],
    [
     "1",
@@ -313,7 +337,7 @@
   "turn": [
    [
     "1 · Wake up",
-    "Take back the seal you placed last turn (if any). Then turn <b>one</b> of your backward-facing figures to Awake. The two guardians never wake up again."
+    "Is your talisman on a pit? Take it back. Then you <b>must</b> turn <b>one</b> of your turned-away figures back to Awake (if any). The two guardians never wake up again."
    ],
    [
     "2 · Spell (optional)",
@@ -407,7 +431,7 @@
    ],
    [
     "All my pits that still have souls are sealed?",
-    "You pass that turn (you still wake 1 figure). The seal comes off at the start of your opponent's next turn."
+    "You pass that turn (you still wake 1 figure). The talisman comes off at the start of your opponent's next turn."
    ],
    [
     "At the end, who gets the souls left in the Quan pits?",
@@ -428,6 +452,30 @@
    [
     "What is the set made of?",
     "The box, board, figures and pieces are 3D-printed in premium PETG: tough, impact-resistant and less brittle than PLA, safe to handle. Every set is hand-assembled and checked at the VuVo Studio workshop in Hanoi."
+   ],
+   [
+    "My talisman was laid out at setup. Do I do anything with it on the first turn?",
+    "No. At setup it sits in front of you, not on a pit. Step 1 only takes it back when it is on a pit."
+   ],
+   [
+    "Can both talismans be on the board at once?",
+    "Yes, but not on the same pit. Each side takes its own back in step 1 of its own turn."
+   ],
+   [
+    "Is waking a figure compulsory?",
+    "Yes. If you have a turned-away figure, wake exactly 1 each turn (not the guardians)."
+   ],
+   [
+    "They capture 3 pits in a row and I block the 3rd. Do they give back the first two?",
+    "No. Only the blocked capture is cancelled, and their turn ends at once."
+   ],
+   [
+    "Does Extra turn still work after a block?",
+    "No. A block ends the turn."
+   ],
+   [
+    "The marker reaches step 6 when I re-seed. Do I still play?",
+    "No. Cock-crow ends the game at once; score it."
    ]
   ],
   "h_modes": "Other ways to play",
@@ -447,7 +495,7 @@
   ],
   "store": [
    "Bottom: the two board tiles, one on top of the other.",
-   "Accessory tray: night track, 2 Quan souls, 14 character cards, 54 white souls, 2 seals, the key and pins — one pocket each. The round hole under the card pocket lets you push the cards up.",
+   "Accessory tray: night track, 2 Quan souls, 14 character cards, 54 white souls, 2 talismans, the key and pins — one pocket each. The round hole under the card pocket lets you push the cards up.",
    "Figure tray: seat each figure's base in its pocket as shown.",
    "On top: lay the rulebook and story book (130 × 160 mm) flat over the figures, then close the lid."
   ],

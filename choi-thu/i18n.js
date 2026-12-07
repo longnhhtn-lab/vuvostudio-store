@@ -18,7 +18,7 @@ vi: {
   rev_pick: 'Đổi chiều sau hồn thứ mấy? Bấm vào ô có số.', no_rev: 'Không đổi chiều',
   reseed: '{s} hết hồn trong 5 ô: lấy 5 hồn trong bát rải lại (thiếu thì mượn đối thủ, cuối ván trả). Mốc đêm lên nấc {n}/6.',
   pass: '{s} không có ô nào rải được, mất lượt.',
-  extra: 'Thêm lượt! Lần rải vừa rồi không ăn được gì, bạn rải thêm 1 lần (không dùng phép).',
+  extra: 'Thêm lượt! Lần rải vừa rồi không ăn được gì (và không bị chặn), bạn rải thêm 1 lần (không dùng phép).',
   ai_extra: 'Máy được thêm lượt.',
   react_giu: '{opp} sắp ăn ô của bạn ({n} hồn). Bấm “tách” {f} (Giữ Nhà) để huỷ lần ăn và kết thúc lượt của họ?',
   react_gd: '{opp} sắp ăn ô Quan {f} đang canh ({n} hồn trắng{g}). Bấm “tách” {f} để huỷ? Mỗi thần chỉ chặn được 1 lần mỗi ván.',
@@ -32,12 +32,12 @@ vi: {
   sc_white: 'Hồn trắng', sc_gold: 'Hồn Quan ×10', sc_figs: 'Tượng bắt ×3', sc_total: 'Tổng',
   buy_cta: 'Đặt bộ thật – 690k · freeship COD', again: 'Chơi lại',
   buy_note: 'Bộ thật có 14 tượng pixel in 3D, mỗi tượng có phím cơ bấm kêu “tách”.',
-  sp: { doi_chieu: 'Đổi chiều', tran_o: 'Trấn ô', bay_sang: 'Bay sang', them_luot: 'Thêm lượt', ganh_doi: 'Gánh đôi', giu_nha: 'Giữ nhà', guardian: 'Thần canh Quan' },
+  sp: { doi_chieu: 'Đổi chiều', tran_o: 'Trấn ô', bay_sang: 'Bay sang', them_luot: 'Thêm lượt', ganh_doi: 'Gánh đôi', giu_nha: 'Giữ Nhà', guardian: 'Thần canh Quan' },
   spd: {
     doi_chieu: 'Đang rải nắm đầu tiên, bạn được quay đầu 1 lần ở ô bất kỳ. Các nắm sau đi theo chiều mới.',
-    tran_o: 'Dán bùa lên 1 ô dân bất kỳ. Tới đầu lượt sau của bạn, ô đó không bị bốc, không bị ăn, mọi lần rải đều bỏ qua nó.',
+    tran_o: 'Dán bùa lên 1 ô dân bất kỳ chưa có bùa. Tới đầu lượt sau của bạn, ô đó không bị bốc, không bị ăn, mọi lần rải đều bỏ qua nó. Hai lá bùa có thể cùng nằm trên bàn.',
     bay_sang: 'Hồn đầu tiên bay qua ô liền kề: bắt đầu thả từ ô thứ hai.',
-    them_luot: 'Nếu lần rải này không ăn được gì, bạn rải thêm một lần (không dùng thêm phép).',
+    them_luot: 'Nếu lần rải này không ăn được gì (và không bị đối thủ chặn), bạn rải thêm một lần (không dùng thêm phép).',
     ganh_doi: 'Bốc thêm cả ô của bạn nằm kế tiếp theo chiều rải, rồi rải gộp từ ô sau ô đó.',
     giu_nha: 'Phản ứng trong lượt đối thủ: khi họ sắp ăn 1 ô dân của bạn » huỷ lần ăn đó, lượt của họ kết thúc ngay.',
     guardian: 'Phản ứng 1 lần mỗi ván: khi đối thủ sắp ăn ô Quan nó canh » huỷ lần ăn đó, lượt của họ kết thúc.'
@@ -82,12 +82,12 @@ en: {
   wake_pick: 'Start of turn: pick 1 turned-away figure to wake up.',
   woke: '{f} wakes up.', ai_woke: 'The computer wakes {f}.',
   armed: '{f} ready: {sp}. {how}', cancel: 'Cancel spell',
-  how_sow: 'Pick pit {pits}, then a direction.', how_seal: 'Pick any small pit to seal.',
-  sealed_pick: 'Seal placed. Now pick a pit to sow.',
+  how_sow: 'Pick pit {pits}, then a direction.', how_seal: 'Pick any small pit for your talisman.',
+  sealed_pick: 'Talisman placed. Now pick a pit to sow.',
   rev_pick: 'Reverse after which soul? Tap a numbered pit.', no_rev: 'Don\'t reverse',
   reseed: '{s} has no souls left in its 5 pits: re-seed 5 from the bowl. Short? Borrow from the opponent, pay back at the end. Night marker moves to step {n}/6.',
   pass: '{s} has no pit to sow and passes.',
-  extra: 'Extra turn! That sowing captured nothing, so sow once more (no spell).',
+  extra: 'Extra turn! That sowing captured nothing (and was not blocked), so sow once more (no spell).',
   ai_extra: 'The computer gets an extra turn.',
   react_giu: '{opp} is about to capture your pit ({n} souls). Click {f} (Guard the House) to cancel it and end their turn?',
   react_gd: '{opp} is about to capture the Quan pit {f} guards ({n} white souls{g}). Click {f} to cancel? Each guardian blocks only once per game.',
@@ -95,18 +95,18 @@ en: {
   ev_cast: '{f}: {sp}!', ev_cap: '{s} captures {n} souls', ev_capg: '{s} captures a Quan pit: {n} souls + the golden soul!',
   ev_stun: '{f} is stunned and turns away.', ev_figcap: '{f} is captured! (+3)', ev_block: '{f} clicks! The capture is cancelled.',
   ev_young: 'Young Quan (under 4 white souls): can\'t capture yet.', ev_rescue: '{f} is rescued!', ev_gdcap: 'Guardian {f} taken as a trophy! (+3)',
-  ev_stopq: 'Next pit is a Quan pit: stop.', ev_seal: 'A seal is placed.',
+  ev_stopq: 'Next pit is a Quan pit: stop.', ev_seal: 'A talisman is placed on a pit.',
   end_quan: 'Both Quan pits are empty.', end_dawn: 'The rooster crows! Dawn.', end_starve: '{s} can\'t re-seed 5 souls.', end_figs: '{s} has lost all 6 figures.',
   win: 'You win!', lose: 'The computer wins', draw: 'Tie: you both win!',
   sc_white: 'White souls', sc_gold: 'Golden ×10', sc_figs: 'Figures ×3', sc_total: 'Total',
   buy_cta: 'Order the real box – 690k · free COD shipping', again: 'Play again',
   buy_note: 'The real box has 14 3D-printed pixel figures, each with a mechanical key that clicks.',
-  sp: { doi_chieu: 'Reverse', tran_o: 'Seal', bay_sang: 'Fly over', them_luot: 'Extra turn', ganh_doi: 'Double load', giu_nha: 'Guard the house', guardian: 'Quan guardian' },
+  sp: { doi_chieu: 'Reverse', tran_o: 'Seal', bay_sang: 'Fly over', them_luot: 'Extra turn', ganh_doi: 'Double load', giu_nha: 'Guard the House', guardian: 'Quan guardian' },
   spd: {
     doi_chieu: 'While sowing your first handful, turn around once at any pit. Later handfuls follow the new direction.',
-    tran_o: 'Seal any small pit. Until the start of your next turn it can\'t be picked up or captured, and all sowing skips it.',
+    tran_o: 'Put your talisman on any small pit without one. Until the start of your next turn it can\'t be picked up or captured, and all sowing skips it. Both talismans can be on the board at once.',
     bay_sang: 'Your first soul flies over the next pit: start dropping in the second pit.',
-    them_luot: 'If this sowing captures nothing, sow once more (no further spell).',
+    them_luot: 'If this sowing captures nothing (and is not blocked), sow once more (no further spell).',
     ganh_doi: 'Also scoop up your next pit in the sowing direction, then sow it all from the pit after it.',
     giu_nha: 'Reaction in your opponent\'s turn: when they are about to capture one of your small pits » cancel it and their turn ends.',
     guardian: 'Reaction, once a game: when the opponent is about to capture the Quan pit it guards » cancel it and end their turn.'
@@ -115,7 +115,7 @@ en: {
   sideName: { H: 'Humans', G: 'Ghosts' },
   rules_h: 'Quick rules',
   rules_html: `<h3>Goal</h3><p>Score more when the game ends: white soul 1 point, golden Quan soul 10, each enemy figure (or guardian) you captured 3.</p>
-<h3>A turn</h3><ol><li><b>Wake up:</b> take back your seal, wake 1 turned-away figure.</li><li><b>Spell (optional):</b> at most 1. The figure that casts turns away.</li><li><b>Sow:</b> pick up all souls in one of your pits, drop 1 in each pit, Quan pits included.</li><li><b>Look at the next pit:</b> souls » pick up and keep sowing · Quan pit » stop · empty » capture the pit after it.</li></ol>
+<h3>A turn</h3><ol><li><b>Wake up:</b> take back your talisman, wake 1 turned-away figure.</li><li><b>Spell (optional):</b> at most 1. The figure that casts turns away.</li><li><b>Sow:</b> pick up all souls in one of your pits, drop 1 in each pit, Quan pits included.</li><li><b>Look at the next pit:</b> souls » pick up and keep sowing · Quan pit » stop · empty » capture the pit after it.</li></ol>
 <h3>Capture</h3><p>Next pit empty, the one after has souls » take them. Another empty pit then souls » chain. Two empty pits in a row or a pit with souls » stop. <b>Young Quan:</b> a Quan pit with fewer than 4 white souls can't be captured yet.</p>
 <h3>Figures</h3><p>Capture an enemy pit with a guard: Awake » stunned (turns away); turned away » captured (+3). Spells work with any of your pits.</p>
 <h3>Out of souls</h3><p>If your 5 pits are empty at the start of your turn: re-seed 5 from your bowl (short? borrow from the opponent, pay back at the end) and move the night marker 1 step.</p>
