@@ -59,20 +59,16 @@
   "h_turn": "Một lượt",
   "turn": [
    [
-    "1 · Kiểm tra đầu lượt",
-    "Lá bùa của bạn đang trên bàn? Gỡ về. Cả 5 ô của bạn trống? <b>Cạn nhà</b>: gà gáy, dấu canh lên 1 nấc, gọi dân về."
+    "1 · Dùng phép (tuỳ chọn)",
+    "Muốn dùng phép thì bấm \"tách\" 1 tượng còn Tỉnh và đọc to tên phép. Mỗi tượng là <b>phép dùng 1 lần</b>: xong thì quay lưng tới hết ván. (Đầu lượt: gỡ lá bùa của bạn về. 5 ô của bạn đều trống thì <b>Cạn nhà</b>, xem dưới.)"
    ],
    [
-    "2 · Dùng phép (tuỳ chọn)",
-    "Bấm \"tách\" một tượng còn Tỉnh, đọc to tên phép, dùng. Mỗi tượng là <b>phép dùng 1 lần</b>: xong thì quay lưng tới hết ván."
+    "2 · Rải hồn",
+    "Bốc hết hồn ở 1 ô của bạn, chọn trái hoặc phải, thả <b>mỗi ô 1 hồn</b>, kể cả ô quan."
    ],
    [
-    "3 · Rải hồn",
-    "Bốc hết hồn ở 1 ô dân của bạn, chọn trái hoặc phải, thả <b>mỗi ô 1 hồn</b>, kể cả ô quan."
-   ],
-   [
-    "4 · Xem ô kế tiếp",
-    "Có hồn » bốc rải tiếp · trống rồi có hồn » <b>ăn</b> · ô quan hoặc 2 ô trống » hết lượt."
+    "3 · Nhìn ô kế tiếp",
+    "Có hồn » <b>bốc rải tiếp</b> · trống rồi có hồn » <b>ăn</b> ô đó · ô quan hoặc 2 ô trống » <b>hết lượt</b>."
    ]
   ],
   "h_sow": "Rải và bốc tiếp",
@@ -184,7 +180,7 @@
   "modes": [
    [
     "Ván đầu tiên",
-    "Mỗi bên chỉ 3 tượng (Đổi chiều, Bay sang, Thêm lượt), dấu canh bắt đầu ở nấc 2, không bù hồn. Học trong 5 phút."
+    "Mỗi bên chỉ 3 tượng (Đổi chiều, Bay sang, Thêm lượt), dấu canh bắt đầu ở nấc 2, không bù hồn. Học trong 5 phút. Chơi thử ngay trên web: chọn kiểu ván \"Ván đầu tiên\"."
    ],
    [
     "Đồng đội 4 người",
@@ -193,7 +189,7 @@
   ],
   "store": [
    "Dưới cùng: hai mảnh bàn cờ chồng lên nhau.",
-   "Khay phụ kiện: thước canh, 2 Hồn Quan, 14 thẻ nhân vật, 54 hồn trắng, 2 lá bùa, khoá nơ và chốt — mỗi thứ một ngăn. Lỗ tròn dưới ngăn thẻ để đẩy thẻ lên.",
+   "Khay phụ kiện: thước canh, 2 Hồn Quan, 14 thẻ nhân vật, 54 hồn trắng hình giọt nước, 2 lá bùa, khoá nơ và chốt — mỗi thứ một ngăn. Lỗ tròn dưới ngăn thẻ để đẩy thẻ lên.",
    "Khay tượng: cắm đế từng tượng vào lỗ theo sơ đồ.",
    "Trên cùng: sách luật chơi và tập truyện (130 × 160 mm) đặt phẳng lên trên tượng, rồi đậy nắp."
   ],
@@ -311,20 +307,16 @@
   "h_turn": "A turn",
   "turn": [
    [
-    "1 · Check",
-    "Your talisman on the board? Take it back. All 5 of your pits empty? <b>Empty house</b>: the rooster crows, marker up 1 step, call the villagers back."
+    "1 · Cast (optional)",
+    "To cast, click an Awake figure and say the spell out loud. Each figure is a <b>one-shot spell</b>: afterwards it stays turned away. (At the start of your turn take your talisman back. All 5 of your pits empty? <b>Empty house</b>, see below.)"
    ],
    [
-    "2 · Cast (optional)",
-    "Click an Awake figure, say the spell, use it. Each figure is a <b>one-shot spell</b>: afterwards it stays turned away."
+    "2 · Sow",
+    "Take all souls from one of your pits, choose left or right, drop <b>1 in each pit</b>, Quan pits included."
    ],
    [
-    "3 · Sow",
-    "Take all souls from one of your small pits, choose left or right, drop <b>1 in each pit</b>, Quan pits included."
-   ],
-   [
-    "4 · Next pit",
-    "Souls » keep sowing · empty then souls » <b>capture</b> · a Quan pit or 2 empty pits » turn over."
+    "3 · Look at the next pit",
+    "Souls » <b>keep sowing</b> · empty then souls » <b>capture</b> that pit · a Quan pit or 2 empty pits » <b>turn over</b>."
    ]
   ],
   "h_sow": "Sowing and relays",
@@ -416,7 +408,7 @@
   "modes": [
    [
     "First game",
-    "3 figures each (Reverse, Fly over, Extra turn), marker starts on step 2, no bonus soul. Learn it in 5 minutes."
+    "3 figures each (Reverse, Fly over, Extra turn), marker starts on step 2, no bonus soul. Learn it in 5 minutes. Try it online: pick \"First game\"."
    ],
    [
     "Teams of 4",
@@ -425,7 +417,7 @@
   ],
   "store": [
    "Bottom: the two board tiles, one on top of the other.",
-   "Accessory tray: night track, 2 Quan souls, 14 character cards, 54 white souls, 2 talismans, the key and pins — one pocket each. The round hole under the card pocket lets you push the cards up.",
+   "Accessory tray: night track, 2 Quan souls, 14 character cards, 54 teardrop white souls, 2 talismans, the key and pins — one pocket each. The round hole under the card pocket lets you push the cards up.",
    "Figure tray: seat each figure's base in its pocket as shown.",
    "On top: lay the rulebook and story book (130 × 160 mm) flat over the figures, then close the lid."
   ],

@@ -216,3 +216,65 @@ Object.assign(window.I18N.en.spd, {
   giu_nha: 'Stand your talisman in the groove by your Shrine slot. Until the start of your next turn, none of your small pits can be captured.',
   guardian: 'Automatic: the first time anyone captures the Quan pit next to it, the guardian blocks it; turn over.'
 });
+
+/* ===== v10.1 (07/12/2026): clearer tutorial (one idea per step), pit numbers, first-game mode ===== */
+Object.assign(window.I18N.vi, {
+  tut_watch: 'Xem', mode: 'Kiểu ván', mode_first: 'Ván đầu tiên', mode_basic: 'Đủ 6 tượng',
+  arrange_first: 'Ván đầu tiên: 3 tượng xếp sẵn',
+  arrange_first_d: 'Ván để học chơi: mỗi bên chỉ có 3 phép dễ (Đổi chiều ở khe Miếu, Bay sang ở khe 2, Thêm lượt ở khe 4). Dấu canh bắt đầu ở nấc 2 nên ván ngắn hơn, không có hồn bù.',
+  tut: [
+    'Chào mừng tới phố cổ đêm Rằm! Bàn có 10 ô dân và 2 ô quan ở hai đầu. Hàng dưới là 5 ô của bạn (Phe Người), đánh số 1 → 5 từ trái sang, giống số khắc trên bàn thật.',
+    'Cách tính điểm: hồn trắng 1 điểm, Hồn Quan vàng 10 điểm, tượng bắt được 3 điểm. Hết ván, bên nhiều điểm hơn thắng.',
+    'Rải hồn: bốc hết hồn trong 1 ô của bạn, rồi thả vào mỗi ô kế tiếp 1 hồn. Thử nhé: bấm ô 2 (3 hồn), rồi bấm mũi tên ▶.',
+    'Hồn cuối rơi vào ô 5. Ô kế tiếp là ô quan nên lượt dừng. Nhớ: rải xong thì nhìn ô kế tiếp để biết làm gì.',
+    'Nếu ô kế tiếp còn hồn: bốc ô đó lên và rải tiếp. Thử: bấm ô 1 (2 hồn), rồi ▶.',
+    'Hồn cuối rơi vào ô 3. Ô 4 còn 1 hồn nên bạn bốc lên rải tiếp. Tới ô 5 thì ô kế là ô quan: dừng.',
+    'Nếu ô kế tiếp TRỐNG và ô ngay sau nó có hồn: bạn ĂN hết ô đó. Thử: bấm ô 5 (2 hồn), rồi ▶.',
+    'Ăn 2 lần liền! Sau ô vừa ăn lại là 1 ô trống rồi 1 ô có hồn, nên ăn tiếp. Hai tượng Ma gác các ô đó còn Tỉnh (chưa dùng phép) nên không bị bắt.',
+    'Ô quan cũng ăn được theo cách đó. Thử: bấm ô 5 (5 hồn), rồi ▶.',
+    'Không ăn được! Ô quan bên trái chỉ có 2 hồn trắng. Ô quan dưới 4 hồn trắng là "quan non", chưa ăn được: lượt dừng.',
+    'Ô quan bên phải có 6 hồn, đủ để ăn. Thử: bấm ô 2 (2 hồn), rồi ▶.',
+    'Cao Biền chặn! Mỗi ô quan có 1 thần canh. Lần đầu có người ăn ô quan đó (phe nào cũng vậy), thần tự chặn và hết lượt. Thần chỉ chặn 1 lần, lần sau ăn được.',
+    'Giờ tới các tượng. Mỗi tượng là 1 phép dùng 1 lần, và gác ô ngay trước mặt nó. Tượng sáng là còn Tỉnh (chưa dùng). Tượng ở khe Miếu (đầu hàng) không gác ô nào.',
+    'Phép dùng trước khi rải. Thử: bấm Tú (phép Bay sang).',
+    'Bay sang: hồn đầu tiên bay qua 1 ô. Bấm ô 3 (2 hồn), rồi ▶.',
+    'Không có phép thì lần rải này dừng ở ô quan. Nhờ Bay sang, bạn ăn được 4 hồn! Nhưng Tú đã dùng phép nên quay lưng tới hết ván.',
+    'Giờ là lượt của Ma. Ô 3 của bạn do Tú gác, mà Tú đang quay lưng... Bấm "Xem".',
+    'Ma ăn ô 3 và bắt luôn Tú: Ma được thêm 3 điểm. Vì vậy trước khi dùng phép, hãy nghĩ xem ô tượng đó gác có dễ bị ăn không.',
+    'Mỗi phe có 6 phép: Đổi chiều, Trấn ô, Bay sang, Thêm lượt, Gánh đôi, Giữ Nhà. Khi chơi, bấm vào tượng bất kỳ để đọc phép của nó.',
+    'Đầu lượt mà cả 5 ô của bạn đều trống: Cạn nhà! Bấm "Xem".',
+    'Gà gáy: dấu canh lên 1 nấc. Bạn lấy hồn trong bát ra, đặt mỗi ô 1 hồn từ ô 1 (tối đa 5). Chỉ Cạn nhà mới đẩy dấu canh.',
+    'Hết ván khi: dấu canh tới nấc 6 (trời sáng), hoặc cả hai ô quan trống trơn, hoặc Cạn nhà mà bát không còn hồn. Hồn còn trong 5 ô của ai thì về người đó.',
+    'Xong rồi! Ngoài đời, một trận gồm 2 ván đổi phe rồi cộng điểm. Lần đầu chơi? Chọn "Ván đầu tiên" (chỉ 3 tượng) rồi đấu với máy.'
+  ]
+});
+Object.assign(window.I18N.en, {
+  tut_watch: 'Watch', mode: 'Game', mode_first: 'First game', mode_basic: 'All 6 figures',
+  arrange_first: 'First game: 3 figures, already placed',
+  arrange_first_d: 'A learning game: each side has only 3 easy spells (Reverse in the Shrine, Fly over in slot 2, Extra turn in slot 4). The night marker starts on step 2, so the game is shorter, and there is no bonus soul.',
+  tut: [
+    'Welcome to the Old Quarter on a full-moon night! The board has 10 small pits and a Quan pit at each end. The bottom row is your 5 pits (Humans), numbered 1 → 5 from the left, like the numbers on the printed board.',
+    'Scoring: a white soul is 1 point, a golden Quan soul 10, a captured figure 3. When the game ends, more points wins.',
+    'Sowing: take all the souls from one of your pits and drop 1 into each next pit. Try it: tap pit 2 (3 souls), then tap the ▶ arrow.',
+    'The last soul fell into pit 5. The next pit is a Quan pit, so the turn stops. Remember: after sowing, look at the next pit to see what happens.',
+    'If the next pit has souls: pick them up and keep sowing. Try: tap pit 1 (2 souls), then ▶.',
+    'The last soul fell into pit 3. Pit 4 had 1 soul, so you picked it up and kept going. After pit 5 the next pit is a Quan pit: stop.',
+    'If the next pit is EMPTY and the one after it has souls: you CAPTURE that pit. Try: tap pit 5 (2 souls), then ▶.',
+    'Two captures in a row! After the captured pit came another empty pit and then souls, so you captured again. The Ghost figures guarding those pits are still Awake (no spell used), so they are safe.',
+    'Quan pits can be captured the same way. Try: tap pit 5 (5 souls), then ▶.',
+    'No capture! The left Quan pit has only 2 white souls. A Quan pit with fewer than 4 white souls is a "young Quan" and cannot be captured: the turn stops.',
+    'The right Quan pit has 6 souls, enough to capture. Try: tap pit 2 (2 souls), then ▶.',
+    'Cao Biền blocks! Each Quan pit has a guardian. The first time anyone captures that Quan pit (either side), the guardian blocks it and the turn ends. It blocks only once; next time the capture works.',
+    'Now the figures. Each figure is a one-shot spell and guards the pit right in front of it. A bright figure is Awake (not used yet). The figure in the Shrine slot at the end guards no pit.',
+    'You cast a spell before sowing. Try it: tap Tú (Fly over).',
+    'Fly over: the first soul jumps over 1 pit. Tap pit 3 (2 souls), then ▶.',
+    'Without a spell this sowing would stop at the Quan pit. With Fly over you captured 4 souls! But Tú has used its spell, so it stays turned away for the rest of the game.',
+    'Now it is the Ghosts\' turn. Your pit 3 is guarded by Tú, who is turned away... Tap "Watch".',
+    'The Ghosts capture pit 3 and take Tú too: 3 more points for them. So before casting, think about whether the pit that figure guards is easy to capture.',
+    'Each side has 6 spells: Reverse, Seal, Fly over, Extra turn, Double load, Guard the house. In a game, tap any figure to read its spell.',
+    'At the start of your turn all 5 of your pits are empty: empty house! Tap "Watch".',
+    'The rooster crows: the night marker moves up 1 step. You take souls from your bowl and put 1 in each pit from pit 1 (up to 5). Only an empty house moves the marker.',
+    'The game ends when the marker reaches step 6 (dawn), when both Quan pits are completely empty, or when an empty house has no souls left in the bowl. Souls left in your 5 pits are yours.',
+    'Done! In real life a match is 2 games, swapping sides, scores added. First time? Pick "First game" (only 3 figures) and play the computer.'
+  ]
+});

@@ -33,7 +33,7 @@
       let ids = (order && order[P]) || FIGS[P].map(f => f[0]);
       s.fig[P] = ids.map((id, slot) => ({ id, sk: FIGS[P].find(f => f[0] === id)[1], slot, st: 'front' }));
       if (first) s.fig[P] = s.fig[P].filter(f => ['doi_chieu', 'bay_sang', 'them_luot'].includes(f.sk))
-        .map(f => Object.assign(f, { slot: { doi_chieu: 5, bay_sang: 1, them_luot: 3 }[f.sk] }));
+        .map(f => Object.assign(f, { slot: { doi_chieu: 5, bay_sang: P === 'H' ? 1 : 3, them_luot: P === 'H' ? 3 : 1 }[f.sk] }));   // pit 2 and pit 4 from each player's own left
     }
     return s;
   }

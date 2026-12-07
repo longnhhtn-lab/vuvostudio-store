@@ -166,3 +166,12 @@ body.tutorial main{padding-bottom:180px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .shieldtag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:9px;background:#c62f22;color:#ffd24a;margin-right:4px}
+/* v10.1: pit numbers (as engraved on the printed board), coach progress, first-game cards */
+.pit .pno{position:absolute;left:4px;top:3px;font-size:10px;font-weight:800;color:#6f8790;line-height:1;padding:2px 4px;border-radius:5px;background:rgba(0,0,0,.25)}
+.pit .pno.me{color:#f2c94c;background:rgba(242,201,76,.12)}
+.cprog{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:11px;font-weight:800;color:#8a6a2a}
+.cprog i{flex:1;height:4px;background:#ead9b0;border-radius:4px;overflow:hidden}
+.cprog b{display:block;height:100%;background:var(--gold);transition:width .3s}
+.acard.none{opacity:.35}
+.lvl + .lvl{margin-top:8px}
+@media (max-width:560px){.pit .pno{font-size:8.5px;padding:1px 3px;left:2px;top:2px}}

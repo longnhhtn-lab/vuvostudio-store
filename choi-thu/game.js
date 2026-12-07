@@ -12,7 +12,7 @@ const FIGSK = Object.fromEntries([...E.FIGS.H, ...E.FIGS.G]);
 const ABORT = Symbol('abort');
 const FIG = id => `../assets/fig/${id}.webp`;
 
-const cfg = { side: 'H', lv: 'normal', order: { H: E.FIGS.H.map(f => f[0]), G: E.FIGS.G.map(f => f[0]) } };
+const cfg = { side: 'H', lv: 'normal', mode: store.get('vv_mode', 'basic'), order: { H: E.FIGS.H.map(f => f[0]), G: E.FIGS.G.map(f => f[0]) } };
 let G = null, setupSel = null, lastMsg = null;
 
 /* ---------- sound ---------- */
@@ -46,8 +46,11 @@ function toast(text, bad) {
 function setMsg(key, o, extraHTML) { lastMsg = [key, o, extraHTML]; $('#msg').textContent = key ? fmt(T(key), o || {}) : ''; }
 function acts(html) { $('#acts').innerHTML = html || ''; }
 const sideLabel = P => T('sideName')[P];
-const dirRight = () => G.me === 'H' ? 1 : -1;
-const colOf = k => k === 'L' ? 1 : k === 'R' ? 7 : (E.OWN.H.includes(k) ? E.OWN.H : E.OWN.G).indexOf(k) + 2;
+const MIR = () => !!(G && G.me === 'G');                       // playing the Ghosts: mirror the board so your pit 1 is on your left
+const vcol = c => MIR() ? 8 - c : c;
+const dirRight = () => 1;
+const colOf = k => vcol(k === 'L' ? 1 : k === 'R' ? 7 : (E.OWN.H.includes(k) ? E.OWN.H : E.OWN.G).indexOf(k) + 2);
+const pitNo = k => E.OWN.H.includes(k) ? E.OWN.H.indexOf(k) + 1 : 5 - E.OWN.G.indexOf(k);   // numbered from each owner's own left
 const rowOf = k => E.isQuan(k) ? 1 : (E.OWN[G.me].includes(k) ? 2 : 1);
 
 /* ---------- i18n ---------- */
@@ -80,16 +83,29 @@ $('#bRules').onclick = () => {
 $('#bPlay').onclick = () => { show('scrSetup'); renderSetup(); };
 $('#bTut').onclick = startTutorial;
 $$('.side').forEach(b => b.onclick = () => { cfg.side = b.dataset.side; setupSel = null; renderSetup(); });
-$$('.seg button').forEach(b => b.onclick = () => { cfg.lv = b.dataset.lv; renderSetup(); });
+$$('.seg button[data-lv]').forEach(b => b.onclick = () => { cfg.lv = b.dataset.lv; renderSetup(); });
+$$('.seg button[data-mode]').forEach(b => b.onclick = () => { cfg.mode = b.dataset.mode; store.set('vv_mode', cfg.mode); setupSel = null; renderSetup(); });
 $('#bShuffle').onclick = () => { shuffle(cfg.order[cfg.side]); setupSel = null; renderSetup(); };
 $('#bStart').onclick = () => newGame();
 $('#bNew').onclick = () => { G = null; closeDlg(); show('scrSetup'); renderSetup(); };
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const SLOTS = () => cfg.side === 'H' ? [0, 1, 2, 3, 4, 5] : [4, 3, 2, 1, 0, 5];   // shown in pit order from the player's own left
+const slotNo = k => cfg.side === 'H' ? k + 1 : 5 - k;
 function renderSetup() {
   $$('.side').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === cfg.side));
-  $$('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === cfg.lv));
+  $$('.seg button[data-lv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === cfg.lv));
+  $$('.seg button[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === cfg.mode));
+  const first = cfg.mode === 'first';
+  $('#arrH').textContent = T(first ? 'arrange_first' : 'arrange'); $('#arrD').textContent = T(first ? 'arrange_first_d' : 'arrange_d');
+  $('#bShuffle').hidden = first;
+  if (first) {     // learning game: 3 fixed figures (Reverse in the Shrine, Fly over in slot 2, Extra turn in slot 4)
+    const fs = E.newGame(null, 'first').fig[cfg.side];
+    $('#arr').innerHTML = SLOTS().map(k => { const f = fs.find(x => x.slot === k);
+      return `<div class="acard${k === 5 ? ' shr' : ''}${f ? '' : ' none'}"><span class="lab">${k < 5 ? T('slot') + ' ' + slotNo(k) : T('shrine')}</span>${f ? `<img src="${FIG(f.id)}" alt=""><b>${nm(f.id)}</b><i>${T('sp')[f.sk]}</i>` : '<b>–</b>'}</div>`; }).join('');
+    return;
+  }
   const o = cfg.order[cfg.side];
-  $('#arr').innerHTML = o.map((id, k) => `<button class="acard${k === 5 ? ' shr' : ''}${setupSel === k ? ' sel' : ''}" data-k="${k}"><span class="lab">${k < 5 ? T('slot') + ' ' + (k + 1) : T('shrine')}</span><img src="${FIG(id)}" alt=""><b>${nm(id)}</b><i>${T('sp')[FIGSK[id]]}</i></button>`).join('');
+  $('#arr').innerHTML = SLOTS().map(k => { const id = o[k]; return `<button class="acard${k === 5 ? ' shr' : ''}${setupSel === k ? ' sel' : ''}" data-k="${k}"><span class="lab">${k < 5 ? T('slot') + ' ' + slotNo(k) : T('shrine')}</span><img src="${FIG(id)}" alt=""><b>${nm(id)}</b><i>${T('sp')[FIGSK[id]]}</i></button>`; }).join('');
   $$('#arr .acard').forEach(b => b.onclick = () => {
     const k = +b.dataset.k;
     if (setupSel === null) setupSel = k;
@@ -111,7 +127,7 @@ function buildBoard() {
   for (const k of E.RING) {
     const el = document.createElement('button'); el.className = 'pit' + (E.isQuan(k) ? ' q' : ''); el.dataset.pit = k;
     el.style.gridColumn = colOf(k); el.style.gridRow = E.isQuan(k) ? '1 / span 2' : rowOf(k);
-    el.innerHTML = '<div class="souls"></div><span class="n"></span>';
+    el.innerHTML = '<div class="souls"></div><span class="n"></span>' + (E.isQuan(k) ? '' : `<span class="pno${E.OWN[G.me].includes(k) ? ' me' : ''}">${pitNo(k)}</span>`);
     el.onclick = () => onPit(k);
     b.appendChild(el);
   }
@@ -143,11 +159,11 @@ function renderFigs() {
   const s = G.s;
   for (const [side, row] of [[G.me, '#rowMe'], [G.ai, '#rowOpp']]) {
     let h = '';
-    const gq = E.QUAN_OF[side], gcol = gq === 'L' ? 1 : 7, scol = gcol === 1 ? 7 : 1;
+    const gq = E.QUAN_OF[side], gcol = vcol(gq === 'L' ? 1 : 7), scol = 8 - gcol;
     h += figCell(side, { id: E.GUARDIAN[side], st: s.gd[side] }, gcol);
     for (let k = 0; k < 6; k++) {
       const f = s.fig[side].find(x => x.slot === k && x.st !== 'cap');
-      const col = k === 5 ? scol : k + 2;
+      const col = k === 5 ? scol : vcol(k + 2);
       h += f ? figCell(side, f, col) : `<div class="fig empty" style="grid-column:${col}">${k === 5 ? `<span class="shr">${T('shrine')}</span>` : ''}</div>`;
     }
     $(row).innerHTML = h;
@@ -257,7 +273,7 @@ function onDir(d) {
   if (G.armed) { const f = G.s.fig[G.me].find(x => x.id === G.armed); m.sk = f.sk; m.fid = f.id; if (f.sk === 'tran_o') m.seal = G.sealPick; }
   finishMove(m);   // v10: Reverse is asked at the moment of a relay pick-up (askReact 'reverse')
 }
-function finishMove(m) { const r = G.resolve; G.phase = null; G.sel = null; G.resolve = null; acts(''); setMsg(null); renderAll(); r(m); }
+function finishMove(m) { const r = G.resolve; G.phase = null; G.sel = null; G.armed = null; G.sealPick = null; G.resolve = null; acts(''); setMsg(null); renderAll(); r(m); }
 function onFig(side, id) {
   if (!G) return;
   if (G.phase === 'wake' && side === G.me && G.wakeList.includes(id)) { const r = G.resolve; G.phase = null; r(id); return; }
@@ -340,7 +356,7 @@ async function animate(evs, P, g, m) {
 function newGame() {
   const me = cfg.side, ai = E.OPP[me];
   const order = { [me]: cfg.order[me].slice(), [ai]: shuffle(E.FIGS[ai].map(f => f[0])) };
-  G = { s: E.newGame(order), me, ai, lv: cfg.lv, phase: null };
+  G = { s: E.newGame(order, cfg.mode === 'first' ? 'first' : null), me, ai, lv: cfg.lv, phase: null };
   document.body.classList.remove('tutorial'); $('#coach').hidden = true;
   show('scrGame'); buildBoard(); renderAll(); loop(G);
 }
@@ -393,22 +409,50 @@ function gameOver() {
   $('#gAgain').onclick = () => { closeDlg(); G = null; show('scrSetup'); renderSetup(); };
 }
 
-/* ---------- tutorial ---------- */
+/* ---------- tutorial (v10.1: one idea per step, each move checked against the engine) ---------- */
 const PRESET = {
-  A: { c: { h0: 3, h1: 4, h2: 2, h3: 2, h4: 1, R: 2, g4: 0, g3: 6, g2: 0, g1: 3, g0: 5, L: 1 } },
-  B: { c: { h0: 2, h1: 3, h2: 2, h3: 1, h4: 2, R: 3, g4: 0, g3: 4, g2: 2, g1: 5, g0: 3, L: 2 } }
+  sow:   { c: { h0: 2, h1: 3, h2: 1, h3: 0, h4: 2, R: 5, g4: 3, g3: 1, g2: 4, g1: 2, g0: 3, L: 5 } },
+  relay: { c: { h0: 2, h1: 0, h2: 0, h3: 1, h4: 0, R: 5, g4: 3, g3: 1, g2: 4, g1: 2, g0: 3, L: 5 } },
+  chain: { c: { h0: 1, h1: 3, h2: 2, h3: 1, h4: 2, R: 5, g4: 1, g3: 0, g2: 3, g1: 0, g0: 2, L: 5 } },
+  young: { c: { h0: 1, h1: 3, h2: 2, h3: 1, h4: 5, R: 5, g4: 1, g3: 2, g2: 3, g1: 1, g0: 0, L: 2 } },
+  guard: { c: { h0: 1, h1: 2, h2: 3, h3: 1, h4: 0, R: 6, g4: 2, g3: 3, g2: 1, g1: 4, g0: 2, L: 5 } },
+  fly:   { c: { h0: 2, h1: 3, h2: 2, h3: 1, h4: 2, R: 3, g4: 0, g3: 4, g2: 2, g1: 5, g0: 3, L: 2 } },
+  figcap:{ c: { h0: 0, h1: 0, h2: 3, h3: 2, h4: 1, R: 4, g4: 2, g3: 1, g2: 3, g1: 1, g0: 2, L: 5 }, back: ['tu'], turn: 'G' },
+  empty: { c: { h0: 0, h1: 0, h2: 0, h3: 0, h4: 0, R: 5, g4: 3, g3: 1, g2: 4, g1: 2, g0: 3, L: 5 }, store: { H: 3 }, night: 1 }
 };
 const TUT = [
-  { preset: 'A', hl: ['#board'] }, { hl: ['.pit.q'] }, { hl: ['#rowMe'] },
-  { expect: { pit: 'h3', dir: 1 }, hl: ['.pit[data-pit="h3"]'] },
-  { hl: ['#rowOpp'] }, {},
-  { preset: 'B', expect: { arm: 'tu' }, hl: ['.fig[data-fid="tu"]'] },
-  { expect: { pit: 'h2', dir: 1 }, hl: ['.pit[data-pit="h2"]'] },
-  {}, { hl: ['.fig[data-fid="hung"]', '.fig[data-fid="bach_ma"]'] }, { hl: ['#rowMe'] }, { hl: ['.night'] }, { final: true }
+  { preset: 'sow', hl: ['#board'] },                                            // 0 board, numbers
+  { hl: ['.pit.q', '#barMe .score'] },                                          // 1 points
+  { expect: { pit: 'h1', dir: 1 }, hl: ['.pit[data-pit="h1"]'] },              // 2 sow
+  { hl: ['.pit[data-pit="R"]'] },                                               // 3 stop at a Quan pit
+  { preset: 'relay', expect: { pit: 'h0', dir: 1 }, hl: ['.pit[data-pit="h0"]'] },   // 4 keep sowing
+  { hl: ['.pit[data-pit="h3"]'] },                                              // 5
+  { preset: 'chain', expect: { pit: 'h4', dir: 1 }, hl: ['.pit[data-pit="h4"]'] },   // 6 capture
+  { hl: ['#rowOpp'] },                                                          // 7
+  { preset: 'young', expect: { pit: 'h4', dir: 1 }, hl: ['.pit[data-pit="h4"]'] },   // 8 young Quan
+  { hl: ['.pit[data-pit="L"]'] },                                               // 9
+  { preset: 'guard', expect: { pit: 'h1', dir: 1 }, hl: ['.pit[data-pit="h1"]'] },   // 10 guardian
+  { hl: ['.fig[data-fid="cao_bien"]', '.fig[data-fid="bach_ma"]'] },           // 11
+  { hl: ['#rowMe'] },                                                           // 12 figures = spells
+  { preset: 'fly', expect: { arm: 'tu' }, hl: ['.fig[data-fid="tu"]'] },        // 13 cast
+  { expect: { pit: 'h2', dir: 1 }, hl: ['.pit[data-pit="h2"]'] },              // 14
+  { hl: ['.fig[data-fid="tu"]'] },                                              // 15
+  { preset: 'figcap', auto: { P: 'G', m: { pit: 'g0', dir: 1 } }, hl: ['.fig[data-fid="tu"]', '.pit[data-pit="h2"]'] },   // 16 opponent's turn
+  { hl: ['#barOpp .caps', '#barOpp .score'] },                                  // 17 figure captured
+  { hl: ['#rowMe'] },                                                           // 18 the six spells
+  { preset: 'empty', prep: true, hl: ['.pit[data-pit^="h"]'] },   // 19 empty house
+  { hl: ['.night'] },                                                           // 20 cock-crow
+  { hl: ['.night', '.pit.q'] },                                                 // 21 game end
+  { final: true }                                                               // 22
 ];
-function presetState(p) { const s = E.newGame(); Object.assign(s.c, PRESET[p].c); s.turn = 'H'; s.turns = 1; return s; }
+function presetState(p) {
+  const P = PRESET[p], s = E.newGame(); Object.assign(s.c, P.c); s.turn = P.turn || 'H'; s.turns = 1;
+  (P.back || []).forEach(id => { for (const side of 'HG') { const f = s.fig[side].find(x => x.id === id); if (f) f.st = 'back'; } });
+  if (P.store) Object.assign(s.store, P.store); if (P.night !== undefined) s.night = P.night;
+  return s;
+}
 function startTutorial() {
-  G = { s: presetState('A'), me: 'H', ai: 'G', lv: 'normal', phase: null, tut: { i: 0 } };
+  G = { s: presetState('sow'), me: 'H', ai: 'G', lv: 'normal', phase: null, tut: { i: 0 } };
   document.body.classList.add('tutorial'); show('scrGame'); buildBoard(); tutGo(0);
 }
 function applyHL() {
@@ -418,7 +462,9 @@ function applyHL() {
 function coach() {
   const st = TUT[G.tut.i];
   $('#coach').hidden = false; $('#coachT').textContent = T('tut')[G.tut.i];
-  $('#coachNext').hidden = !!st.expect; $('#coachNext').textContent = st.final ? T('tut_play') : T('next');
+  $('#coachN').textContent = `${G.tut.i + 1}/${TUT.length}`;
+  $('#coachBar').style.width = `${100 * (G.tut.i + 1) / TUT.length}%`;
+  $('#coachNext').hidden = !!st.expect; $('#coachNext').textContent = st.final ? T('tut_play') : st.auto || st.prep ? T('tut_watch') : T('next');
   $('#coachSkip').textContent = T('skip');
   applyHL();
 }
@@ -432,11 +478,24 @@ async function tutGo(i) {
       const m = await humanMove(); if (G !== g) return;
       $('#coach').hidden = true; applyHL();
       await execute('H', m); if (G !== g) return;
-      tutGo(G.tut.i + 1);
+      await sleep(500, g); tutGo(G.tut.i + 1);
     } catch (e) { if (e !== ABORT) throw e; }
   }
 }
-function tutNext() { const i = G.tut.i; if (TUT[i].final) { endTutorial(); return; } G.tut.i = i + 1; if (TUT[i].expect && TUT[i].expect.arm) { coach(); renderAll(); promptMove(); return; } tutGo(i + 1); }
+async function tutNext() {
+  const i = G.tut.i, st = TUT[i], g = G;
+  if (st.final) { endTutorial(); return; }
+  if (st.auto || st.prep) {
+    $('#coach').hidden = true; applyHL();
+    try {
+      if (st.auto) { setMsg('ai_turn'); await sleep(500, g); await execute(st.auto.P, st.auto.m); }
+      else { const r = E.prepare(G.s); renderAll(); if (r === 'reseed') { sfx.gold(); toast(fmt(T('reseed'), { s: sideLabel('H'), n: G.s.night })); } }
+      await sleep(900, g); tutGo(i + 1);
+    } catch (e) { if (e !== ABORT) throw e; }
+    return;
+  }
+  G.tut.i = i + 1; if (st.expect && st.expect.arm) { coach(); renderAll(); promptMove(); return; } tutGo(i + 1);
+}
 function endTutorial() { $('#coach').hidden = true; document.body.classList.remove('tutorial'); G = null; $$('.hl').forEach(e => e.classList.remove('hl')); show('scrSetup'); renderSetup(); }
 $('#coachNext').onclick = () => tutNext();
 $('#coachSkip').onclick = endTutorial;
