@@ -105,6 +105,22 @@
   "h_faq": "Hỏi nhanh",
   "faq": [
    [
+    "Ai đi trước? Chọn phe thế nào?",
+    "Thoả thuận hoặc tung đồng xu để chọn phe, ván sau đổi phe. Bên <b>Ma luôn đi trước</b>; bên Người đi sau được bù 1 hồn trắng vào bát ngay từ đầu."
+   ],
+   [
+    "Lá bùa dùng để làm gì?",
+    "Mỗi bên có 1 lá. Chỉ dùng khi tượng của bạn tung phép <b>Trấn ô</b> (Hạnh hoặc Cô Áo Trắng): đặt lên 1 ô dân bất kỳ, ô đó bị khoá (không bốc, không ăn, rải bỏ qua) tới đầu lượt sau của bạn thì gỡ về."
+   ],
+   [
+    "\"Bát\" là đồ vật nào?",
+    "Không phải đồ vật riêng: là khoảng bàn ngay trước mặt bạn, nơi để hồn đã ăn và tượng đã bắt. Cuối ván đếm điểm ở đó."
+   ],
+   [
+    "Thước canh và thẻ nhân vật dùng thế nào?",
+    "Thước canh là đồng hồ của đêm: 1 hồn trắng làm mốc ở nấc 0, mỗi lần một bên rải lại thì mốc lên 1 nấc, tới nấc 6 là gà gáy, hết ván. Thẻ nhân vật để tra phép và đọc truyện: bày trước mặt theo thứ tự khe tượng; tượng bị bắt thì úp thẻ lại."
+   ],
+   [
     "Rải qua ô có bùa thì sao?",
     "Bỏ qua ô đó như nó không có trên bàn. Lúc nhìn \"ô kế tiếp\" cũng bỏ qua nó."
    ],
@@ -341,6 +357,22 @@
   ],
   "h_faq": "Quick answers",
   "faq": [
+   [
+    "Who goes first? How do we pick sides?",
+    "Agree or flip a coin, and swap sides next game. The <b>Ghosts always go first</b>; the Humans start with 1 white soul in their bowl."
+   ],
+   [
+    "What are the talismans for?",
+    "One per side, used only when your figure casts <b>Seal</b> (Hạnh or Cô Áo Trắng): place it on any small pit, which is locked (no pick-up, no capture, sowing skips it) until the start of your next turn."
+   ],
+   [
+    "What is the \"bowl\"?",
+    "Not a separate item: the table space in front of you for your captured souls and figures. You score it at the end."
+   ],
+   [
+    "How do the night track and character cards work?",
+    "The night track is the night's clock: a white soul marker starts on 0 and moves up 1 step each time a side re-seeds; at step 6 the rooster crows and the game ends. Character cards are your spell reference and story: lay them out in slot order; turn a card face down when its figure is captured."
+   ],
    [
     "What about a sealed pit when sowing?",
     "Skip it as if it were not on the board — also when you look at \"the next pit\"."
