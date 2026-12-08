@@ -9,14 +9,14 @@
 <meta property="og:image" content="assets/media/poster_sm.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261207h">
+<link rel="stylesheet" href="css/site.css?v=20261208a">
 </head>
 <body>
 <header class="nav" id="top">
   <a class="brand" href="#top" aria-label="VuVo Studio"><img src="assets/media/logo_cream.png" alt="VuVo Studio"></a>
   <nav class="links scroll">
     <a href="#story" data-i="nStory">Câu chuyện</a><a href="#real" data-i="nReal">Ảnh thật</a><a href="#play" data-i="nPlay">Cách chơi</a><a href="#guide" data-i="nGuide">Hướng dẫn</a><a href="choi-thu/" data-i="nTry">Chơi thử</a>
-    <a href="#figures" data-i="nFig">Nhân vật</a><a href="#box" data-i="nBox">Bộ hộp</a><a href="#buy" data-i="nBuy">Mua ở đâu</a><a href="#faq" data-i="nFaq">Hỏi đáp</a>
+    <a href="#games" data-i="nGames">2 bộ game</a><a href="bau-cua-tach.html" class="newgame">Bầu Cua Tách!</a><a href="#figures" data-i="nFig">Nhân vật</a><a href="#box" data-i="nBox">Bộ hộp</a><a href="#buy" data-i="nBuy">Mua ở đâu</a><a href="#faq" data-i="nFaq">Hỏi đáp</a>
   </nav>
   <div class="tools">
     <div class="lang" role="group" aria-label="Language"><button data-l="vi" aria-pressed="true">VI</button><button data-l="en" aria-pressed="false">EN</button></div>
@@ -28,7 +28,7 @@
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"><img src="assets/media/poster.webp" alt=""></div>
   <div class="hero-in">
-    <span class="ks" data-i="ks">Phiên bản giới hạn Kickstarter</span>
+    <span class="ks" data-i="ks">Phiên bản giới hạn Kickstarter</span> <span class="promo promoTxt"></span>
     <h1><img class="title" src="assets/media/title.webp" alt="Ô Ăn Quan Ma"><span class="sub" id="hSub">Lời nguyền phố cổ</span></h1>
     <p class="folk" data-i="folk">Mô phỏng theo một trò chơi dân gian huyền thoại. Sáu người phố cổ, sáu hồn ma, một đêm để giành lại linh hồn trước khi gà gáy.</p>
     <ul class="meta" id="hMeta"></ul>
@@ -36,6 +36,20 @@
       <a class="btn gold" href="#box" data-i="ctaBox">Đặt cọc bộ hộp</a>
       <a class="btn line" href="choi-thu/" data-i="ctaTry">Chơi thử miễn phí</a>
       <button class="btn ghost" id="trailerBtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span data-i="ctaTrailer">Xem trailer 30 giây</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="band games" id="games">
+  <div class="wrap">
+    <div class="ghead"><h2 data-i="gamesH">Hai bộ boardgame in 3D của VuVo</h2><p class="promo big promoTxt"></p></div>
+    <div class="gcards">
+      <article class="gcard oaqm"><a class="gimg" href="#box"><img src="assets/media/poster_sm.webp" alt="Ô Ăn Quan Ma" loading="lazy"></a>
+        <div class="gbody"><h3>Ô Ăn Quan Ma</h3><p data-i="g1p">Lời nguyền phố cổ · 2 người · 10+ · 14 tượng clicker. Chiến thuật rải hồn, dùng phép, giành ô Quan trước khi gà gáy.</p>
+        <div class="grow"><div><s class="old">890.000 ₫</s> <b class="pr">690.000 ₫</b></div><div class="acts"><a class="btn line sm" href="#story" data-i="gMore">Xem chi tiết</a><button class="btn gold sm" data-addbox="oaqm-box" data-i="gBuy">Đặt cọc</button></div></div></div></article>
+      <article class="gcard bct"><a class="gimg" href="bau-cua-tach.html"><img src="assets/bct/box_mockup.webp" alt="Bầu Cua Tách!" loading="lazy"><span class="new" data-i="gNew">Mới</span></a>
+        <div class="gbody"><h3>Bầu Cua Tách!</h3><p data-i="g2p">Đua xúc xắc dân gian · 2–6 người · 10+ · 6 tượng clicker + Mõ đập tay. Lắc bát, thấy đôi là đập Mõ!</p>
+        <div class="grow"><div><b class="pr">690.000 ₫</b></div><div class="acts"><a class="btn line sm" href="bau-cua-tach.html" data-i="gMore">Xem chi tiết</a><button class="btn gold sm" data-addbox="bct-box" data-i="gBuy">Đặt cọc</button></div></div></div></article>
     </div>
   </div>
 </section>
@@ -127,7 +141,7 @@
       <p class="mat" id="bMat"></p>
       <ul class="inbox" id="bList"></ul>
       <div class="buy">
-        <div><div class="price" id="bPrice"></div><div class="ship" id="bShip"></div><div class="dep" id="bDep"></div></div>
+        <div><div class="promo" id="bPromo"></div><div class="price" id="bPrice"></div><div class="ship" id="bShip"></div><div class="dep" id="bDep"></div></div>
         <button class="btn gold" id="bAdd" data-i="addBox">Đặt cọc ngay</button>
       </div>
       <p class="fine" id="depNote"></p>
@@ -177,8 +191,8 @@
 <aside class="drawer" id="drawer" aria-label="Giỏ hàng" hidden></aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="mbox" id="mbox"></div></div>
 
-<script src="config.js?v=20261207h"></script>
+<script src="config.js?v=20261208a"></script>
 <script src="js/qrcode.js"></script>
-<script src="js/app.js?v=20261207h"></script>
+<script src="js/app.js?v=20261208a"></script>
 </body>
 </html>

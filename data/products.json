@@ -16,8 +16,8 @@
     "id": "oaqm-box",
     "price": 690000,
     "name": {
-     "vi": "Bộ hộp đầy đủ — Phiên bản giới hạn Kickstarter",
-     "en": "Full boxed set — Limited Kickstarter Edition"
+     "vi": "Ô Ăn Quan Ma · Bộ hộp đầy đủ — Phiên bản giới hạn",
+     "en": "Ô Ăn Quan Ma · Full boxed set — Limited edition"
     },
     "img": {
      "vi": [
@@ -478,6 +478,233 @@
     }
    ],
    "duo_price": 90000
+  },
+  {
+   "id": "bau-cua-tach",
+   "status": "preorder",
+   "name": {
+    "vi": "Bầu Cua Tách!",
+    "en": "Bau Cua Tak!"
+   },
+   "sub": {
+    "vi": "Đua xúc xắc dân gian",
+    "en": "A folk dice race"
+   },
+   "box": {
+    "id": "bct-box",
+    "price": 690000,
+    "name": {
+     "vi": "Bầu Cua Tách! · Bộ hộp đầy đủ",
+     "en": "Bau Cua Tak! · Full boxed set"
+    },
+    "img": {
+     "vi": [
+      "assets/bct/box_mockup.webp",
+      "assets/bct/board.webp",
+      "assets/bct/box_lid.webp",
+      "assets/bct/parts.webp",
+      "assets/bct/cards.webp",
+      "assets/bct/box_bottom.webp"
+     ],
+     "en": [
+      "assets/bct/box_mockup.webp",
+      "assets/bct/board.webp",
+      "assets/bct/box_lid.webp",
+      "assets/bct/parts.webp",
+      "assets/bct/cards.webp",
+      "assets/bct/box_bottom.webp"
+     ]
+    }
+   },
+   "figures": [
+    {
+     "id": "bct_bau",
+     "side": "a",
+     "price": 60000,
+     "name": {
+      "vi": "Bầu",
+      "en": "Gourd"
+     },
+     "spell": {
+      "vi": "CLICKER",
+      "en": "CLICKER"
+     },
+     "kind": {
+      "vi": "Làn xanh lá",
+      "en": "Green lane"
+     },
+     "text": {
+      "vi": "Lăn tròn, cười tươi. Bầu có tấm đế phẳng chắc chân, bấm là kêu \"tách\".",
+      "en": "Rolls along with a grin. A flat sturdy footing, and it clicks when pressed."
+     },
+     "note": {
+      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+      "en": "Cherry MX key-switch base · it clicks"
+     },
+     "art": "assets/bct/card_bau.webp",
+     "fig": "assets/bct/fig_bau.webp",
+     "fig_x": "assets/bct/x_bau.webp"
+    },
+    {
+     "id": "bct_cua",
+     "side": "a",
+     "price": 60000,
+     "name": {
+      "vi": "Cua",
+      "en": "Crab"
+     },
+     "spell": {
+      "vi": "CLICKER",
+      "en": "CLICKER"
+     },
+     "kind": {
+      "vi": "Làn đỏ",
+      "en": "Red lane"
+     },
+     "text": {
+      "vi": "Bò ngang, giơ hai càng to. Thân đỏ in liền, mặt pixel cắm chốt.",
+      "en": "Scuttles sideways with two big claws. Solid red body, pixel face on pins."
+     },
+     "note": {
+      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+      "en": "Cherry MX key-switch base · it clicks"
+     },
+     "art": "assets/bct/card_cua.webp",
+     "fig": "assets/bct/fig_cua.webp",
+     "fig_x": "assets/bct/x_cua.webp"
+    },
+    {
+     "id": "bct_tom",
+     "side": "a",
+     "price": 60000,
+     "name": {
+      "vi": "Tôm",
+      "en": "Shrimp"
+     },
+     "spell": {
+      "vi": "CLICKER",
+      "en": "CLICKER"
+     },
+     "kind": {
+      "vi": "Làn vàng",
+      "en": "Yellow lane"
+     },
+     "text": {
+      "vi": "Búng càng cong mình, râu dày ôm sát đầu cho chắc tay.",
+      "en": "Curled and ready to flick, with thick antennae hugging its head."
+     },
+     "note": {
+      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+      "en": "Cherry MX key-switch base · it clicks"
+     },
+     "art": "assets/bct/card_tom.webp",
+     "fig": "assets/bct/fig_tom.webp",
+     "fig_x": "assets/bct/x_tom.webp"
+    },
+    {
+     "id": "bct_ca",
+     "side": "a",
+     "price": 60000,
+     "name": {
+      "vi": "Cá",
+      "en": "Fish"
+     },
+     "spell": {
+      "vi": "CLICKER",
+      "en": "CLICKER"
+     },
+     "kind": {
+      "vi": "Làn xanh dương",
+      "en": "Blue lane"
+     },
+     "text": {
+      "vi": "Quẫy đuôi trên bọt sóng trắng, hai mặt pixel hai bên.",
+      "en": "Leaps over a white splash, with a pixel face on each side."
+     },
+     "note": {
+      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+      "en": "Cherry MX key-switch base · it clicks"
+     },
+     "art": "assets/bct/card_ca.webp",
+     "fig": "assets/bct/fig_ca.webp",
+     "fig_x": "assets/bct/x_ca.webp"
+    },
+    {
+     "id": "bct_ga",
+     "side": "a",
+     "price": 60000,
+     "name": {
+      "vi": "Gà",
+      "en": "Rooster"
+     },
+     "spell": {
+      "vi": "CLICKER",
+      "en": "CLICKER"
+     },
+     "kind": {
+      "vi": "Làn trắng",
+      "en": "White lane"
+     },
+     "text": {
+      "vi": "Mào đỏ, chân vàng liền tấm bàn chân, gáy sáng gọi trận.",
+      "en": "Red comb, yellow legs on one foot plate, crows to start the race."
+     },
+     "note": {
+      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+      "en": "Cherry MX key-switch base · it clicks"
+     },
+     "art": "assets/bct/card_ga.webp",
+     "fig": "assets/bct/fig_ga.webp",
+     "fig_x": "assets/bct/x_ga.webp"
+    },
+    {
+     "id": "bct_nai",
+     "side": "a",
+     "price": 60000,
+     "name": {
+      "vi": "Nai",
+      "en": "Deer"
+     },
+     "spell": {
+      "vi": "CLICKER",
+      "en": "CLICKER"
+     },
+     "kind": {
+      "vi": "Làn đen",
+      "en": "Black lane"
+     },
+     "text": {
+      "vi": "Gạc vàng, bốn chân 3×3 khối liền tấm móng, đứng vững.",
+      "en": "Yellow antlers, four chunky legs on a hoof plate, stands firm."
+     },
+     "note": {
+      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+      "en": "Cherry MX key-switch base · it clicks"
+     },
+     "art": "assets/bct/card_nai.webp",
+     "fig": "assets/bct/fig_nai.webp",
+     "fig_x": "assets/bct/x_nai.webp"
+    }
+   ],
+   "bundles": [
+    {
+     "id": "bct-pack6",
+     "price": 330000,
+     "items": [
+      "bct_bau",
+      "bct_cua",
+      "bct_tom",
+      "bct_ca",
+      "bct_ga",
+      "bct_nai"
+     ],
+     "name": {
+      "vi": "Trọn bộ 6 tượng clicker",
+      "en": "All 6 clicker figures"
+     },
+     "img": "assets/bct/lineup.webp"
+    }
+   ]
   }
  ],
  "upcoming": [
