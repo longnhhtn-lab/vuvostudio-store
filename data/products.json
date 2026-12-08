@@ -48,16 +48,16 @@
       "en": "REVERSE"
      },
      "kind": {
-      "vi": "Phép rải",
-      "en": "Sowing"
+      "vi": "Phép cơ bản · dùng 1 lần mỗi ván",
+      "en": "Core spell · once per game"
      },
      "text": {
-      "vi": "Trong lần rải này, sau khi thả một hồn, bạn được đổi chiều rải một lần.",
-      "en": "During this sowing, after any drop, you may switch direction once."
+      "vi": "Một lần trong lượt, lúc bốc ô để rải tiếp, bạn được quay ngược chiều rải.",
+      "en": "Once in the turn, when you pick up a pit to keep sowing, you may sow back the other way."
      },
      "note": {
-      "vi": "Đối thủ: Ma Trành",
-      "en": "Rival: Tiger Thrall"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/minh.webp",
      "fig": "assets/fig/minh.webp",
@@ -76,16 +76,16 @@
       "en": "SEAL"
      },
      "kind": {
-      "vi": "Phép bùa",
-      "en": "Seal"
+      "vi": "Bản nâng cao · trong luật cơ bản chỉ làm cảnh",
+      "en": "Advanced rules · scenery in the core game"
      },
      "text": {
-      "vi": "Đặt lá bùa lên 1 ô dân bất kỳ. Tới đầu lượt sau của bạn, ô đó không bị bốc, không bị ăn, và mọi lần rải đều bỏ qua nó.",
-      "en": "Put your seal on any small pit. Until the start of your next turn it cannot be picked up or captured, and all sowing skips it."
+      "vi": "Đặt lá bùa lên 1 ô dân: tới lượt sau của bạn, ô đó coi như không có.",
+      "en": "Put your talisman on a small pit: until your next turn it counts as gone."
      },
      "note": {
-      "vi": "Đối thủ: Cô Áo Trắng",
-      "en": "Rival: Lady in White"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/hanh.webp",
      "fig": "assets/fig/hanh.webp",
@@ -104,16 +104,16 @@
       "en": "FLY OVER"
      },
      "kind": {
-      "vi": "Phép rải",
-      "en": "Sowing"
+      "vi": "Phép cơ bản · dùng 1 lần mỗi ván",
+      "en": "Core spell · once per game"
      },
      "text": {
-      "vi": "Hồn đầu tiên bay qua ô liền kề: bắt đầu thả từ ô thứ hai.",
-      "en": "Your first soul flies over the next pit: start dropping in the second pit."
+      "vi": "Hồn đầu tiên nhảy qua 1 ô, rồi rải tiếp như thường.",
+      "en": "The first soul jumps over 1 pit, then sow as usual."
      },
      "note": {
-      "vi": "Đối thủ: Ma Lai",
-      "en": "Rival: Flying Head"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/tu.webp",
      "fig": "assets/fig/tu.webp",
@@ -132,16 +132,16 @@
       "en": "EXTRA TURN"
      },
      "kind": {
-      "vi": "Phép rải",
-      "en": "Sowing"
+      "vi": "Phép cơ bản · dùng 1 lần mỗi ván",
+      "en": "Core spell · once per game"
      },
      "text": {
-      "vi": "Nếu lần rải này không ăn được gì, bạn rải thêm một lần từ ô bất kỳ của bạn (không dùng thêm phép).",
-      "en": "If this sowing captures nothing, sow once more from any of your pits (no further spell)."
+      "vi": "Rải xong, bạn được đi thêm 1 lượt nữa (lượt thêm không dùng phép).",
+      "en": "After this turn you play one more turn (no spell in it)."
      },
      "note": {
-      "vi": "Đối thủ: Ma Da",
-      "en": "Rival: Water Wraith"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/vy.webp",
      "fig": "assets/fig/vy.webp",
@@ -160,16 +160,16 @@
       "en": "DOUBLE LOAD"
      },
      "kind": {
-      "vi": "Phép rải",
-      "en": "Sowing"
+      "vi": "Bản nâng cao · trong luật cơ bản chỉ làm cảnh",
+      "en": "Advanced rules · scenery in the core game"
      },
      "text": {
-      "vi": "Bốc cả ô tượng này canh và ô của bạn liền bên theo chiều rải. Rải tất cả, bắt đầu sau ô liền bên đó.",
-      "en": "Pick up this figure's pit and your neighbouring pit in the sowing direction. Sow them all, starting after that neighbour."
+      "vi": "Bốc cùng lúc 2 ô liền nhau của bạn rồi rải một lần.",
+      "en": "Pick up 2 neighbouring pits of yours at once and sow them together."
      },
      "note": {
-      "vi": "Đối thủ: Ma Xó",
-      "en": "Rival: Corner Spirit"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/co_lan.webp",
      "fig": "assets/fig/co_lan.webp",
@@ -188,16 +188,16 @@
       "en": "GUARD THE HOUSE"
      },
      "kind": {
-      "vi": "Phép phản ứng",
-      "en": "Reaction"
+      "vi": "Bản nâng cao · trong luật cơ bản chỉ làm cảnh",
+      "en": "Advanced rules · scenery in the core game"
      },
      "text": {
-      "vi": "Dùng trong lượt đối thủ: khi họ sắp ăn một ô dân của bạn, xoay tượng này sang Quay lưng » huỷ lần ăn đó, lượt của họ kết thúc ngay.",
-      "en": "Use it in your opponent's turn: when they are about to capture one of your small pits, turn this figure away » that capture is cancelled and their turn ends."
+      "vi": "Tới lượt sau của bạn, không ai ăn được ô của bạn.",
+      "en": "Until your next turn, nobody can capture your pits."
      },
      "note": {
-      "vi": "Đối thủ: Quỷ Nhập Tràng",
-      "en": "Rival: Risen Corpse"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/hung.webp",
      "fig": "assets/fig/hung.webp",
@@ -216,16 +216,16 @@
       "en": "REVERSE"
      },
      "kind": {
-      "vi": "Phép rải",
-      "en": "Sowing"
+      "vi": "Phép cơ bản · dùng 1 lần mỗi ván",
+      "en": "Core spell · once per game"
      },
      "text": {
-      "vi": "Trong lần rải này, sau khi thả một hồn, bạn được đổi chiều rải một lần.",
-      "en": "During this sowing, after any drop, you may switch direction once."
+      "vi": "Một lần trong lượt, lúc bốc ô để rải tiếp, bạn được quay ngược chiều rải.",
+      "en": "Once in the turn, when you pick up a pit to keep sowing, you may sow back the other way."
      },
      "note": {
-      "vi": "Đối thủ: Minh",
-      "en": "Rival: Minh"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/ma_tranh.webp",
      "fig": "assets/fig/ma_tranh.webp",
@@ -244,16 +244,16 @@
       "en": "SEAL"
      },
      "kind": {
-      "vi": "Phép bùa",
-      "en": "Seal"
+      "vi": "Bản nâng cao · trong luật cơ bản chỉ làm cảnh",
+      "en": "Advanced rules · scenery in the core game"
      },
      "text": {
-      "vi": "Đặt lá bùa lên 1 ô dân bất kỳ. Tới đầu lượt sau của bạn, ô đó không bị bốc, không bị ăn, và mọi lần rải đều bỏ qua nó.",
-      "en": "Put your seal on any small pit. Until the start of your next turn it cannot be picked up or captured, and all sowing skips it."
+      "vi": "Đặt lá bùa lên 1 ô dân: tới lượt sau của bạn, ô đó coi như không có.",
+      "en": "Put your talisman on a small pit: until your next turn it counts as gone."
      },
      "note": {
-      "vi": "Đối thủ: Hạnh",
-      "en": "Rival: Hạnh"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/co_ao_trang.webp",
      "fig": "assets/fig/co_ao_trang.webp",
@@ -272,16 +272,16 @@
       "en": "FLY OVER"
      },
      "kind": {
-      "vi": "Phép rải",
-      "en": "Sowing"
+      "vi": "Phép cơ bản · dùng 1 lần mỗi ván",
+      "en": "Core spell · once per game"
      },
      "text": {
-      "vi": "Hồn đầu tiên bay qua ô liền kề: bắt đầu thả từ ô thứ hai.",
-      "en": "Your first soul flies over the next pit: start dropping in the second pit."
+      "vi": "Hồn đầu tiên nhảy qua 1 ô, rồi rải tiếp như thường.",
+      "en": "The first soul jumps over 1 pit, then sow as usual."
      },
      "note": {
-      "vi": "Đối thủ: Tú",
-      "en": "Rival: Tú"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/ma_lai.webp",
      "fig": "assets/fig/ma_lai.webp",
@@ -300,16 +300,16 @@
       "en": "EXTRA TURN"
      },
      "kind": {
-      "vi": "Phép rải",
-      "en": "Sowing"
+      "vi": "Phép cơ bản · dùng 1 lần mỗi ván",
+      "en": "Core spell · once per game"
      },
      "text": {
-      "vi": "Nếu lần rải này không ăn được gì, bạn rải thêm một lần từ ô bất kỳ của bạn (không dùng thêm phép).",
-      "en": "If this sowing captures nothing, sow once more from any of your pits (no further spell)."
+      "vi": "Rải xong, bạn được đi thêm 1 lượt nữa (lượt thêm không dùng phép).",
+      "en": "After this turn you play one more turn (no spell in it)."
      },
      "note": {
-      "vi": "Đối thủ: Vy",
-      "en": "Rival: Vy"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/ma_da.webp",
      "fig": "assets/fig/ma_da.webp",
@@ -328,16 +328,16 @@
       "en": "DOUBLE LOAD"
      },
      "kind": {
-      "vi": "Phép rải",
-      "en": "Sowing"
+      "vi": "Bản nâng cao · trong luật cơ bản chỉ làm cảnh",
+      "en": "Advanced rules · scenery in the core game"
      },
      "text": {
-      "vi": "Bốc cả ô tượng này canh và ô của bạn liền bên theo chiều rải. Rải tất cả, bắt đầu sau ô liền bên đó.",
-      "en": "Pick up this figure's pit and your neighbouring pit in the sowing direction. Sow them all, starting after that neighbour."
+      "vi": "Bốc cùng lúc 2 ô liền nhau của bạn rồi rải một lần.",
+      "en": "Pick up 2 neighbouring pits of yours at once and sow them together."
      },
      "note": {
-      "vi": "Đối thủ: Cô Lan",
-      "en": "Rival: Auntie Lan"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/ma_xo.webp",
      "fig": "assets/fig/ma_xo.webp",
@@ -356,16 +356,16 @@
       "en": "GUARD THE HOUSE"
      },
      "kind": {
-      "vi": "Phép phản ứng",
-      "en": "Reaction"
+      "vi": "Bản nâng cao · trong luật cơ bản chỉ làm cảnh",
+      "en": "Advanced rules · scenery in the core game"
      },
      "text": {
-      "vi": "Dùng trong lượt đối thủ: khi họ sắp ăn một ô dân của bạn, xoay tượng này sang Quay lưng » huỷ lần ăn đó, lượt của họ kết thúc ngay.",
-      "en": "Use it in your opponent's turn: when they are about to capture one of your small pits, turn this figure away » that capture is cancelled and their turn ends."
+      "vi": "Tới lượt sau của bạn, không ai ăn được ô của bạn.",
+      "en": "Until your next turn, nobody can capture your pits."
      },
      "note": {
-      "vi": "Đối thủ: Chú Hùng",
-      "en": "Rival: Uncle Hùng"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/quy_nhap_trang.webp",
      "fig": "assets/fig/quy_nhap_trang.webp",
@@ -384,16 +384,16 @@
       "en": "QUAN GUARDIAN"
      },
      "kind": {
-      "vi": "Phản ứng · 1 lần mỗi ván",
-      "en": "Reaction · once per game"
+      "vi": "Làm cảnh",
+      "en": "Scenery"
      },
      "text": {
-      "vi": "Đối thủ sắp ăn ô Quan trái: bấm Bạch Mã, xoay quay lưng » huỷ lần ăn, hết lượt đối thủ. Đã quay lưng mà ô Quan bị ăn » đối thủ lấy Bạch Mã (+3).",
-      "en": "Opponent about to capture the left Quan: click Bạch Mã and turn it away » capture cancelled, their turn ends. Already turned away and the Quan is captured » they take Bạch Mã (+3)."
+      "vi": "Đứng cạnh ô quan để làm cảnh và kể chuyện, không có phép.",
+      "en": "Stands by a Quan pit as scenery and story; no spell."
      },
      "note": {
-      "vi": "Phe Người · canh ô Quan trái",
-      "en": "Humans · guards the left Quan"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/bach_ma.webp",
      "fig": "assets/fig/bach_ma.webp",
@@ -412,16 +412,16 @@
       "en": "QUAN GUARDIAN"
      },
      "kind": {
-      "vi": "Phản ứng · 1 lần mỗi ván",
-      "en": "Reaction · once per game"
+      "vi": "Làm cảnh",
+      "en": "Scenery"
      },
      "text": {
-      "vi": "Đối thủ sắp ăn ô Quan phải: bấm Cao Biền, xoay quay lưng » huỷ lần ăn, hết lượt đối thủ. Đã quay lưng mà ô Quan bị ăn » đối thủ lấy Cao Biền (+3).",
-      "en": "Opponent about to capture the right Quan: click Cao Biền and turn it away » capture cancelled, their turn ends. Already turned away and the Quan is captured » they take Cao Biền (+3)."
+      "vi": "Đứng cạnh ô quan để làm cảnh và kể chuyện, không có phép.",
+      "en": "Stands by a Quan pit as scenery and story; no spell."
      },
      "note": {
-      "vi": "Phe Ma · canh ô Quan phải",
-      "en": "Ghosts · guards the right Quan"
+      "vi": "",
+      "en": ""
      },
      "art": "assets/art/cao_bien.webp",
      "fig": "assets/fig/cao_bien.webp",

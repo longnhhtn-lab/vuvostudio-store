@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chơi thử Ô Ăn Quan Ma · VuVo Studio</title>
-<meta name="description" content="Chơi thử Ô Ăn Quan Ma trên trình duyệt: đấu với máy, có hướng dẫn 2 phút. Play the boardgame online.">
+<meta name="description" content="Chơi thử Ô Ăn Quan Ma trên trình duyệt: đấu với máy, có hướng dẫn 1 phút. Play the boardgame online.">
 <meta property="og:title" content="Chơi thử Ô Ăn Quan Ma – Lời nguyền phố cổ">
 <meta property="og:image" content="../assets/media/poster_sm.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=20261207h">
+<link rel="stylesheet" href="game.css?v=20261208a">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -38,7 +38,7 @@
     <div class="lineups" aria-hidden="true"><img src="../assets/media/lineup_hum.webp" alt=""><img src="../assets/media/lineup_gho.webp" alt=""></div>
     <div class="cta">
       <button class="btn gold" id="bPlay" data-i="play_ai">Chơi với máy</button>
-      <button class="btn line" id="bTut" data-i="tutorial">Hướng dẫn 2 phút</button>
+      <button class="btn line" id="bTut" data-i="tutorial">Hướng dẫn 1 phút</button>
     </div>
   </section>
 
@@ -49,13 +49,11 @@
       <button class="side" data-side="H" aria-pressed="true"><img src="../assets/media/lineup_hum.webp" alt=""><b data-i="side_H">Phe Người</b><span data-i="side_H_d"></span></button>
       <button class="side" data-side="G" aria-pressed="false"><img src="../assets/media/lineup_gho.webp" alt=""><b data-i="side_G">Phe Ma</b><span data-i="side_G_d"></span></button>
     </div>
-    <div class="lvl"><span data-i="mode">Kiểu ván</span><div class="seg" role="group"><button data-mode="first" aria-pressed="false" data-i="mode_first">Ván đầu tiên</button><button data-mode="basic" aria-pressed="true" data-i="mode_basic">Đủ 6 tượng</button></div></div>
     <div class="lvl"><span data-i="level">Độ khó</span><div class="seg" role="group"><button data-lv="easy" aria-pressed="false" data-i="easy">Dễ</button><button data-lv="normal" aria-pressed="true" data-i="normal">Thường</button></div></div>
-    <h2 id="arrH">Xếp tượng vào khe</h2>
-    <p class="hint" id="arrD"></p>
-    <div class="arr" id="arr"></div>
+    <h2 data-i="spells_h">3 phép của bạn</h2>
+    <p class="hint" data-i="spells_hint"></p>
+    <div class="arr arr3" id="arr"></div>
     <div class="cta">
-      <button class="btn line" id="bShuffle" data-i="shuffle">Xếp ngẫu nhiên</button>
       <button class="btn gold" id="bStart" data-i="start">Bắt đầu</button>
     </div>
   </section>
@@ -86,8 +84,8 @@
 
 <div class="coach" id="coach" hidden><div class="cprog"><span id="coachN"></span><i><b id="coachBar"></b></i></div><p id="coachT"></p><div class="row"><button class="chip" id="coachSkip" data-i="skip">Bỏ qua</button><button class="btn gold sm" id="coachNext" data-i="next">Tiếp</button></div></div>
 
-<script src="engine.js?v=20261207h"></script>
-<script src="i18n.js?v=20261207h"></script>
-<script src="game.js?v=20261207h"></script>
+<script src="engine.js?v=20261208a"></script>
+<script src="i18n.js?v=20261208a"></script>
+<script src="game.js?v=20261208a"></script>
 </body>
 </html>

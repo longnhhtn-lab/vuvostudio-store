@@ -175,3 +175,12 @@ body.tutorial main{padding-bottom:180px}
 .acard.none{opacity:.35}
 .lvl + .lvl{margin-top:8px}
 @media (max-width:560px){.pit .pno{font-size:8.5px;padding:1px 3px;left:2px;top:2px}}
+/* v11: spell figures vs decoration, young Quan hint, 3 spell cards on setup */
+.fig.deco{opacity:.55;filter:saturate(.6)}
+.fig.deco .tag{opacity:.7}
+.fig.spell .tag{color:#f2c94c;font-weight:800}
+.fig.spell.back{transform:rotate(-80deg) translateY(10%);opacity:.5}
+.pit.q.young .n{color:#d8a0a0}
+.arr.arr3{grid-template-columns:repeat(3,1fr)}
+.arr3 .acard{cursor:default}
+.arr3 .acard .lab{position:static;display:block;font-size:12px;line-height:1.35;margin-top:6px;opacity:.85;text-transform:none;letter-spacing:0}

@@ -278,3 +278,75 @@ Object.assign(window.I18N.en, {
     'Done! In real life a match is 2 games, swapping sides, scores added. First time? Pick "First game" (only 3 figures) and play the computer.'
   ]
 });
+
+/* ===== v11 (08/12/2026): "Ô ăn quan dân gian + 3 phép" ===== */
+Object.assign(window.I18N.vi, {
+  home_sub: 'Ô ăn quan dân gian, thêm 3 phép cho vui. Biết chơi ô ăn quan là chơi được ngay.',
+  tutorial: 'Hướng dẫn 1 phút',
+  side_H_d: 'Sáu người phố cổ. Đi sau, có sẵn 4 hồn bù trong bát.', side_G_d: 'Sáu hồn ma cũ. Đi trước.',
+  spells_h: '3 phép của bạn', spells_hint: 'Mỗi tượng phép dùng 1 lần mỗi ván, mỗi lượt tối đa 1 phép, dùng trước khi rải. 3 tượng còn lại và thần canh chỉ để làm cảnh.',
+  sp: { doi_chieu: 'Đổi chiều', bay_sang: 'Bay sang', them_luot: 'Thêm lượt' },
+  spd: { doi_chieu: 'Một lần trong lượt, lúc bốc ô để rải tiếp, bạn được quay ngược chiều rải. (Game sẽ hỏi bạn lúc đó.)',
+         bay_sang: 'Hồn đầu tiên nhảy qua 1 ô (kể cả ô quan), rồi rải tiếp như thường.',
+         them_luot: 'Rải xong lượt này, bạn được đi thêm 1 lượt nữa (lượt thêm không dùng phép).' },
+  guardian_d: 'Thần canh ô quan. Trong luật mới thần chỉ đứng làm cảnh.', deco_d: 'Dân phố, không có phép. Chỉ đứng làm cảnh.',
+  your_turn: 'Lượt của bạn. Chọn một ô sáng để rải, hoặc bấm một tượng phép (có tên phép) để dùng phép trước.',
+  armed: '{f} sẵn sàng: {sp}. {how}', how_sow: 'Chọn ô để rải rồi chọn chiều.',
+  extra: 'Thêm lượt! Bạn được rải thêm 1 lần (không dùng phép).',
+  ask_rev: 'Đổi chiều: bạn vừa bốc {n} hồn để rải tiếp. Quay ngược chiều rải từ đây?',
+  ev_young: 'Quan non: ô quan mới có {n} hồn trắng (cần từ {q}), chưa ăn được.',
+  reseed: '{s} hết dân: lấy 5 hồn trong bát, đặt mỗi ô 1 hồn.',
+  reseed_borrow: '{s} hết dân, bát không đủ 5 hồn: mượn đối thủ cho đủ (hết ván trả lại).',
+  end_quan: 'Cả 2 Hồn Quan vàng đã bị ăn: hết ván.', end_starve: 'Hết dân mà cả hai bên đều không còn hồn để rải lại: hết ván.',
+  debt: 'Nợ {n}',
+  rules_h: 'Luật nhanh (v11)',
+  rules_html: '<ol><li><b>Bày bàn:</b> mỗi ô dân 5 hồn trắng, mỗi ô quan 1 Hồn Quan vàng. Ma đi trước; Người có sẵn 4 hồn bù trong bát.</li><li><b>Rải:</b> bốc hết 1 ô của bạn, chọn chiều, thả mỗi ô 1 hồn (kể cả ô quan).</li><li><b>Nhìn ô kế tiếp:</b> còn hồn » bốc rải tiếp · trống rồi có hồn » <b>ăn</b> ô đó (lại trống rồi có hồn thì ăn tiếp) · ô quan hoặc 2 ô trống » hết lượt.</li><li><b>Quan non:</b> ô quan dưới 10 hồn trắng thì chưa ăn được.</li><li><b>Hết dân:</b> đầu lượt mà 5 ô của bạn trống: lấy 5 hồn trong bát đặt mỗi ô 1 hồn. Không đủ thì mượn đối thủ, hết ván trả lại.</li><li><b>Hết ván:</b> khi cả 2 Hồn Quan vàng đã bị ăn. Hồn trong 5 ô của ai về người đó; hồn trong ô quan không tính.</li><li><b>Điểm:</b> hồn trắng 1, Hồn Quan vàng 10.</li><li><b>3 phép:</b> mỗi tượng phép dùng 1 lần mỗi ván, mỗi lượt tối đa 1 phép, nói tên phép trước khi bốc.</li></ol>',
+  tut: [
+    'Đây là bàn ô ăn quan quen thuộc: 10 ô dân và 2 ô quan. Hàng dưới là 5 ô của bạn, đánh số 1 đến 5 từ trái sang. Hồn trắng 1 điểm, Hồn Quan vàng 10 điểm.',
+    'Rải: bốc hết 1 ô của bạn, thả mỗi ô kế tiếp 1 hồn. Thử: bấm ô 2 (3 hồn), rồi bấm ▶.',
+    'Hồn cuối rơi vào ô 5, ô kế là ô quan nên dừng. Nếu ô kế còn hồn thì bốc lên rải tiếp. Thử: bấm ô 1 (2 hồn), rồi ▶.',
+    'Ô 4 còn hồn nên bạn rải tiếp. Còn nếu ô kế TRỐNG và ô sau có hồn: bạn ĂN ô đó. Thử: bấm ô 5 (2 hồn), rồi ▶.',
+    'Ăn 2 ô liền (5 hồn)! Ô quan cũng ăn được như vậy, nhưng phải có từ 10 hồn trắng. Thử: bấm ô 5 (5 hồn), rồi ▶.',
+    'Ô quan trái mới có 6 hồn trắng: quan non, chưa ăn được, dừng. Giờ tới phép: mỗi bên có 3 tượng phép. Bấm Tú (Bay sang).',
+    'Bay sang: hồn đầu tiên nhảy qua 1 ô. Bấm ô 3 (2 hồn), rồi ▶.',
+    'Không có phép thì lần rải này dừng ở ô quan. Nhờ Bay sang bạn ăn 4 hồn! Tú nằm xuống: phép đã dùng. Hai phép kia là Đổi chiều và Thêm lượt. Mỗi lượt tối đa 1 phép.',
+    'Đầu lượt mà 5 ô của bạn đều trống: hết dân! Bấm "Xem".',
+    'Bạn lấy 5 hồn trong bát, đặt mỗi ô 1 hồn. Bát không đủ thì mượn đối thủ, hết ván trả lại. Hết ván khi cả 2 Hồn Quan vàng đã bị ăn.',
+    'Xong rồi! Ma đi trước, Người có 4 hồn bù. Bấm để chơi với máy.'
+  ]
+});
+Object.assign(window.I18N.en, {
+  home_sub: 'Folk Ô ăn quan plus 3 spells for fun. If you know Ô ăn quan, you can play right away.',
+  tutorial: '1-minute tutorial',
+  side_H_d: 'Six Old Quarter folk. Second to play, with 4 bonus souls in the bowl.', side_G_d: 'Six old ghosts. They go first.',
+  spells_h: 'Your 3 spells', spells_hint: 'Each spell figure casts once per game, at most 1 spell per turn, cast before sowing. The other 3 figures and the guardian are just decoration.',
+  sp: { doi_chieu: 'Reverse', bay_sang: 'Fly over', them_luot: 'Extra turn' },
+  spd: { doi_chieu: 'Once in the turn, when you pick up a pit to keep sowing, you may sow back the other way. (The game asks you then.)',
+         bay_sang: 'The first soul jumps over 1 pit (Quan pits too), then sow as usual.',
+         them_luot: 'After this turn you play one more turn (no spell in the extra turn).' },
+  guardian_d: 'The Quan guardian. In the new rules it is decoration only.', deco_d: 'A townsperson with no spell. Decoration only.',
+  your_turn: 'Your turn. Pick a bright pit to sow, or click a spell figure (it shows the spell name) to cast first.',
+  armed: '{f} ready: {sp}. {how}', how_sow: 'Pick a pit, then a direction.',
+  extra: 'Extra turn! Sow once more (no spell).',
+  ask_rev: 'Reverse: you just picked up {n} souls to keep sowing. Sow back the other way from here?',
+  ev_young: 'Young Quan: the Quan pit has only {n} white souls (needs {q}), no capture.',
+  reseed: '{s} are out of villagers: 5 souls from the bowl, 1 per pit.',
+  reseed_borrow: '{s} are out of villagers and short of souls: borrow the rest from the opponent (pay back at the end).',
+  end_quan: 'Both golden Quan souls are captured: game over.', end_starve: 'Out of villagers and no souls left on either side: game over.',
+  debt: 'Owes {n}',
+  rules_h: 'Quick rules (v11)',
+  rules_html: '<ol><li><b>Set up:</b> 5 white souls in each small pit, 1 golden Quan soul in each Quan pit. Ghosts go first; Humans start with 4 bonus souls in their bowl.</li><li><b>Sow:</b> take all souls from one of your pits, pick a direction, drop 1 in each pit (Quan pits too).</li><li><b>Look at the next pit:</b> souls » pick up and keep sowing · empty then souls » <b>capture</b> that pit (empty then souls again » capture again) · a Quan pit or 2 empty pits » turn over.</li><li><b>Young Quan:</b> a Quan pit with fewer than 10 white souls cannot be captured.</li><li><b>Out of villagers:</b> all 5 of your pits empty at the start of your turn: put 5 souls from your bowl, 1 per pit. Short? Borrow from your opponent and pay back at the end.</li><li><b>Game over:</b> when both golden Quan souls are captured. Souls in your 5 pits are yours; souls in the Quan pits do not count.</li><li><b>Score:</b> white soul 1, golden Quan soul 10.</li><li><b>3 spells:</b> each spell figure casts once per game, at most 1 spell per turn, say it before you pick up.</li></ol>',
+  tut: [
+    'This is the classic Ô ăn quan board: 10 small pits and 2 Quan pits. The bottom row is your 5 pits, numbered 1 to 5 from the left. White souls score 1, golden Quan souls 10.',
+    'Sow: take all souls from one of your pits and drop 1 in each next pit. Try it: tap pit 2 (3 souls), then ▶.',
+    'The last soul landed in pit 5 and the next pit is a Quan pit, so you stop. If the next pit has souls, pick them up and keep sowing. Try: tap pit 1 (2 souls), then ▶.',
+    'Pit 4 had souls, so you kept sowing. But if the next pit is EMPTY and the one after has souls, you CAPTURE it. Try: tap pit 5 (2 souls), then ▶.',
+    'Two pits in a row (5 souls)! Quan pits are captured the same way, but only with 10 or more white souls. Try: tap pit 5 (5 souls), then ▶.',
+    'The left Quan pit has only 6 white souls: a young Quan, no capture, stop. Now the spells: each side has 3 spell figures. Tap Tú (Fly over).',
+    'Fly over: the first soul jumps over 1 pit. Tap pit 3 (2 souls), then ▶.',
+    'Without the spell this sowing would stop at the Quan pit. With Fly over you captured 4 souls! Tú lies down: spell used. The other two are Reverse and Extra turn. At most 1 spell per turn.',
+    'At the start of your turn all 5 of your pits are empty: out of villagers! Tap "Watch".',
+    'You put 5 souls from your bowl, 1 per pit. Short of souls? Borrow from your opponent and pay back at the end. The game ends when both golden Quan souls are captured.',
+    'Done! Ghosts go first, Humans get 4 bonus souls. Tap to play the computer.'
+  ]
+});
