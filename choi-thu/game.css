@@ -184,3 +184,16 @@ body.tutorial main{padding-bottom:180px}
 .arr.arr3{grid-template-columns:repeat(3,1fr)}
 .arr3 .acard{cursor:default}
 .arr3 .acard .lab{position:static;display:block;font-size:12px;line-height:1.35;margin-top:6px;opacity:.85;text-transform:none;letter-spacing:0}
+/* v12: team picking */
+.presets{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 8px}
+.arr .acard{cursor:pointer;color:inherit;font:inherit}
+.acard q{font-size:10.5px;color:var(--ink,#f3e9d2);opacity:.8;font-style:italic;quotes:"“" "”"}
+.acard[aria-pressed=true]{border-color:var(--gold);background:#1b3644;box-shadow:0 0 0 2px var(--gold) inset}
+#bStart:disabled{opacity:.45;cursor:not-allowed}
+.pit.pullsel{outline:3px dashed var(--gold);outline-offset:-4px}
+.spcard .q{font-style:italic;font-size:12px}
+.rv{margin:8px 0}.rv>b{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.rv>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rv span{display:flex;flex-direction:column;align-items:center;background:var(--pit);border-radius:10px;padding:6px 2px}
+.rv img{height:64px;width:auto}.rv i{font-style:normal;font-weight:700;font-size:12.5px}.rv em{font-style:normal;color:var(--gold);font-size:11px;font-weight:700}
+#dlgIn li.on{color:var(--gold)}

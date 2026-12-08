@@ -1,4 +1,4 @@
-/* Ô Ăn Quan Ma – play page UI, luật v11 "Ô ăn quan dân gian + 3 phép". Engine in engine.js, strings in i18n.js. */
+/* Ô Ăn Quan Ma – play page UI, luật v12 "Ô ăn quan dân gian + chọn 3 trong 6 nhân vật". Engine in engine.js, strings in i18n.js. */
 (() => {
 'use strict';
 const E = window.OAQ, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -12,7 +12,11 @@ const FIGSK = Object.fromEntries([...E.FIGS.H, ...E.FIGS.G]);
 const ABORT = Symbol('abort');
 const FIG = id => `../assets/fig/${id}.webp`;
 
-const cfg = { side: 'H', lv: 'normal' };
+const cfg = { side: 'H', lv: 'normal', team: E.FIRST_TEAM.H.slice() };
+const SK_IDS = (P, sks) => sks.map(k => E.FIGS[P].find(f => f[1] === k)[0]);
+const TEAM_PRESET = { first: null, strong: ['bay_sang', 'them_luot', 'dung_tay'], clever: ['doi_chieu', 'ganh_doi', 'keo_hon'] };
+function randTeam(P) { const ids = E.FIGS[P].map(f => f[0]); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } return ids.slice(0, 3); }
+function presetTeam(P, k) { return k === 'rnd' ? randTeam(P) : TEAM_PRESET[k] ? SK_IDS(P, TEAM_PRESET[k]) : E.FIRST_TEAM[P].slice(); }
 let G = null, lastMsg = null;
 const GUARDIAN = { H: 'bach_ma', G: 'cao_bien' }, QUAN_OF = { H: 'L', G: 'R' };
 
@@ -75,7 +79,8 @@ function openDlg(html) { $('#dlgIn').innerHTML = html; if (!dlg.open) dlg.showMo
 function closeDlg() { if (dlg.open) dlg.close(); }
 dlg.addEventListener('cancel', e => { if (dlg.dataset.lock) e.preventDefault(); });
 $('#bRules').onclick = () => {
-  const sp = P => E.FIGS[P].filter(f => f[1]).map(([id, sk]) => `<li><b>${nm(id)}</b> – ${T('sp')[sk]}: ${T('spd')[sk]}</li>`).join('');
+  const inG = (P, id) => G && G.s && G.s.fig[P].some(f => f.id === id && f.st !== 'tray');
+  const sp = P => E.FIGS[P].map(([id, sk]) => `<li${inG(P, id) ? ' class="on"' : ''}><b>${nm(id)}</b> – ${T('sp')[sk]}: ${T('spd')[sk]}</li>`).join('');
   openDlg(`<h2>${T('rules_h')}</h2>${T('rules_html')}<h3>${sideLabel('H')}</h3><ul>${sp('H')}</ul><h3>${sideLabel('G')}</h3><ul>${sp('G')}</ul><div class="row"><button class="btn gold sm" id="dOk">${T('ok')}</button></div>`);
   $('#dOk').onclick = closeDlg;
 };
@@ -83,14 +88,24 @@ $('#bRules').onclick = () => {
 /* ---------- home / setup ---------- */
 $('#bPlay').onclick = () => { show('scrSetup'); renderSetup(); };
 $('#bTut').onclick = startTutorial;
-$$('.side').forEach(b => b.onclick = () => { cfg.side = b.dataset.side; renderSetup(); });
+$$('.side').forEach(b => b.onclick = () => { if (cfg.side !== b.dataset.side) { cfg.side = b.dataset.side; cfg.team = E.FIRST_TEAM[cfg.side].slice(); } renderSetup(); });
 $$('.seg button[data-lv]').forEach(b => b.onclick = () => { cfg.lv = b.dataset.lv; renderSetup(); });
 $('#bStart').onclick = () => newGame();
 $('#bNew').onclick = () => { G = null; closeDlg(); show('scrSetup'); renderSetup(); };
 function renderSetup() {
   $$('.side').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === cfg.side));
   $$('.seg button[data-lv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === cfg.lv));
-  $('#arr').innerHTML = E.FIGS[cfg.side].filter(f => f[1]).map(([id, sk]) => `<div class="acard"><img src="${FIG(id)}" alt=""><b>${nm(id)}</b><i>${T('sp')[sk]}</i><span class="lab">${T('spd')[sk]}</span></div>`).join('');
+  const P = cfg.side;
+  $('#teamPre').innerHTML = Object.entries(T('team_presets')).map(([k, v]) => `<button class="chip" data-pre="${k}">${v}</button>`).join('');
+  $$('#teamPre [data-pre]').forEach(b => b.onclick = () => { cfg.team = presetTeam(P, b.dataset.pre); renderSetup(); });
+  $('#arr').innerHTML = E.FIGS[P].map(([id, sk]) => `<button class="acard${cfg.team.includes(id) ? ' sel' : ''}" data-id="${id}" aria-pressed="${cfg.team.includes(id)}"><img src="${FIG(id)}" alt=""><b>${nm(id)}</b><i>${T('sp')[sk]}</i><span class="lab">${T('spd')[sk]}</span><q>${T('quote')[id]}</q></button>`).join('');
+  $$('#arr .acard').forEach(b => b.onclick = () => {
+    const id = b.dataset.id, t = cfg.team;
+    if (t.includes(id)) t.splice(t.indexOf(id), 1); else { if (t.length >= 3) t.shift(); t.push(id); }
+    renderSetup();
+  });
+  $('#teamN').textContent = fmt(T('team_pick'), { n: cfg.team.length });
+  $('#bStart').disabled = cfg.team.length !== 3;
 }
 
 /* ---------- board ---------- */
@@ -136,7 +151,7 @@ function renderFigs() {
   for (const [side, row] of [[G.me, '#rowMe'], [G.ai, '#rowOpp']]) {
     const gcol = vcol(QUAN_OF[side] === 'L' ? 1 : 7), scol = 8 - gcol;
     let h = figCell(side, { id: GUARDIAN[side] }, gcol, 'deco');
-    for (const f of s.fig[side]) h += figCell(side, f, f.slot === 5 ? scol : vcol(f.slot + 2), f.sk ? 'spell' : 'deco');
+    for (const f of s.fig[side]) if (f.st !== 'tray') h += figCell(side, f, f.slot === 5 ? scol : vcol(f.slot + 2), 'spell');
     $(row).innerHTML = h;
   }
   $$('.fig[data-fid]').forEach(b => b.onclick = () => onFig(b.dataset.side, b.dataset.fid));
@@ -163,18 +178,20 @@ function renderAll() {
 function allowedPits() {
   if (G.phase !== 'move') return [];
   let p = E.startable(G.s, G.me);
+  if (G.armed && G.armedSk === 'keo_hon' && !G.pull) p = E.OWN[G.ai].filter(k => G.s.c[k] > 0);
   if (G.tut) { const x = TUT[G.tut.i].expect; p = x && x.pit ? p.filter(k => k === x.pit) : []; if (x && x.arm && !G.armed) p = []; }
   return p;
 }
 function castable() {
   if (G.phase !== 'move' || (G.opts && G.opts.noSpell)) return [];
-  let f = E.spells(G.s, G.me).map(x => x.id);
+  const oppHas = E.OWN[G.ai].some(k => G.s.c[k] > 0);
+  let f = E.spells(G.s, G.me).filter(x => x.sk !== 'keo_hon' || oppHas).map(x => x.id);
   if (G.tut) { const x = TUT[G.tut.i].expect; f = x && x.arm ? f.filter(id => id === x.arm) : []; }
   return f;
 }
 function markInteractive() {
   const ok = allowedPits();
-  $$('.pit').forEach(el => { el.classList.toggle('can', ok.includes(el.dataset.pit) && G.sel !== el.dataset.pit); el.classList.toggle('sel', G.sel === el.dataset.pit); });
+  $$('.pit').forEach(el => { el.classList.toggle('can', ok.includes(el.dataset.pit) && G.sel !== el.dataset.pit); el.classList.toggle('sel', G.sel === el.dataset.pit); el.classList.toggle('pullsel', G.pull === el.dataset.pit); });
   const cf = castable();
   $$('#rowMe .fig[data-fid]').forEach(el => { const id = el.dataset.fid; el.classList.toggle('can', cf.includes(id) && G.armed !== id); el.classList.toggle('armed', G.armed === id); });
   if (G.phase === 'move' && G.sel) {
@@ -187,36 +204,43 @@ function markInteractive() {
 function spellCard(id) {
   const f = [...G.s.fig.H, ...G.s.fig.G].find(x => x.id === id);
   const sk = f ? f.sk : null;
-  const title = sk ? `${nm(id)} · ${T('sp')[sk]}` : nm(id), text = sk ? T('spd')[sk] : T(id === GUARDIAN.H || id === GUARDIAN.G ? 'guardian_d' : 'deco_d');
-  return `<div class="spcard"><img src="${FIG(id)}" alt=""><div><b>${title}</b><p>${text}</p></div></div>`;
+  const title = sk ? `${nm(id)} · ${T('sp')[sk]}` : nm(id), text = sk ? T('spd')[sk] : T('guardian_d');
+  const extra = sk ? `<p class="q">"${T('quote')[id]}" · ${T('bio')[id]}</p>` : '';
+  return `<div class="spcard"><img src="${FIG(id)}" alt=""><div><b>${title}</b><p>${text}</p>${extra}</div></div>`;
 }
 function promptMove() {
   if (G.phase !== 'move') return;
   if (G.armed) {
     const f = G.s.fig[G.me].find(x => x.id === G.armed);
-    setMsg('armed', { f: nm(f.id), sp: T('sp')[f.sk], how: T('how_sow') });
-    acts(`<button class="chip" id="aCancel">${T('cancel')}</button>`); $('#aCancel').onclick = () => { G.armed = null; G.sel = null; renderAll(); promptMove(); };
+    const how = f.sk === 'keo_hon' ? T(G.pull ? 'pull_then' : 'pull_pick') : f.sk === 'ganh_doi' ? T('carry_hint') : T('how_sow');
+    setMsg('armed', { f: nm(f.id), sp: T('sp')[f.sk], how });
+    acts(`<button class="chip" id="aCancel">${T('cancel')}</button>`); $('#aCancel').onclick = () => { G.armed = G.armedSk = G.pull = null; G.sel = null; renderAll(); promptMove(); };
     $('#acts').insertAdjacentHTML('beforeend', spellCard(f.id));
   } else { setMsg(G.opts && G.opts.noSpell ? 'extra' : G.sel ? 'choose_dir' : 'your_turn'); acts(''); }
 }
 function humanMove(opts) {
-  return new Promise(res => { Object.assign(G, { phase: 'move', opts: opts || {}, armed: null, sel: null, resolve: res }); renderAll(); promptMove(); });
+  return new Promise(res => { Object.assign(G, { phase: 'move', opts: opts || {}, armed: null, armedSk: null, pull: null, sel: null, resolve: res }); renderAll(); promptMove(); });
 }
 function onPit(k) {
   if (!G || G.phase !== 'move') return;
   if (!allowedPits().includes(k)) return;
+  if (G.armedSk === 'keo_hon' && !G.pull) { G.pull = k; sfx.drop(); renderAll(); promptMove(); return; }
   G.sel = G.sel === k ? null : k; renderAll(); promptMove();
 }
 function onDir(d) {
   const m = { pit: G.sel, dir: d };
-  if (G.armed) { const f = G.s.fig[G.me].find(x => x.id === G.armed); m.sk = f.sk; m.fid = f.id; }
+  if (G.armed) {
+    const f = G.s.fig[G.me].find(x => x.id === G.armed); m.sk = f.sk; m.fid = f.id;
+    if (f.sk === 'keo_hon') m.from = G.pull;
+    if (f.sk === 'ganh_doi' && !E.legalMoves(G.s, G.me).some(x => x.sk === 'ganh_doi' && x.pit === m.pit && x.dir === d)) { toast(T('no_pair'), 1); return; }
+  }
   finishMove(m);
 }
-function finishMove(m) { const r = G.resolve; G.phase = null; G.sel = null; G.armed = null; G.resolve = null; acts(''); setMsg(null); renderAll(); r(m); }
+function finishMove(m) { const r = G.resolve; G.phase = null; G.sel = null; G.armed = G.armedSk = G.pull = null; G.resolve = null; acts(''); setMsg(null); renderAll(); r(m); }
 function onFig(side, id) {
   if (!G) return;
   if (G.phase === 'move' && side === G.me && castable().includes(id)) {
-    G.armed = G.armed === id ? null : id; G.sel = null; if (G.armed) sfx.click();
+    G.armed = G.armed === id ? null : id; G.sel = null; G.pull = null; G.armedSk = G.armed ? G.s.fig[G.me].find(x => x.id === id).sk : null; if (G.armed) sfx.click();
     renderAll(); promptMove();
     if (G.tut && TUT[G.tut.i].expect && TUT[G.tut.i].expect.arm === id) tutNext();
     return;
@@ -227,26 +251,29 @@ function onFig(side, id) {
 }
 
 /* ---------- Reverse: asked at each relay pick-up ---------- */
-function askReverse(info) {
+function askReverse(kind, info) {
   return new Promise(res => {
-    const pic = (G.s.fig[G.me].find(f => f.sk === 'doi_chieu') || {}).id;
+    const sk = kind === 'stop' ? 'dung_tay' : 'doi_chieu';
+    const pic = (G.s.fig[G.me].find(f => f.sk === sk) || {}).id;
+    const q = kind === 'stop' ? fmt(T('ask_stop'), { n: info.n }) : fmt(T('ask_rev'), { n: info.hand });
+    const [no, yes] = kind === 'stop' ? [T('stop_no'), T('stop_yes')] : [T('rev_no'), T('rev_yes')];
     dlg.dataset.lock = 1;
-    openDlg(`<div class="react"><img src="${FIG(pic)}" alt=""><p>${fmt(T('ask_rev'), { n: info.hand })}</p></div><div class="row"><button class="btn line sm" id="rNo">${T('rev_no')}</button><button class="btn gold sm" id="rYes">${T('rev_yes')}</button></div>`);
+    openDlg(`<div class="react"><img src="${FIG(pic)}" alt=""><p>${q}</p></div><div class="row"><button class="btn line sm" id="rNo">${no}</button><button class="btn gold sm" id="rYes">${yes}</button></div>`);
     $('#rYes').onclick = () => { delete dlg.dataset.lock; closeDlg(); sfx.click(); res(true); };
     $('#rNo').onclick = () => { delete dlg.dataset.lock; closeDlg(); res(false); };
   });
 }
-class Ask { constructor(info) { this.info = info; } }
+class Ask { constructor(kind, info) { this.kind = kind; this.info = info; } }
 
 /* ---------- executing a move with animation ---------- */
 async function execute(P, m) {
   const g = G, base = E.clone(G.s), dec = []; let shown = 0;
   for (;;) {
     const t = E.clone(base), ev = []; let q = null, di = 0;
-    const decide = (side, kind, info) => { if (g.tut || side !== g.me) return false; if (di < dec.length) return dec[di++]; throw new Ask(info); };
-    try { E.apply(t, P, m, { events: ev, decide }); } catch (e) { if (e instanceof Ask) q = e.info; else throw e; }
+    const decide = (side, kind, info) => { if (g.tut || side !== g.me) return false; if (di < dec.length) return dec[di++]; throw new Ask(kind, info); };
+    try { E.apply(t, P, m, { events: ev, decide }); } catch (e) { if (e instanceof Ask) q = e; else throw e; }
     await animate(ev.slice(shown), P, g); shown = ev.length;
-    if (q) { const yes = await askReverse(q); if (G !== g) throw ABORT; dec.push(yes); continue; }
+    if (q) { const yes = await askReverse(q.kind, q.info); if (G !== g) throw ABORT; dec.push(yes); continue; }
     G.s = t; break;
   }
   renderAll();
@@ -254,9 +281,12 @@ async function execute(P, m) {
 async function animate(evs, P, g) {
   for (const e of evs) {
     const hand = e.hand !== undefined ? { pit: e.pit, n: e.hand } : null;
-    drawPits(e, { hand, hot: ['pick', 'drop', 'fly'].includes(e.t) ? e.pit : null }); renderBars(e);
+    drawPits(e, { hand, hot: ['pick', 'drop', 'fly', 'carry'].includes(e.t) ? e.pit : null }); renderBars(e);
     switch (e.t) {
-      case 'cast': { const el = $(`.fig[data-fid="${e.fid}"]`); if (el) el.classList.add('click', 'back'); sfx.click(); toast(fmt(T('ev_cast'), { f: nm(e.fid), sp: T('sp')[e.sk] })); await sleep(650, g); break; }
+      case 'cast': { const el = $(`.fig[data-fid="${e.fid}"]`); if (el) el.classList.add('click', 'back'); sfx.click(); toast(fmt(T('ev_cast'), { f: nm(e.fid), q: T('quote')[e.fid], sp: T('sp')[e.sk] })); await sleep(900, g); break; }
+      case 'pull': { const el = $(`.pit[data-pit="${e.pit}"]`); if (el) { el.classList.remove('capfx'); void el.offsetWidth; el.classList.add('capfx'); } sfx.drop(); toast(T('ev_pull')); await sleep(600, g); break; }
+      case 'carry': sfx.drop(); toast(T('ev_carry')); await sleep(500, g); break;
+      case 'halt': sfx.click(); toast(T('ev_halt')); await sleep(450, g); break;
       case 'pick': await sleep(340, g); break;
       case 'fly': await sleep(300, g); break;
       case 'drop': sfx.drop(); await sleep(230, g); break;
@@ -273,10 +303,15 @@ async function animate(evs, P, g) {
 
 /* ---------- game loop ---------- */
 function newGame() {
-  const me = cfg.side, ai = E.OPP[me];
-  G = { s: E.newGame(), me, ai, lv: cfg.lv, phase: null };
+  if (cfg.team.length !== 3) { toast(T('team_need'), 1); return; }
+  const me = cfg.side, ai = E.OPP[me], team = { [me]: cfg.team.slice(), [ai]: randTeam(ai) };
+  G = { s: E.newGame(team), me, ai, lv: cfg.lv, phase: null };
   document.body.classList.remove('tutorial'); $('#coach').hidden = true;
-  show('scrGame'); buildBoard(); renderAll(); loop(G);
+  show('scrGame'); buildBoard(); renderAll();
+  const row = P => `<div class="rv"><b>${sideLabel(P)}</b><div>${team[P].map(id => `<span><img src="${FIG(id)}" alt=""><i>${nm(id)}</i><em>${T('sp')[FIGSK[id]]}</em></span>`).join('')}</div></div>`;
+  const g = G;
+  openDlg(`<h2>${T('reveal_h')}</h2>${row(ai)}${row(me)}<div class="row"><button class="btn gold sm" id="rvGo">${T('go')}</button></div>`);
+  $('#rvGo').onclick = () => { closeDlg(); if (G === g) loop(g); };
 }
 async function startOfTurn(g, P) {
   const s = g.s, before = s.store[P], r = E.prepare(s); renderAll();
@@ -317,7 +352,7 @@ function gameOver() {
   $('#gAgain').onclick = () => { closeDlg(); G = null; show('scrSetup'); renderSetup(); };
 }
 
-/* ---------- tutorial (v11: 11 steps, each move checked against the engine) ---------- */
+/* ---------- tutorial (v12: 12 steps, each move checked against the engine) ---------- */
 const PRESET = {
   sow:   { c: { h0: 2, h1: 3, h2: 1, h3: 0, h4: 2, R: 5, g4: 3, g3: 1, g2: 4, g1: 2, g0: 3, L: 5 } },
   relay: { c: { h0: 2, h1: 0, h2: 0, h3: 1, h4: 0, R: 5, g4: 3, g3: 1, g2: 4, g1: 2, g0: 3, L: 5 } },
@@ -335,6 +370,7 @@ const TUT = [
   { preset: 'fly', expect: { arm: 'tu' }, hl: ['.fig[data-fid="tu"]'] },            // 5 spells
   { expect: { pit: 'h2', dir: 1 }, hl: ['.pit[data-pit="h2"]'] },                   // 6 Fly over
   { hl: ['#rowMe .spell'] },                                                         // 7 the 3 spells
+  { hl: ['#rowMe .spell'] },                                                         // 8 picking teams (v12)
   { preset: 'empty', prep: true, hl: ['.pit[data-pit^="h"]', '#barMe .stat'] },     // 8 out of villagers
   { hl: ['.pit.q', '#barMe .score'] },                                               // 9 end of game
   { final: true }                                                                    // 10

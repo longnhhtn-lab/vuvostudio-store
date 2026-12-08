@@ -12,11 +12,12 @@
   "story": [
    "Đêm Rằm tháng Bảy. Ở phố cổ, chiếc Ấn trấn yểm nghìn năm bỗng nứt một đường mảnh như sợi tóc. Từ khe nứt, sương xanh bò ra khắp các ngõ.",
    "Sáu con ma cũ của phố thức dậy: Ma Trành dắt con hổ xích, Ma Lai chỉ còn cái đầu bay lơ lửng, Cô Áo Trắng đứng quay mặt vào tường, Ma Da dưới hồ, Ma Xó ôm bát cơm trong góc bếp, và Quỷ Nhập Tràng đẩy nắp quan tài.",
-   "Chúng gom hồn người vào những ô đất như gom sỏi trong trò ô ăn quan. Sáu người trong phố — Minh, Tú, Hạnh, Vy, Cô Lan và Chú Hùng — ngồi xuống trước bàn cờ cũ. Họ có một đêm để giành lại các linh hồn trước khi gà gáy.",
+   "Chúng gom hồn người vào những ô đất như gom sỏi trong trò ô ăn quan. Nhưng bóng đêm có một luật lệ: <b>người và ma không được đánh nhau</b>. Họ phải thi ô ăn quan trên bàn cờ cũ của phố, ai giành được 2 Hồn Quan thì giữ được linh hồn cả phố.",
+   "Sáu người trong phố ngồi xuống, mỗi người đối mặt kẻ thù của riêng mình: <b>Tú</b>, cậu học trò nhảy mái nhà, đấu <b>Ma Lai</b> đã bắt hồn em gái cậu. <b>Minh</b>, anh shipper từng quay đầu xe kịp lúc, đấu <b>Ma Trành</b>. <b>Vy</b>, cô gái bơi hồ Gươm, đấu <b>Ma Da</b>. <b>Cô Lan</b> gánh hàng rong đấu <b>Ma Xó</b> ăn vụng. <b>Hạnh</b>, y tá trực đêm, giành từng linh hồn với <b>Cô Áo Trắng</b>. <b>Chú Hùng</b>, cảnh sát giao thông về hưu, chặn đường <b>Quỷ Nhập Tràng</b>. Mỗi cặp có cùng một phép, như hai mặt của một chuyện.",
    "Ở hai đầu bàn vẫn còn hai kẻ canh cũ đứng nhìn. <b>Bạch Mã</b> — con ngựa trắng từng chỉ đường xây thành — đứng bên ô Quan trái. <b>Cao Biền</b>, kẻ đã chôn Ấn năm 866, đứng bên ô Quan phải: hắn muốn lời nguyền của mình còn mãi."
   ],
   "h_goal": "Mục tiêu",
-  "goal": "Luật là <b>ô ăn quan dân gian</b>, thêm <b>3 phép</b> cho vui. Hết ván, ai <b>nhiều điểm hơn</b> thắng: mỗi <b>hồn trắng</b> 1 điểm, mỗi <b>Hồn Quan vàng</b> 10 điểm.",
+  "goal": "Luật là <b>ô ăn quan dân gian</b>. Mỗi ván chọn <b>3 trong 6 nhân vật</b>, mỗi người một phép. Hết ván, ai <b>nhiều điểm hơn</b> thắng: mỗi <b>hồn trắng</b> 1 điểm, mỗi <b>Hồn Quan vàng</b> 10 điểm.",
   "box": [
    [
     "1",
@@ -24,7 +25,7 @@
    ],
    [
     "14",
-    "Tượng pixel bấm \"tách\": 6 Người + Bạch Mã, 6 Ma + Cao Biền (mỗi bên 3 tượng có phép, còn lại làm cảnh)"
+    "Tượng pixel bấm \"tách\": 6 Người + Bạch Mã, 6 Ma + Cao Biền (mỗi nhân vật một phép, mỗi ván chọn 3; hai thần canh giữ luật quan non)"
    ],
    [
     "54",
@@ -40,11 +41,11 @@
    ],
    [
     "1",
-    "Thước canh 11 nấc (đếm số lần hết dân, tuỳ chọn)"
+    "Thước canh 11 nấc (cho cách chơi \"Đêm ngắn\", tuỳ chọn)"
    ],
    [
     "14",
-    "Thẻ nhân vật (có ảnh minh hoạ)"
+    "Thẻ nhân vật: phép, câu thoại, đối thủ"
    ],
    [
     "1",
@@ -55,12 +56,12 @@
     "Cuốn sách: Luật chơi và tập truyện \"Đêm Xá Tội\""
    ]
   ],
-  "box_note": "Bàn chơi, tượng, khay và hộp in 3D bằng nhựa PETG cao cấp. Mỗi đế tượng giấu một phím cơ: ấn đầu tượng xuống là nghe \"tách\" (cho vui, luật không bắt buộc). Hộp có 4 tầng: bàn cờ, khay phụ kiện, khay tượng, và sách luật + tập truyện đặt trên cùng.",
+  "box_note": "Bàn chơi, tượng, khay và hộp in 3D bằng nhựa PETG cao cấp. Mỗi đế tượng giấu một phím cơ: ấn đầu tượng xuống là nghe \"tách\" (bấm và hô câu thoại là dùng phép). Hộp có 4 tầng: bàn cờ, khay phụ kiện, khay tượng, và sách luật + tập truyện đặt trên cùng.",
   "h_turn": "Một lượt",
   "turn": [
    [
     "1 · Phép (tuỳ chọn)",
-    "Muốn dùng phép thì nói tên phép và đặt tượng đó nằm xuống. Mỗi tượng phép dùng <b>1 lần mỗi ván</b>, mỗi lượt tối đa 1 phép."
+    "Bấm tượng nghe \"tách\", hô câu thoại của nhân vật, rồi đặt tượng nằm xuống. Mỗi nhân vật dùng phép <b>1 lần mỗi ván</b>, mỗi lượt tối đa 1 phép."
    ],
    [
     "2 · Rải",
@@ -78,28 +79,31 @@
    "<b>Quan non:</b> ô quan dưới <b>10 hồn trắng</b> thì chưa ăn được, lượt dừng.",
    "<b>Hết dân:</b> đầu lượt mà 5 ô của bạn trống » lấy 5 hồn trong bát, đặt mỗi ô 1 hồn. Không đủ thì <b>mượn đối thủ</b>, hết ván trả lại."
   ],
-  "h_cap": "3 phép",
+  "h_cap": "Chọn 3 trong 6 nhân vật, 6 phép",
   "cap": [
-   "<b>Bay sang:</b> hồn đầu tiên nhảy qua 1 ô, rồi rải tiếp như thường.",
-   "<b>Đổi chiều:</b> một lần trong lượt, lúc bốc ô để rải tiếp, được quay ngược chiều rải.",
-   "<b>Thêm lượt:</b> rải xong được đi thêm 1 lượt nữa (lượt thêm không dùng phép).",
-   "Phe Người: Tú, Minh, Vy. Phe Ma: Ma Lai, Ma Trành, Ma Da. Các tượng còn lại và hai thần canh chỉ đứng làm cảnh."
+   "<b>Chọn đội:</b> mỗi bên chọn kín 3 trong 6 nhân vật rồi cùng lật; đứng ở ô 2, ô 4 và khe Miếu. Ván đầu: Tú, Vy, Minh đấu Ma Lai, Ma Da, Ma Trành.",
+   "<b>Bay sang</b> (Tú, Ma Lai): hồn đầu tiên nhảy qua 1 ô.",
+   "<b>Đổi chiều</b> (Minh, Ma Trành): lúc bốc ô để rải tiếp, quay ngược chiều 1 lần.",
+   "<b>Thêm lượt</b> (Vy, Ma Da): rải xong được đi thêm 1 lượt.",
+   "<b>Gánh đôi</b> (Cô Lan, Ma Xó): bốc thêm ô của bạn ngay kế bên theo chiều rải.",
+   "<b>Kéo hồn</b> (Hạnh, Cô Áo Trắng): trước khi bốc, chuyển 1 hồn từ ô dân đối thủ vào ô bạn sắp bốc.",
+   "<b>Dừng tay</b> (Chú Hùng, Quỷ Nhập Tràng): khi phải bốc rải tiếp, được dừng lại và ăn luôn ô đó."
   ],
   "h_end": "Hết ván và tính điểm",
   "end": [
    "Ván kết thúc khi <b>cả 2 Hồn Quan vàng đã bị ăn</b>.",
    "Mỗi người lấy hồn trong 5 ô của mình (hồn trong ô quan không tính), trả hồn đã mượn, rồi đếm điểm. Chơi nghiêm túc thì đấu 2 ván đổi phe, cộng điểm."
   ],
-  "h_click": "Bấm \"tách\" cho vui",
+  "h_click": "Bấm \"tách\" là dùng phép",
   "click": [
    "Mỗi tượng có một phím cơ dưới đế: ấn đầu tượng là nghe \"tách\".",
-   "Luật không bắt buộc bấm. Nhiều nhà thích bấm \"tách\" khi dùng phép hay khi ăn được Hồn Quan cho rôm rả."
+   "Muốn dùng phép: bấm tượng và hô câu thoại của nhân vật (Tú: \"Nhảy qua!\", Chú Hùng: \"Dừng lại!\"...). Tiếng tách và câu thoại chính là lời tuyên bố, không cần nói thêm gì."
   ],
   "h_faq": "Hỏi nhanh",
   "faq": [
    [
     "Tôi đã biết chơi ô ăn quan. Có gì khác?",
-    "Chỉ 3 điều: ô quan phải có từ 10 hồn trắng mới ăn được, bên đi sau có 4 hồn bù, và mỗi bên có 3 phép dùng 1 lần."
+    "Chỉ 3 điều: ô quan phải có từ 10 hồn trắng mới ăn được, bên đi sau có 4 hồn bù, và mỗi ván chọn 3 trong 6 nhân vật, mỗi người một phép dùng 1 lần."
    ],
    [
     "Ô kế tiếp là ô dân của đối thủ còn hồn, có bốc rải tiếp không?",
@@ -111,7 +115,7 @@
    ],
    [
     "Dùng 2 phép trong 1 lượt được không?",
-    "Không. Mỗi lượt tối đa 1 phép, và phải nói trước khi bốc."
+    "Không. Mỗi lượt tối đa 1 phép, và phải bấm \"tách\", hô câu thoại trước khi bốc."
    ],
    [
     "Lượt Thêm lượt có được dùng phép không?",
@@ -126,19 +130,23 @@
     "Hết ván, trước khi đếm điểm, trả lại đúng số hồn đã mượn."
    ],
    [
-    "Tượng không có phép để làm gì?",
-    "Làm cảnh và kể chuyện. Bản nâng cao trong sách luật cho chúng có phép."
+    "Có đội nào mạnh hơn hẳn không?",
+    "Không. Máy đã chơi thử hàng nghìn ván: mỗi phép thắng 47–53%, các đội gợi ý chênh nhau không quá 2%."
+   ],
+   [
+    "Ba nhân vật không được chọn làm gì?",
+    "Ngồi khay chờ ván sau. Mỗi ván đổi đội để thử phép khác."
    ]
   ],
   "h_modes": "Cách chơi khác",
   "modes": [
    [
-    "Bản nâng cao",
-    "Cho người chơi quen: thêm 3 phép Gánh đôi, Trấn ô, Giữ Nhà cho 3 tượng còn lại. Tự bật từng luật một."
+    "Chọn lần lượt hoặc ngẫu nhiên",
+    "Ma chọn 1, Người chọn 1, cứ thế tới đủ 3. Hoặc xáo thẻ rút 3. Trẻ nhỏ: mỗi bên chọn 2."
    ],
    [
     "Đồng đội 4 người",
-    "Mỗi phe 2 người, mỗi người giữ 1–2 tượng phép; hai người thay nhau rải, được bàn nhau nhưng phải nói to."
+    "Mỗi phe 2 người, mỗi người giữ 1–2 nhân vật; hai người thay nhau rải, được bàn nhau nhưng phải nói to."
    ]
   ],
   "store": [
@@ -160,7 +168,7 @@
    [
     "co_ao_trang",
     "Cô Áo Trắng",
-    "Trấn ô",
+    "Kéo hồn",
     "Phố cổ có một chuyện truyền tai: đêm khuya, ở đầu một con ngõ vắng, có cô gái tóc dài, áo trắng, đứng quay mặt vào tường. Người đi qua hỏi cô cần gì, cô chỉ xin đi nhờ một đoạn đường. Đến ngã tư, yên xe phía sau nhẹ bẫng, chỉ còn vương mùi hương nhang và một chiếc lá khô. Người phố tin cô vẫn đứng đó chờ một ai đó đã hẹn mà không đến, và nơi cô đứng, đường như bị khoá lại."
    ],
    [
@@ -184,7 +192,7 @@
    [
     "quy_nhap_trang",
     "Quỷ Nhập Tràng",
-    "Giữ nhà",
+    "Dừng tay",
     "Đám tang ngày trước, người nhà phải thức canh linh cữu suốt đêm và nhất định không để mèo đen nhảy qua. Người ta tin rằng nếu lỡ, một hồn lạ đi lang thang sẽ mượn thân người đã khuất để đứng dậy, cứng đờ, bước những bước không biết mỏi. Nó không nhận ra ai, chỉ khư khư đòi ở lại ngôi nhà ấy. Vì thế quanh linh cữu luôn có đèn sáng, có người ngồi, và cánh cửa đóng then."
    ],
    [
@@ -214,11 +222,12 @@
   "story": [
    "Ghost Festival night, the full moon of the seventh lunar month. In the Old Quarter, the thousand-year-old Seal cracks — a line as thin as a hair. Green mist creeps out into every alley.",
    "Six old ghosts wake up: the Tiger Thrall leading his chained tiger, the Flying Head with no body, the Lady in White facing the wall, the Water Wraith under the lake, the Corner Spirit hugging a rice bowl, and the Risen Corpse pushing up its coffin lid.",
-   "They gather human souls into little earth pits, like pebbles in ô ăn quan. Six people of the quarter — Minh, Tú, Hạnh, Vy, Auntie Lan and Uncle Hùng — sit down at the old board. They have one night to win the souls back before the rooster crows.",
+   "They gather human souls into little earth pits, like pebbles in ô ăn quan. But the night has one law: <b>humans and ghosts may not fight</b>. They must play ô ăn quan on the street's old board, and whoever wins both Quan souls keeps the souls of the whole street.",
+   "Six people of the quarter sit down, each facing their own enemy: <b>Tú</b>, the rooftop-leaping schoolboy, plays the <b>Flying Head</b> that took his sister's soul. <b>Minh</b>, the delivery rider who once turned back just in time, plays the <b>Tiger Thrall</b>. <b>Vy</b>, the Hoàn Kiếm Lake swimmer, plays the <b>Water Wraith</b>. <b>Auntie Lan</b>, the street vendor, plays the thieving <b>Corner Spirit</b>. <b>Hạnh</b>, the night nurse, fights the <b>Lady in White</b> for every soul. <b>Uncle Hùng</b>, the retired traffic officer, blocks the <b>Risen Corpse</b>. Each pair shares one spell, two sides of the same story.",
    "At the two ends of the board, two old keepers stand and watch. <b>Bạch Mã</b>, the White Horse who once showed where to build the citadel, stands by the left Quan pit. <b>Cao Biền</b>, who buried the Seal in 866, stands by the right one: he wants his curse to last forever."
   ],
   "h_goal": "Goal",
-  "goal": "The rules are <b>folk Ô ăn quan</b> plus <b>3 spells</b> for fun. When the game ends, <b>more points</b> wins: each <b>white soul</b> 1 point, each <b>golden Quan soul</b> 10 points.",
+  "goal": "The rules are <b>folk Ô ăn quan</b>. Each game you pick <b>3 of 6 characters</b>, each with one spell. When the game ends, <b>more points</b> wins: each <b>white soul</b> 1 point, each <b>golden Quan soul</b> 10 points.",
   "box": [
    [
     "1",
@@ -226,7 +235,7 @@
    ],
    [
     "14",
-    "Clicking pixel figures: 6 Humans + Bạch Mã, 6 Ghosts + Cao Biền (3 spell figures per side, the rest are scenery)"
+    "Clicking pixel figures: 6 Humans + Bạch Mã, 6 Ghosts + Cao Biền (one spell per character, pick 3 each game; the two guardians keep the young Quan rule)"
    ],
    [
     "54",
@@ -242,11 +251,11 @@
    ],
    [
     "1",
-    "11-step night track (counts out-of-villager turns, optional)"
+    "11-step night track (for the \"Short night\" variant, optional)"
    ],
    [
     "14",
-    "Character cards (illustrated)"
+    "Character cards: spell, line to shout, rival"
    ],
    [
     "1",
@@ -257,12 +266,12 @@
     "Booklets: the Rules and the story book \"Night of the Wandering Souls\""
    ]
   ],
-  "box_note": "Board, figures, trays and box are 3D-printed in premium PETG. Every figure base hides a mechanical key: press the head and it clicks (just for fun, the rules do not need it). The box has 4 layers: board, accessory tray, figure tray, and the rule book + story book on top.",
+  "box_note": "Board, figures, trays and box are 3D-printed in premium PETG. Every figure base hides a mechanical key: press the head and it clicks (click and shout the line to cast a spell). The box has 4 layers: board, accessory tray, figure tray, and the rule book + story book on top.",
   "h_turn": "A turn",
   "turn": [
    [
     "1 · Spell (optional)",
-    "To cast, say the spell and lay that figure down. Each spell figure casts <b>once per game</b>, at most 1 spell per turn."
+    "Click the figure, shout the character's line, then lay it down. Each character casts <b>once per game</b>, at most 1 spell per turn."
    ],
    [
     "2 · Sow",
@@ -280,28 +289,31 @@
    "<b>Young Quan:</b> a Quan pit with fewer than <b>10 white souls</b> cannot be captured; the turn stops.",
    "<b>Out of villagers:</b> all 5 of your pits empty at the start of your turn » put 5 souls from your bowl, 1 per pit. Short? <b>Borrow from your opponent</b>, pay back at the end."
   ],
-  "h_cap": "The 3 spells",
+  "h_cap": "Pick 3 of 6 characters, 6 spells",
   "cap": [
-   "<b>Fly over:</b> the first soul jumps over 1 pit, then sow as usual.",
-   "<b>Reverse:</b> once in the turn, when you pick up a pit to keep sowing, you may sow back the other way.",
-   "<b>Extra turn:</b> after this turn you play one more turn (no spell in the extra turn).",
-   "Humans: Tú, Minh, Vy. Ghosts: Ma Lai, Ma Trành, Ma Da. The other figures and the two guardians are scenery."
+   "<b>Pick teams:</b> each side secretly picks 3 of 6 characters, then both reveal; they stand at pit 2, pit 4 and the Shrine. First game: Tú, Vy, Minh against Flying Head, Water Wraith, Tiger Thrall.",
+   "<b>Fly over</b> (Tú, Flying Head): the first soul jumps over 1 pit.",
+   "<b>Reverse</b> (Minh, Tiger Thrall): at a relay pick-up, sow back the other way, once.",
+   "<b>Extra turn</b> (Vy, Water Wraith): play one more turn.",
+   "<b>Carry two</b> (Auntie Lan, Corner Spirit): also take your own next pit in the sowing direction.",
+   "<b>Pull a soul</b> (Hạnh, Lady in White): before picking up, move 1 soul from an opponent's small pit into the pit you take.",
+   "<b>Stop</b> (Uncle Hùng, Risen Corpse): when you would pick up to keep sowing, stop and capture that pit."
   ],
   "h_end": "Game end and scoring",
   "end": [
    "The game ends when <b>both golden Quan souls have been captured</b>.",
    "Everyone takes the souls in their 5 pits (souls in the Quan pits don't count), pays back what they borrowed, then counts. For a serious match, play 2 games swapping sides and add up."
   ],
-  "h_click": "Click for fun",
+  "h_click": "Click to cast",
   "click": [
    "Every figure has a mechanical key in its base: press the head to hear a click.",
-   "The rules don't need it. Many families like to click when casting a spell or capturing a Quan soul, just for fun."
+   "To cast a spell, click the figure and shout its line (Tú: \"Jump over!\", Uncle Hùng: \"Stop right there!\"...). The click and the line are your announcement; nothing else to say."
   ],
   "h_faq": "Quick answers",
   "faq": [
    [
     "I already know Ô ăn quan. What's different?",
-    "Only 3 things: a Quan pit needs 10 white souls to be captured, the second player gets 4 bonus souls, and each side has 3 one-shot spells."
+    "Just 3 things: a Quan pit needs 10 white souls to be captured, the second player gets 4 bonus souls, and each game you pick 3 of 6 characters, each with a one-shot spell."
    ],
    [
     "The next pit is my opponent's small pit with souls. Do I keep sowing?",
@@ -313,7 +325,7 @@
    ],
    [
     "Can I cast 2 spells in one turn?",
-    "No. At most 1 spell per turn, said before you pick up."
+    "No. At most 1 spell per turn; click and shout the line before you pick up."
    ],
    [
     "Can I cast in my Extra turn?",
@@ -328,19 +340,23 @@
     "At the end, before counting, give back exactly what you borrowed."
    ],
    [
-    "What are the figures without spells for?",
-    "Scenery and story. The advanced rules in the rule book give them spells."
+    "Is any team much stronger?",
+    "No. The computer played thousands of games: every spell wins 47–53%, and the suggested teams are within 2% of each other."
+   ],
+   [
+    "What do the 3 characters you leave out do?",
+    "They wait in the tray for the next game. Switch teams each game to try other spells."
    ]
   ],
   "h_modes": "Other ways to play",
   "modes": [
    [
-    "Advanced rules",
-    "For seasoned players: give the other 3 figures the spells Double load, Seal and Guard the house. Add one rule at a time."
+    "Draft or random",
+    "Ghosts pick 1, Humans pick 1, until each has 3. Or shuffle and draw 3. Young children: pick 2 each."
    ],
    [
     "4-player teams",
-    "2 per side, each holds 1–2 spell figures; partners take turns sowing and may talk, out loud."
+    "2 per side, each holds 1–2 characters; partners take turns sowing and may talk, out loud."
    ]
   ],
   "store": [
@@ -362,7 +378,7 @@
    [
     "co_ao_trang",
     "Cô Áo Trắng",
-    "Seal",
+    "Pull a soul",
     "An old-quarter whisper: late at night, at the mouth of an empty alley, a girl with long hair and a white áo dài stands facing the wall. Ask if she needs help and she only asks for a ride. At the next crossroads the seat behind you is suddenly light, with nothing left but the smell of incense and a dry leaf. People say she still waits for someone who never came, and where she stands, the way is shut."
    ],
    [
@@ -380,13 +396,13 @@
    [
     "ma_xo",
     "Ma Xó",
-    "Double load",
+    "Carry two",
     "The ma xó lives in the corner of the house, the darkest spot of the kitchen that no broom ever reaches. Some families keep one to guard their things: it knows where everything is, and a thief will hear rattling all night. But a ma xó is greedy: skimp on its offering bowl of rice and it hides the keys and the sandals until the whole house is searching. That is why Vietnamese call a know-it-all of family gossip a \"ma xó\"."
    ],
    [
     "quy_nhap_trang",
     "Quỷ Nhập Tràng",
-    "Guard the house",
+    "Stop",
     "At funerals of old, the family kept watch over the coffin all night and never let a black cat leap over it. If one did, people believed a wandering spirit could borrow the body of the departed to stand up, stiff, walking without tiring. It knows no one; it only insists on staying in that house. So the coffin always had a lamp lit, someone sitting beside it, and the door bolted."
    ],
    [
