@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ô Ăn Quan Ma · VuVo Studio</title>
-<meta name="description" content="Ô Ăn Quan Ma – Lời nguyền phố cổ. Boardgame in 3D với 14 tượng pixel bấm “tách”. Đặt cọc phiên bản giới hạn Kickstarter, mua lẻ từng nhân vật.">
-<meta property="og:title" content="Ô Ăn Quan Ma – Lời nguyền phố cổ">
-<meta property="og:image" content="assets/media/poster_sm.webp">
+<title>VuVo Studio · Boardgame dân gian in 3D</title>
+<meta name="description" content="VuVo Studio: boardgame dân gian Việt Nam in 3D, tượng pixel bấm “tách” bằng phím cơ. Ô Ăn Quan Ma, Bầu Cua Tách! Giá đặc biệt cuối năm 690.000đ mỗi bộ.">
+<meta property="og:title" content="VuVo Studio · Boardgame dân gian in 3D">
+<meta property="og:image" content="assets/home/boxes.webp">
+<script>(function(){var h=location.hash.slice(1);if(['story','real','play','guide','try','box','legends'].indexOf(h)>-1)location.replace('o-an-quan-ma.html#'+h)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261208a">
+<link rel="stylesheet" href="css/site.css?v=20261208b">
+<link rel="stylesheet" href="css/home.css?v=20261208b">
+<script>window.PAGE='home'</script>
 </head>
-<body>
+<body class="home">
 <header class="nav" id="top">
-  <a class="brand" href="#top" aria-label="VuVo Studio"><img src="assets/media/logo_cream.png" alt="VuVo Studio"></a>
+  <a class="brand" href="index.html" aria-label="VuVo Studio"><img src="assets/media/logo_cream.png" alt="VuVo Studio"></a>
   <nav class="links scroll">
-    <a href="#story" data-i="nStory">Câu chuyện</a><a href="#real" data-i="nReal">Ảnh thật</a><a href="#play" data-i="nPlay">Cách chơi</a><a href="#guide" data-i="nGuide">Hướng dẫn</a><a href="choi-thu/" data-i="nTry">Chơi thử</a>
-    <a href="#games" data-i="nGames">2 bộ game</a><a href="bau-cua-tach.html" class="newgame">Bầu Cua Tách!</a><a href="#figures" data-i="nFig">Nhân vật</a><a href="#box" data-i="nBox">Bộ hộp</a><a href="#buy" data-i="nBuy">Mua ở đâu</a><a href="#faq" data-i="nFaq">Hỏi đáp</a>
+    <a href="#games" data-i="nGames">Bộ game</a><a href="o-an-quan-ma.html">Ô Ăn Quan Ma</a><a href="bau-cua-tach.html" class="newgame">Bầu Cua Tách!</a><a href="#figures" data-i="nFig">Tượng lẻ</a><a href="#why" data-i="nWhy">Vì sao VuVo</a><a href="#buy" data-i="nBuy">Mua ở đâu</a><a href="#faq" data-i="nFaq">Hỏi đáp</a>
   </nav>
   <div class="tools">
     <div class="lang" role="group" aria-label="Language"><button data-l="vi" aria-pressed="true">VI</button><button data-l="en" aria-pressed="false">EN</button></div>
@@ -25,127 +27,68 @@
 </header>
 
 <main>
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true"><img src="assets/media/poster.webp" alt=""></div>
-  <div class="hero-in">
-    <span class="ks" data-i="ks">Phiên bản giới hạn Kickstarter</span> <span class="promo promoTxt"></span>
-    <h1><img class="title" src="assets/media/title.webp" alt="Ô Ăn Quan Ma"><span class="sub" id="hSub">Lời nguyền phố cổ</span></h1>
-    <p class="folk" data-i="folk">Mô phỏng theo một trò chơi dân gian huyền thoại. Sáu người phố cổ, sáu hồn ma, một đêm để giành lại linh hồn trước khi gà gáy.</p>
-    <ul class="meta" id="hMeta"></ul>
-    <div class="cta">
-      <a class="btn gold" href="#box" data-i="ctaBox">Đặt cọc bộ hộp</a>
-      <a class="btn line" href="choi-thu/" data-i="ctaTry">Chơi thử miễn phí</a>
-      <button class="btn ghost" id="trailerBtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span data-i="ctaTrailer">Xem trailer 30 giây</span></button>
+<section class="hhero">
+  <div class="wrap hhin">
+    <div class="hhtxt">
+      <p class="eyebrow" data-i="hEy">VuVo Studio · Boardgame in 3D tại Hà Nội</p>
+      <h1 data-i="hH">Trò chơi dân gian Việt, in 3D, bấm là kêu “tách”.</h1>
+      <p class="hhp" data-i="hP"></p>
+      <p class="promo big promoTxt"></p>
+      <div class="cta"><a class="btn gold" href="#games" data-i="ctaGames">Xem các bộ game</a><a class="btn line" href="#figures" data-i="ctaFig">Mua tượng lẻ</a></div>
     </div>
+    <a class="hhimg" href="#games"><img src="assets/home/boxes.webp" alt="Ô Ăn Quan Ma và Bầu Cua Tách!" width="1500" height="950"></a>
+  </div>
+  <ul class="trust wrap">
+    <li><b data-i="t1">Phím cơ thật</b><span data-i="t1t"></span></li>
+    <li><b data-i="t2">In 3D tại Hà Nội</b><span data-i="t2t"></span></li>
+    <li><b data-i="t3">Song ngữ Việt–Anh</b><span data-i="t3t"></span></li>
+    <li><b data-i="t4">Cọc 30%, ship COD</b><span data-i="t4t"></span></li>
+  </ul>
+</section>
+
+<section class="band" id="games">
+  <div class="wrap">
+    <div class="shd"><h2 data-i="gamesH">Các bộ boardgame</h2><p class="lead" data-i="gamesP"></p></div>
+    <div class="hgames" id="hGames"></div>
   </div>
 </section>
 
-<section class="band games" id="games">
+<section class="band alt" id="figures">
   <div class="wrap">
-    <div class="ghead"><h2 data-i="gamesH">Hai bộ boardgame in 3D của VuVo</h2><p class="promo big promoTxt"></p></div>
-    <div class="gcards">
-      <article class="gcard oaqm"><a class="gimg" href="#box"><img src="assets/media/poster_sm.webp" alt="Ô Ăn Quan Ma" loading="lazy"></a>
-        <div class="gbody"><h3>Ô Ăn Quan Ma</h3><p data-i="g1p">Lời nguyền phố cổ · 2 người · 10+ · 14 tượng clicker. Chiến thuật rải hồn, dùng phép, giành ô Quan trước khi gà gáy.</p>
-        <div class="grow"><div><s class="old">890.000 ₫</s> <b class="pr">690.000 ₫</b></div><div class="acts"><a class="btn line sm" href="#story" data-i="gMore">Xem chi tiết</a><button class="btn gold sm" data-addbox="oaqm-box" data-i="gBuy">Đặt cọc</button></div></div></div></article>
-      <article class="gcard bct"><a class="gimg" href="bau-cua-tach.html"><img src="assets/bct/box_mockup.webp" alt="Bầu Cua Tách!" loading="lazy"><span class="new" data-i="gNew">Mới</span></a>
-        <div class="gbody"><h3>Bầu Cua Tách!</h3><p data-i="g2p">Đua xúc xắc dân gian · 2–6 người · 10+ · 6 tượng clicker + Mõ đập tay. Lắc bát, thấy đôi là đập Mõ!</p>
-        <div class="grow"><div><b class="pr">690.000 ₫</b></div><div class="acts"><a class="btn line sm" href="bau-cua-tach.html" data-i="gMore">Xem chi tiết</a><button class="btn gold sm" data-addbox="bct-box" data-i="gBuy">Đặt cọc</button></div></div></div></article>
-    </div>
+    <div class="shd row2"><div><h2 data-i="figH">Tượng clicker mua lẻ</h2><p class="lead" data-i="figP"></p></div><div class="tabs" role="tablist" id="hTabs"></div></div>
+    <div class="hfigs" id="hFigs"></div>
+    <p class="more"><a class="btn line sm" id="hFigAll" href="#" data-i="figAll">Xem cả bộ</a> <span class="fine" id="priceNote"></span></p>
   </div>
 </section>
 
-<section class="band real" id="real">
+<section class="band" id="why">
+  <div class="wrap two">
+    <figure class="whyimg"><img src="assets/bct/parts.webp" alt="" loading="lazy"></figure>
+    <div><h2 data-i="whyH">Một tượng, ba lớp in, một tiếng “tách”</h2><ol class="why" id="hWhy"></ol></div>
+  </div>
+</section>
+
+<section class="band alt" id="real">
   <div class="wrap">
-    <div class="rhead"><h2 data-i="realH">Ảnh thật, bộ thật</h2><p class="lead" data-i="realP">Chụp tại Soular Coffee, Hà Nội: hộp in 3D, 14 tượng bấm “tách”, bàn chơi, thẻ và hai cuốn sách.</p></div>
-    <div class="bento"><figure class="gt big"><button type="button" data-zoom="assets/real/hop_va_sach.webp"><img src="assets/real/hop_va_sach.webp" alt="" loading="lazy"></button><figcaption data-i="gHop"></figcaption></figure><figure class="gt wide"><button type="button" data-zoom="assets/real/choi_cung_ban.webp"><img src="assets/real/choi_cung_ban.webp" alt="" loading="lazy"></button><figcaption data-i="gBan"></figcaption></figure><figure class="gt "><button type="button" data-zoom="assets/real/tuong_hai_phe.webp"><img src="assets/real/tuong_hai_phe.webp" alt="" loading="lazy"></button><figcaption data-i="gTuong"></figcaption></figure><figure class="gt "><button type="button" data-zoom="assets/real/tron_bo.webp"><img src="assets/real/tron_bo.webp" alt="" loading="lazy"></button><figcaption data-i="gTron"></figcaption></figure><figure class="gt "><button type="button" data-zoom="assets/real/huong_dan_luat.webp"><img src="assets/real/huong_dan_luat.webp" alt="" loading="lazy"></button><figcaption data-i="gLuat"></figcaption></figure><figure class="gt "><button type="button" data-zoom="assets/real/the_va_tuong.webp"><img src="assets/real/the_va_tuong.webp" alt="" loading="lazy"></button><figcaption data-i="gThe"></figcaption></figure><figure class="gt "><button type="button" data-zoom="assets/real/ban_choi_than_canh.webp"><img src="assets/real/ban_choi_than_canh.webp" alt="" loading="lazy"></button><figcaption data-i="gBanchoi"></figcaption></figure><figure class="gt "><button type="button" data-zoom="assets/real/hop_mo_tuong.webp"><img src="assets/real/hop_mo_tuong.webp" alt="" loading="lazy"></button><figcaption data-i="gMo"></figcaption></figure></div>
+    <div class="shd"><h2 data-i="realH">Ảnh thật tại Soular Coffee</h2><p class="lead" data-i="realP"></p></div>
+    <div class="hreal">
+      <button type="button" data-zoom="assets/real/hop_va_sach.webp"><img src="assets/real/hop_va_sach.webp" alt="" loading="lazy"></button>
+      <button type="button" data-zoom="assets/real/choi_cung_ban.webp"><img src="assets/real/choi_cung_ban.webp" alt="" loading="lazy"></button>
+      <button type="button" data-zoom="assets/real/tuong_hai_phe.webp"><img src="assets/real/tuong_hai_phe.webp" alt="" loading="lazy"></button>
+      <button type="button" data-zoom="assets/real/the_va_tuong.webp"><img src="assets/real/the_va_tuong.webp" alt="" loading="lazy"></button>
+    </div>
   </div>
 </section>
 <div class="zoom" id="zoom" hidden><img alt=""><button type="button" aria-label="Đóng">✕</button></div>
 
-<section class="band story" id="story">
-  <div class="wrap two">
-    <div>
-      <h2 id="sH">Câu chuyện</h2>
-      <div class="prose" id="sStory"></div>
-    </div>
-    <figure class="video"><video id="tvc" controls playsinline preload="none" poster="assets/media/poster_sm.webp"><source src="assets/media/tvc_vi.mp4" type="video/mp4"></video></figure>
-  </div>
-  <div class="wrap lgw">
-    <h3 id="lgH">Sự tích các giống ma</h3>
-    <p class="lead" id="lgP"></p>
-    <div class="legends" id="lg"></div>
-  </div>
-</section>
-
-<section class="band play" id="play">
+<section class="band how">
   <div class="wrap">
-    <h2 data-i="playH">Luật chơi trong 2 phút</h2>
-    <p class="lead" id="pGoal"></p>
-    <div class="two">
-      <figure class="video"><video id="rulesV" controls muted playsinline preload="metadata" poster="assets/video/poster_luat_v10_vi.jpg"><source src="assets/video/luat_choi_v10_vi.mp4" type="video/mp4"></video></figure>
-      <ol class="steps" id="pTurn"></ol>
-    </div>
-    <div class="click">
-      <img src="assets/fig/minh_x.webp" alt="" width="180" loading="lazy">
-      <div><h3 id="cH"></h3><ul id="cList"></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="band guide" id="guide">
-  <div class="wrap two">
-    <div>
-      <h2 data-i="gdH">Hướng dẫn chơi chi tiết</h2>
-      <p class="lead" data-i="gdP">Bản PDF 26 trang theo luật v10 (bản rút gọn), viết dễ hiểu cho người từ 10 tuổi: Phần 1 dạy ô ăn quan truyền thống từng bước, Phần 2 thêm 4 điều mới của Ô Ăn Quan Ma, mỗi bước đều có hình.</p>
-      <ul class="gdl"><li data-i="gd1">Phần 1: ô ăn quan truyền thống, từng bước có hình</li><li data-i="gd2">Trong hộp có gì và sơ đồ bày bàn đầy đủ</li><li data-i="gd3">Một lượt: dùng phép rồi rải; 1 trận = 2 ván đổi phe</li><li data-i="gd4">6 phép dùng 1 lần, bắt tượng, thần canh Quan, lá bùa</li><li data-i="gd5">Cạn nhà – gà gáy, tính điểm, tình huống hay gặp, bảng từ</li></ul>
-      <div class="cta"><a class="btn gold" id="gdPdf" href="assets/docs/O_An_Quan_Ma_Huong_dan_chi_tiet_VI.pdf?v=20261207i" target="_blank" rel="noopener" data-i="gdBtn">Tải hướng dẫn PDF</a><a class="btn line" id="gdPdf2" href="assets/docs/O_An_Quan_Ma_Detailed_Guide_EN.pdf?v=20261207i" target="_blank" rel="noopener" data-i="gdBtn2">English PDF</a></div>
-    </div>
-    <a class="gdcover" id="gdCover" href="assets/docs/O_An_Quan_Ma_Huong_dan_chi_tiet_VI.pdf?v=20261207i" target="_blank" rel="noopener"><img id="gdImg" src="assets/docs/guide_cover_vi.webp" alt="Hướng dẫn chơi chi tiết (PDF)" width="579" height="819" loading="lazy"></a>
-  </div>
-</section>
-
-<section class="band tryit" id="try">
-  <div class="wrap two">
-    <div>
-      <h2 data-i="tryH">Chơi thử ngay trên trình duyệt</h2>
-      <p class="lead" data-i="tryP">Đấu với máy bằng đúng luật của bộ in: chọn phe, xếp tượng, dùng phép. Có hướng dẫn 2 phút cho người mới.</p>
-      <div class="cta"><a class="btn gold" href="choi-thu/#play" data-i="tryBtn">Chơi với máy</a><a class="btn line" href="choi-thu/#tutorial" data-i="tryTut">Hướng dẫn 2 phút</a></div>
-    </div>
-    <a class="tryshot" href="choi-thu/" aria-label="Chơi thử"><img src="assets/media/play_shot.webp" alt="" loading="lazy"></a>
-  </div>
-</section>
-
-<section class="band shop" id="figures">
-  <div class="wrap">
-    <div class="shead">
-      <div><h2 data-i="figH">14 tượng clicker, mua lẻ từng nhân vật</h2>
-      <p class="lead" data-i="figLead">Mỗi tượng là một mô hình pixel in 3D. Đế giấu một phím cơ: ấn đầu tượng xuống là nghe “tách”. Mua lẻ để sưu tầm, thay tượng hỏng, hoặc ghép cặp đối thủ.</p></div>
-      <div class="tabs" role="tablist" id="tabs"></div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <p class="fine" id="priceNote"></p>
-    <h3 class="bh" data-i="bundleH">Combo</h3>
-    <div class="bundles" id="bundles"></div>
-  </div>
-</section>
-
-<section class="band boxs" id="box">
-  <div class="wrap two">
-    <div class="gal">
-      <div class="slides" id="slides" tabindex="0" aria-label="Ảnh bộ hộp"></div>
-      <div class="gnav"><button class="rb" id="gPrev" aria-label="Ảnh trước">‹</button><span id="gDots"></span><button class="rb" id="gNext" aria-label="Ảnh sau">›</button></div>
-    </div>
-    <div>
-      <span class="ks" data-i="ks">Phiên bản giới hạn Kickstarter</span>
-      <h2 id="bName"></h2>
-      <p class="mat" id="bMat"></p>
-      <ul class="inbox" id="bList"></ul>
-      <div class="buy">
-        <div><div class="promo" id="bPromo"></div><div class="price" id="bPrice"></div><div class="ship" id="bShip"></div><div class="dep" id="bDep"></div></div>
-        <button class="btn gold" id="bAdd" data-i="addBox">Đặt cọc ngay</button>
-      </div>
-      <p class="fine" id="depNote"></p>
-    </div>
+    <h2 data-i="howH">Đặt cọc qua QR, ba bước</h2>
+    <ol class="hsteps">
+      <li><b data-i="h1">Chọn sản phẩm</b><span data-i="h1t"></span></li>
+      <li><b data-i="h2">Điền thông tin</b><span data-i="h2t"></span></li>
+      <li><b data-i="h3">Quét QR chuyển cọc</b><span data-i="h3t"></span></li>
+    </ol>
   </div>
 </section>
 
@@ -153,35 +96,22 @@
   <div class="wrap">
     <h2 data-i="buyH">Mua ở đâu, giao khi nào</h2>
     <div class="buyg">
-      <div class="bcard"><h3 data-i="buyShop">Mua trực tiếp tại Hà Nội</h3><div class="shoprow"><a class="shopimg" href="assets/real/soular_coffee.webp" target="_blank" rel="noopener"><img src="assets/real/soular_coffee_sm.webp" alt="Soular Coffee, 19 ngõ 173/75 Hoàng Hoa Thám, Hà Nội" width="320" height="320" loading="lazy"></a><div><p><b id="shopName"></b></p><p id="shopAddr"></p></div></div><a class="btn line sm" id="shopMap" target="_blank" rel="noopener" data-i="buyMap">Xem bản đồ</a></div>
+      <div class="bcard"><h3 data-i="buyShop">Mua trực tiếp tại Hà Nội</h3><div class="shoprow"><a class="shopimg" href="assets/real/soular_coffee.webp" target="_blank" rel="noopener"><img src="assets/real/soular_coffee_sm.webp" alt="Soular Coffee" width="320" height="320" loading="lazy"></a><div><p><b id="shopName"></b></p><p id="shopAddr"></p></div></div><a class="btn line sm" id="shopMap" target="_blank" rel="noopener" data-i="buyMap">Xem bản đồ</a></div>
       <div class="bcard"><h3 data-i="buyShip">Mua online</h3><ul id="shipList"></ul></div>
       <div class="bcard"><h3 data-i="buyZalo">Tư vấn qua Zalo</h3><p class="big" id="zaloNum"></p><a class="btn gold sm" id="zaloBtn" target="_blank" rel="noopener" data-i="buyChat">Nhắn Zalo</a></div>
     </div>
   </div>
 </section>
 
-<section class="band how">
-  <div class="wrap">
-    <h2 data-i="howH">Đặt cọc qua QR, ba bước</h2>
-    <ol class="hsteps">
-      <li><b data-i="h1">Chọn sản phẩm</b><span data-i="h1t">Bộ hộp, tượng lẻ hoặc combo. Bỏ vào giỏ.</span></li>
-      <li><b data-i="h2">Điền thông tin</b><span data-i="h2t">Tên, số điện thoại và địa chỉ nhận hàng.</span></li>
-      <li><b data-i="h3">Quét QR chuyển cọc</b><span data-i="h3t">QR đã có sẵn số tiền và mã đơn. Mở app ngân hàng bất kỳ để quét.</span></li>
-    </ol>
-  </div>
-</section>
-
 <section class="band faq" id="faq">
-  <div class="wrap two">
-    <div><h2 id="fH">Hỏi nhanh</h2><div id="fList"></div></div>
-    <div class="next"><h3 data-i="nextH">Bộ sưu tập tiếp theo</h3><p data-i="nextT">VuVo Studio đang thiết kế thêm các bộ boardgame in 3D về lịch sử và văn hoá Việt.</p><ul id="upcoming"></ul></div>
-  </div>
+  <div class="wrap narrow"><h2 data-i="fH">Hỏi nhanh</h2><div id="fList"></div></div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
     <img src="assets/media/logo_cream.png" alt="VuVo Studio" width="150">
+    <p class="flinks"><a href="o-an-quan-ma.html">Ô Ăn Quan Ma</a> · <a href="bau-cua-tach.html">Bầu Cua Tách!</a> · <a href="choi-thu/" data-i="nTryO">Chơi thử</a></p>
     <p data-i="credit">Thiết kế và sản xuất bởi VuVo Studio · Tượng in 3D FDM tại Việt Nam</p>
     <p id="contact" class="fine"></p>
   </div>
@@ -190,9 +120,8 @@
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Giỏ hàng" hidden></aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="mbox" id="mbox"></div></div>
-
 <script src="config.js?v=20261208a"></script>
 <script src="js/qrcode.js"></script>
-<script src="js/app.js?v=20261208a"></script>
+<script src="js/app.js?v=20261208b"></script>
 </body>
 </html>

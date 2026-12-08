@@ -477,7 +477,36 @@
      "img": null
     }
    ],
-   "duo_price": 90000
+   "duo_price": 90000,
+   "card": {
+    "page": "o-an-quan-ma.html",
+    "try": "choi-thu/",
+    "img": "assets/media/poster_sm.webp",
+    "old": 890000,
+    "badge": {
+     "vi": "Bán chạy",
+     "en": "Bestseller"
+    },
+    "tone": "night",
+    "tag": {
+     "vi": "Chiến thuật đối kháng: rải hồn, dùng phép, giành ô Quan trước khi gà gáy. 14 tượng clicker, 2 phe Người và Ma.",
+     "en": "Head-to-head strategy: sow souls, cast spells, win the Quan pits before the rooster crows. 14 clicker figures, Humans vs Ghosts."
+    },
+    "chips": {
+     "vi": [
+      "2 người",
+      "Từ 10 tuổi",
+      "15–25 phút",
+      "14 tượng"
+     ],
+     "en": [
+      "2 players",
+      "Ages 10+",
+      "15–25 min",
+      "14 figures"
+     ]
+    }
+   }
   },
   {
    "id": "bau-cua-tach",
@@ -704,7 +733,36 @@
      },
      "img": "assets/bct/lineup.webp"
     }
-   ]
+   ],
+   "card": {
+    "page": "bau-cua-tach.html",
+    "try": "choi-bau-cua.html",
+    "img": "assets/bct/hero.webp",
+    "old": null,
+    "badge": {
+     "vi": "Mới",
+     "en": "New"
+    },
+    "tone": "day",
+    "tag": {
+     "vi": "Đua xúc xắc cho cả nhà: lắc bát, thấy đôi là đập Mõ, cổ vũ con vật về Đình. 6 tượng clicker + Mõ đập tay.",
+     "en": "A family dice race: shake the bowl, slap the Mõ on a pair, cheer your animals to the temple. 6 clicker figures + a slap Mõ."
+    },
+    "chips": {
+     "vi": [
+      "2–6 người",
+      "Từ 10 tuổi",
+      "15–20 phút",
+      "6 tượng"
+     ],
+     "en": [
+      "2–6 players",
+      "Ages 10+",
+      "15–20 min",
+      "6 figures"
+     ]
+    }
+   }
   }
  ],
  "upcoming": [
