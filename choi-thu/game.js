@@ -313,7 +313,7 @@ function gameOver() {
   openDlg(`<div class="result"><p class="fine">${reason}</p><p class="big">${head}</p>
    <table><tr><th></th><th>${T('you')}</th><th>${T('ai')}</th></tr>${row(T('sc_white'), 'white')}${row(T('sc_gold'), 'gold')}<tr class="tot"><td>${T('sc_total')}</td><td>${f.sc[me].total}</td><td>${f.sc[ai].total}</td></tr></table>
    <p class="note">${T('buy_note')}</p>
-   <div class="row"><button class="btn line sm" id="gAgain">${T('again')}</button><a class="btn gold sm" href="../#box">${T('buy_cta')}</a></div></div>`);
+   <div class="row"><button class="btn line sm" id="gAgain">${T('again')}</button><a class="btn gold sm" href="../o-an-quan-ma.html#box">${T('buy_cta')}</a></div></div>`);
   $('#gAgain').onclick = () => { closeDlg(); G = null; show('scrSetup'); renderSetup(); };
 }
 

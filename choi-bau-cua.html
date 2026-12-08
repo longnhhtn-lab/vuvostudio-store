@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi" class="bct">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chơi thử Bầu Cua Tách! · VuVo Studio</title>
+<meta name="description" content="Chơi thử Bầu Cua Tách! trên trình duyệt: lắc bát, thấy đôi là đập Mõ, đua 6 con vật về Đình.">
+<meta property="og:image" content="assets/bct/board.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Bungee&family=Bangers&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bct-game.css?v=20261208a">
+</head>
+<body>
+<header class="top">
+  <a href="bau-cua-tach.html" class="back" data-t="back">‹ Bầu Cua Tách!</a>
+  <img src="assets/bct/title.webp" alt="Bầu Cua Tách!" class="ttl">
+  <div class="lang"><button data-l="vi">VI</button><button data-l="en">EN</button></div>
+</header>
+
+<section id="setup" class="panel">
+  <h1 data-t="h">Chơi thử</h1>
+  <p data-t="intro"></p>
+  <label><span data-t="bots">Số đối thủ máy</span>
+    <select id="nBots"><option>1</option><option selected>2</option><option>3</option></select></label>
+  <label><span data-t="speed">Tốc độ phản xạ máy</span>
+    <select id="lvl"><option value="0" data-t="easy">Dễ</option><option value="1" selected data-t="mid">Vừa</option><option value="2" data-t="hard">Khó</option></select></label>
+  <button class="go" id="start" data-t="start">Bắt đầu</button>
+  <ul class="how" id="how"></ul>
+</section>
+
+<main id="game" hidden>
+  <div class="hud">
+    <div id="players" class="players"></div>
+    <div class="race"><b id="raceN"></b></div>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="table">
+    <div class="bowl" id="bowl"><div class="dice" id="dice"></div></div>
+    <button class="mo" id="mo" aria-label="Mõ"><span>MÕ</span><small>Space</small></button>
+    <div class="ctrl">
+      <p id="msg" class="msg" aria-live="polite"></p>
+      <div id="act" class="act"></div>
+    </div>
+  </div>
+  <div class="mycards"><b data-t="mine">Thẻ Cổ vũ của bạn</b><div id="cheer"></div></div>
+  <ul class="log" id="log"></ul>
+</main>
+
+<div class="over" id="over" hidden><div class="obox" id="obox"></div></div>
+<footer><img src="assets/media/logo_cream.png" alt="VuVo Studio" width="110"><span data-t="credit">Thiết kế và sản xuất bởi VuVo Studio</span> · <a href="bau-cua-tach.html#box" data-t="buy">Mua bộ hộp 690.000đ</a></footer>
+<script src="js/bct-game.js?v=20261208a"></script>
+</body>
+</html>

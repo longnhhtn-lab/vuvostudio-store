@@ -283,3 +283,28 @@ details p{margin:0 0 14px;color:var(--mute)}
 .gdcover{display:block;justify-self:center;max-width:340px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.45);transition:transform .25s}
 .gdcover:hover{transform:translateY(-4px)}
 .gdcover img{display:block;width:100%;height:auto}
+
+/* two games + year-end promo */
+.promo{display:inline-block;background:linear-gradient(90deg,#e5493a,#f08a24);color:#fff;font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px;letter-spacing:.01em}
+.promo:empty{display:none}
+.promo.big{font-size:16px;padding:8px 18px}
+.buy .promo{margin-bottom:6px}
+.games{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ghead h2{margin:0}
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gcard{background:var(--pit);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.gcard.bct{border-color:rgba(245,200,40,.55)}
+.gimg{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#f6e9c8}
+.gimg img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gcard:hover .gimg img{transform:scale(1.04)}
+.gimg .new{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px}
+.gbody{padding:18px;display:grid;gap:10px;flex:1;align-content:space-between}
+.gbody h3{margin:0;font-size:24px}
+.gbody p{margin:0;color:var(--mute)}
+.grow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.grow .pr{font-size:24px}
+.old{color:var(--mute);font-size:14px}
+.links a.newgame{color:var(--gold);font-weight:800}
+.side.a{background:#e5493a;color:#fff}
+@media(max-width:760px){.gcards{grid-template-columns:minmax(0,1fr)}}
