@@ -116,3 +116,7 @@ html.dclt .form input,html.dclt .form textarea{background:#fff;color:var(--ink)}
 html.dclt .kv div,html.dclt .sum{background:#eef6ff}
 html.dclt .toast{background:var(--ink);color:#fff}
 html.dclt .x{color:var(--ink)}
+html.dclt .tryit{background:linear-gradient(180deg,#1b3a73,#14213d);color:#fff}
+html.dclt .tryit h2{color:#fff;text-shadow:3px 3px 0 var(--red)}
+html.dclt .tryit .lead{color:#cfdcff}
+html.dclt .tryshot img{border:4px solid #000;border-radius:10px;box-shadow:8px 8px 0 var(--gold)}
