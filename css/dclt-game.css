@@ -15,7 +15,7 @@ button{font:inherit;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 
 /* setup */
-.panel{max-width:900px;margin:20px auto;padding:22px;background:var(--cream);color:var(--ink);border:4px solid #000;border-radius:12px;box-shadow:8px 8px 0 #000}
+.panel{max-width:900px;margin:20px auto;background-image:url(../assets/dclt/el/clouds.webp),url(../assets/dclt/el/waves.webp)!important;background-repeat:no-repeat!important;background-size:100% auto!important;background-position:top 6px center,bottom 6px center!important;padding-top:88px!important;padding-bottom:92px!important;padding:22px;background:var(--cream);color:var(--ink);border:4px solid #000;border-radius:12px;box-shadow:8px 8px 0 #000}
 .panel h1{margin:0;font-weight:900;font-size:34px;text-shadow:3px 3px 0 var(--gold)}
 .panel h2{font-size:19px;margin:18px 0 8px}
 .intro{color:var(--mute);margin:6px 0 0}
@@ -50,7 +50,7 @@ button{font:inherit;cursor:pointer}
 
 .stage{position:relative;max-width:max(560px,calc((100vh - 190px) * 1.25));margin:0 auto}
 .board{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(7,1fr);gap:3px;aspect-ratio:9/7.2;background:#5aa8f0 url() ;border:4px solid #000;border-radius:10px;padding:3px;box-shadow:8px 8px 0 #000;
-  background-image:radial-gradient(circle at 30% 45%,#7cc46a 0 14%,transparent 15%),radial-gradient(circle at 68% 52%,#7cc46a 0 16%,transparent 17%),radial-gradient(circle at 30% 45%,#f0d898 0 16.5%,transparent 17%),radial-gradient(circle at 68% 52%,#f0d898 0 18.5%,transparent 19%)}
+  background-image:url(../assets/dclt/el/island_a.webp),url(../assets/dclt/el/island_b.webp);background-repeat:no-repeat;background-size:auto 62%,auto 54%;background-position:16% 50%,84% 52%}
 .sq{position:relative;background:var(--cream);color:var(--ink);border:2px solid #000;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;min-width:0}
 .sq .art{height:46%;background-size:cover;background-position:center;image-rendering:pixelated;border-bottom:2px solid #000}
 .sq .nm{font-size:clamp(7px,1.05vw,11.5px);font-weight:900;line-height:1.05;padding:2px 3px 0;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -115,9 +115,13 @@ button{font:inherit;cursor:pointer}
 
 /* fx */
 .fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-.burst{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-8deg);padding:44px 54px;background:var(--gold);color:var(--red);font-weight:900;font-size:clamp(38px,8vw,84px);text-shadow:4px 4px 0 #000;-webkit-text-stroke:2px #000;
-  clip-path:polygon(50% 0,61% 22%,85% 8%,78% 34%,100% 40%,80% 56%,96% 80%,70% 74%,62% 100%,50% 80%,36% 100%,30% 75%,4% 84%,20% 58%,0 42%,22% 34%,14% 8%,39% 22%);animation:pop .9s forwards}
-.burst.red{background:var(--red);color:#fff}
+.burst{position:absolute;left:50%;top:42%;width:clamp(240px,42vw,460px);aspect-ratio:1138/1026;transform:translate(-50%,-50%) rotate(-8deg);background:url(../assets/dclt/el/burst.webp) center/contain no-repeat;display:grid;place-items:center;animation:pop .9s forwards}
+.burst span{font-weight:900;font-size:clamp(28px,5.4vw,60px);color:var(--red);text-shadow:3px 3px 0 #000;-webkit-text-stroke:1.5px #000;transform:translateY(-4%);max-width:62%;text-align:center;line-height:1}
+.burst.red span{color:#fff}
+.boom{position:absolute;left:50%;top:46%;width:clamp(260px,55vw,620px);transform:translate(-50%,-50%) scale(.3);animation:boomA 1.05s forwards;image-rendering:pixelated}
+@keyframes boomA{25%{transform:translate(-50%,-50%) scale(1.05) rotate(4deg)}45%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.08)}}
+.ei{height:1.1em;vertical-align:-.2em;margin-right:1px}
+.ic2{height:clamp(16px,3vw,34px)}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.2) rotate(-30deg)}20%{transform:translate(-50%,-50%) scale(1.15) rotate(-6deg)}35%{transform:translate(-50%,-50%) scale(1) rotate(-8deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05) rotate(-8deg)}}
 .float{position:absolute;font-weight:900;font-size:22px;text-shadow:2px 2px 0 #000;animation:up 1.2s forwards}
 .float.p{color:#7dff8a}.float.m{color:#ff7a6a}

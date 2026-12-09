@@ -120,3 +120,12 @@ html.dclt .tryit{background:linear-gradient(180deg,#1b3a73,#14213d);color:#fff}
 html.dclt .tryit h2{color:#fff;text-shadow:3px 3px 0 var(--red)}
 html.dclt .tryit .lead{color:#cfdcff}
 html.dclt .tryshot img{border:4px solid #000;border-radius:10px;box-shadow:8px 8px 0 var(--gold)}
+html.dclt .armies{background:url(../assets/dclt/el/clouds.webp) top 10px center/min(1400px,96%) auto no-repeat,url(../assets/dclt/el/waves.webp) bottom 8px center/min(1400px,96%) auto no-repeat,linear-gradient(180deg,#bfe0ff,#e9f4ff);padding-top:130px;padding-bottom:100px}
+html.dclt .heroimg{position:relative}
+html.dclt .heroimg::before{content:"";position:absolute;inset:-6% -4%;background:url(../assets/dclt/el/explosion.webp) center/contain no-repeat;z-index:-1}
+html.dclt .dhero{position:relative;z-index:0}
+html.dclt .heroimg img{background:transparent;border:0;box-shadow:none}
+html.dclt .modes .m0 b::before,html.dclt .modes .m1 b::before,html.dclt .modes .m2 b::before{content:"";display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;margin-right:6px;background:center/contain no-repeat}
+html.dclt .modes .m0 b::before{background-image:url(../assets/dclt/el/star.webp)}
+html.dclt .modes .m1 b::before{background-image:url(../assets/dclt/el/medal.webp)}
+html.dclt .modes .m2 b::before{background-image:url(../assets/dclt/el/coin.webp)}

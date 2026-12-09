@@ -6,7 +6,9 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 let L = store.get('vv_lang', 'vi');
 const A = 'assets/dclt/game/';
 const RULE = { hq: 15, mine: 10, atk: 3, barToll: 2, maxBar: 2, maxLand: 8, stock: 12, start: [63, 62, 61, 60] };
-const ICON = { base: '🏰', hosp: '⛺', air: '✈️', mine: '💰', TT: '📦', NV: '🎖️' };
+const EL = 'assets/dclt/el/';
+const IMG = (n, c = 'ei') => `<img class="${c}" src="${EL}${n}.webp" alt="">`;
+const ICON = { base: '🏰', hosp: '⛺', air: '✈️', mine: IMG('coin', 'ic2'), TT: '📦', NV: IMG('medal', 'ic2') };
 
 const T = {
   vi: { back: '‹ Đại Chiến Lãnh Thổ', h: 'Chơi thử', intro: 'Bạn chỉ huy 1 phe, đấu với 1–3 tướng máy theo luật Lính mới. Mua đất, cắm cờ, xây doanh trại, bấm tướng “TÁCH!” để chiếm đất. Hết vòng cuối, nhiều SAO nhất thắng!',
@@ -129,7 +131,7 @@ function renderBoard() {
   SQ.forEach((s, q) => {
     const el = b.children[q], o = ownerP(q); let h = '';
     if (s.k === 'land') {
-      h = `<div class="art" style="background-image:url(${A}${s.art})"></div><span class="stars">${'★'.repeat(s.stars)}</span><div class="nm">${nm(s)}</div><div class="pr"><span>💰${s.price}</span><span>⚔${toll(q)}</span></div>`;
+      h = `<div class="art" style="background-image:url(${A}${s.art})"></div><span class="stars">${'★'.repeat(s.stars)}</span><div class="nm">${nm(s)}</div><div class="pr"><span>${IMG('coin')}${s.price}</span><span>⚔${toll(q)}</span></div>`;
       if (o !== null) h += `<img class="flag${G.prot[q] !== undefined ? ' lying' : ''}" src="${A}fla_${G.P[o].a}.webp" alt="">`;
       if (G.bld[q]) h += `<div class="bars">${'<img src="' + A + 'bar.webp" alt="">'.repeat(G.bld[q])}</div>`;
       const tk = G.P.findIndex(p => p.tank === q); if (tk > -1) h += `<img class="tank" src="${A}tan_${G.P[tk].a}.webp" alt="">`;
@@ -142,7 +144,7 @@ function renderBoard() {
 function renderPlayers() {
   $('#players').innerHTML = G.P.map((p, i) => { const s = stars(i); return `<div class="pc c${p.a}${i === G.turn ? ' on' : ''}" id="pc${i}">
     ${p.bot ? '' : `<span class="you">${t('you')}</span>`}<img class="g" src="${A}gen_${p.a}.webp" alt=""><b>${p.name}</b>
-    <div class="nums"><span>💰 ${p.money}</span><span>⭐ ${s.total}</span><span>🚩 ${s.lands}/8</span>${p.medals ? `<span>🎖️${p.medals}</span>` : ''}</div>
+    <div class="nums"><span>${IMG('coin')} ${p.money}</span><span>${IMG('star')} ${s.total}</span><span>🚩 ${s.lands}/8</span>${p.medals ? `<span>${IMG('medal')}${p.medals}</span>` : ''}</div>
     <div class="w"><img src="${A}tan_${p.a}.webp" class="${p.tank === null ? 'used' : ''}" alt="tank"><img src="${A}pla_${p.a}.webp" class="${p.plane ? '' : 'used'}" alt="plane"><img src="${A}can_${p.a}.webp" class="${p.cannon ? '' : 'used'}" alt="cannon"></div></div>` }).join('');
   $('#round').textContent = `${t('round')} ${Math.min(G.round, G.rounds)}${t('of')}${G.rounds}`;
 }
@@ -153,7 +155,8 @@ function dieFace(el, n) { const on = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2
 async function rollDie(el) { sfx.dice(); el.classList.add('roll'); for (let i = 0; i < 8; i++) { dieFace(el, d6()); await wait(60) } el.classList.remove('roll'); const n = d6(); dieFace(el, n); return n }
 
 /* ---------- fx ---------- */
-function burst(text, red) { const d = document.createElement('div'); d.className = 'burst' + (red ? ' red' : ''); d.textContent = text; $('#fx').append(d); setTimeout(() => d.remove(), 950) }
+function burst(text, red) { const d = document.createElement('div'); d.className = 'burst' + (red ? ' red' : ''); d.innerHTML = `<span>${text}</span>`; $('#fx').append(d); setTimeout(() => d.remove(), 950) }
+function boom() { const d = document.createElement('img'); d.className = 'boom'; d.src = EL + 'explosion.webp'; $('#fx').append(d); setTimeout(() => d.remove(), 1100) }
 function floatAt(i, v) { const c = $('#pc' + i); if (!c) return; const r = c.getBoundingClientRect(), d = document.createElement('div'); d.className = 'float ' + (v > 0 ? 'p' : 'm'); d.textContent = (v > 0 ? '+' : '') + v; d.style.left = r.left + r.width * .55 + 'px'; d.style.top = r.top + 'px'; $('#fx').append(d); setTimeout(() => d.remove(), 1250) }
 function shake() { const s = $('.stage'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake') }
 function confetti() { const cs = ['#e2372b', '#2a6fdb', '#f5c400', '#1f9d55', '#fff']; for (let i = 0; i < 90; i++) { const d = document.createElement('div'); d.className = 'conf'; d.style.left = Math.random() * 100 + 'vw'; d.style.background = cs[i % 5]; d.style.animationDuration = 1.8 + Math.random() * 2 + 's'; d.style.animationDelay = Math.random() * .8 + 's'; $('#fx').append(d); setTimeout(() => d.remove(), 5000) } }
@@ -299,7 +302,7 @@ async function battle(i, q) {
   setTimeout(() => sfx.click(), 250);
   let cannon = false;
   if (P.cannon) cannon = P.bot ? (smart() || Math.random() < .6) : await ask(t('cannonQ'), [[t('fire'), true, 'r'], [t('noFire'), false]]);
-  if (cannon) { P.cannon = false; sfx.boom(); burst(L === 'vi' ? 'BẮN PHÁO!' : 'FIRE!', true); shake(); renderPlayers(); await wait(700) }
+  if (cannon) { P.cannon = false; sfx.boom(); boom(); burst(L === 'vi' ? 'BẮN PHÁO!' : 'FIRE!', true); shake(); renderPlayers(); await wait(700) }
   const tb = O.tank === q ? 2 : 0, bb = G.bld[q] || 0, ab = cannon ? 2 : 0;
   overlay(`<h3>${t('duelH')} · ${n}</h3><div class="duel">
     <figure><img src="${A}gen_${P.a}.webp" alt=""><b>${P.name}</b><div class="die" id="dA"></div><div class="sc" id="sA">?</div><div class="bd">${t('atk')}${ab ? ' · 💥+2' : ''}</div></figure>
@@ -314,7 +317,7 @@ async function battle(i, q) {
   const win = A_ > B_; await wait(300);
   const humanWon = (win && !P.bot) || (!win && !O.bot), humanIn = !P.bot || !O.bot;
   $('#res').className = 'res ' + (humanIn ? (humanWon ? 'win' : 'lose') : ''); $('#res').innerHTML = win ? t('won') : t('held') + (A_ === B_ ? `<br><small>${t('tie')}</small>` : '');
-  if (win) { sfx.boom(); shake() } humanIn ? (humanWon ? sfx.win() : sfx.lose()) : 0;
+  if (win) { sfx.boom(); shake(); boom() } humanIn ? (humanWon ? sfx.win() : sfx.lose()) : 0;
   $('#dBtn').hidden = false; $('#dBtn').textContent = t('ok'); $('#dBtn').classList.add('go2');
   if (!P.bot || !O.bot) await overBtn(t('ok')); else { await wait(1300); closeOver() }
   if (win) {
@@ -345,7 +348,7 @@ async function drawCard(i, k) {
     if (!G.NV.length) G.NV = deck(D.missions); const c = G.NV.shift(), C = D.missions[c]; const ok = mission(C.key, i);
     txt = nm(C) + `<br><br>${ok ? '✅ ' + t('medal') : '❌ ' + t('noMedal')}`;
     if (!ok) G.NV.push(c);
-    after = async () => { if (ok) { P.medals++; log('🎖️ ' + t('medalT')(P.name)); sfx.fanfare(); renderPlayers() } else money(i, 5) };
+    after = async () => { if (ok) { P.medals++; burst('+2★'); log('🎖️ ' + t('medalT')(P.name)); sfx.fanfare(); renderPlayers() } else money(i, 5) };
   }
   sfx.card();
   overlay(`<h3>${P.name}</h3><div class="cardv ${k}"><span class="ck">${t(k)}</span>${txt}</div><button class="btn y go2">${t('ok')}</button>`);
