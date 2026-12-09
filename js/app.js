@@ -55,7 +55,7 @@ const UIH = {
     figH: 'Tượng clicker mua lẻ', figP: 'Sưu tầm nhân vật bạn thích, trưng bàn làm việc, hoặc thay tượng trong bộ. Bấm vào tượng để xem chi tiết.', figAll: 'Xem cả bộ',
     whyH: 'Một tượng, ba lớp in, một tiếng “tách”', why: [['Thân in liền một màu', 'In đứng, chắc tay, không cần sơn.'], ['Mặt pixel in nhiều màu', 'Cắm chốt vào thân, màu sắc nét từng ô.'], ['Đế phím cơ Cherry MX', 'Ấn đầu tượng xuống là nghe “tách”, hành trình 4 mm.']],
     realH: 'Ảnh thật tại Soular Coffee', realP: 'Ghé quán ở Hà Nội để chơi thử và mua trực tiếp.',
-    fH: 'Hỏi nhanh', faq: [['Cọc bao nhiêu, trả phần còn lại khi nào?', 'Cọc 30% qua QR ngân hàng. Phần còn lại trả khi nhận hàng (COD).'], ['Bao lâu thì nhận được hàng?', 'Hà Nội: khoảng 3 ngày sau khi cọc. Toàn quốc: trong vòng 7 ngày.'], ['Trẻ em chơi được không?', 'Các bộ game dành cho người chơi từ 10 tuổi. Hộp có chi tiết nhỏ, không dành cho trẻ dưới 3 tuổi.'], ['Tượng có bền không?', 'Thân in liền, mặt cắm chốt và dán keo. Phím cơ chịu hàng triệu lần bấm. Tượng hỏng có thể mua lẻ để thay.'], ['Mua làm quà được không?', 'Được. Hộp in 3D đã có sticker bao bì, nhắn Zalo nếu muốn ghi thiệp tặng.']],
+    fH: 'Hỏi nhanh', faq: [['Cọc bao nhiêu, trả phần còn lại khi nào?', 'Cọc 30% qua QR ngân hàng. Phần còn lại trả khi nhận hàng (COD).'], ['Bao lâu thì nhận được hàng?', 'Hà Nội: khoảng 3 ngày sau khi cọc. Toàn quốc: trong vòng 7 ngày.'], ['Trẻ em chơi được không?', 'Bầu Cua Tách! từ 8 tuổi, Đại Chiến Lãnh Thổ từ 7 tuổi, Ô Ăn Quan Ma từ 10 tuổi. Hộp có chi tiết nhỏ, không dành cho trẻ dưới 3 tuổi.'], ['Tượng có bền không?', 'Thân in liền, mặt cắm chốt và dán keo. Phím cơ chịu hàng triệu lần bấm. Tượng hỏng có thể mua lẻ để thay.'], ['Mua làm quà được không?', 'Được. Hộp in 3D đã có sticker bao bì, nhắn Zalo nếu muốn ghi thiệp tặng.']],
     credit: 'Thiết kế và sản xuất bởi VuVo Studio · Tượng in 3D FDM tại Việt Nam' },
   en: { nTryO: 'Play Ô Ăn Quan Ma online', nGames: 'Games', nFig: 'Figures', nWhy: 'Why VuVo', nBuy: 'Where to buy', nFaq: 'FAQ',
     hEy: 'VuVo Studio · 3D-printed boardgames from Hà Nội', hH: 'Vietnamese folk games, 3D-printed, with a satisfying click.', hP: 'Each set reimagines a Vietnamese folk game: 3D-printed pixel figures with a mechanical key in the base, bilingual rules and cards, in a 3D-printed box.',
@@ -65,7 +65,7 @@ const UIH = {
     figH: 'Single clicker figures', figP: 'Collect your favourites, keep one on your desk, or replace a figure in your set. Tap a figure for details.', figAll: 'See the full set',
     whyH: 'One figure, three prints, one click', why: [['A one-colour body', 'Printed upright, sturdy, no paint needed.'], ['A multi-colour pixel face', 'Pinned onto the body, crisp in every pixel.'], ['A Cherry MX key base', 'Press the head and it clicks, 4 mm of travel.']],
     realH: 'Real photos at Soular Coffee', realP: 'Visit the café in Hà Nội to try a game and buy in person.',
-    fH: 'FAQ', faq: [['How much is the deposit?', '30% by bank QR. Pay the rest on delivery (COD).'], ['How soon will it arrive?', 'Hà Nội: about 3 days after the deposit. Elsewhere in Vietnam: within 7 days.'], ['Can children play?', 'The games are for ages 10+. Small parts: not for children under 3.'], ['Are the figures sturdy?', 'Solid bodies with pinned, glued faces. The key switches last millions of presses, and single figures are sold as spares.'], ['Can I buy it as a gift?', 'Yes. The 3D-printed box already carries its packaging stickers; message us on Zalo for a gift note.']],
+    fH: 'FAQ', faq: [['How much is the deposit?', '30% by bank QR. Pay the rest on delivery (COD).'], ['How soon will it arrive?', 'Hà Nội: about 3 days after the deposit. Elsewhere in Vietnam: within 7 days.'], ['Can children play?', 'Bau Cua Tak! is for ages 8+, Pixel Territory Wars 7+, Ô Ăn Quan Ma 10+. Small parts: not for children under 3.'], ['Are the figures sturdy?', 'Solid bodies with pinned, glued faces. The key switches last millions of presses, and single figures are sold as spares.'], ['Can I buy it as a gift?', 'Yes. The 3D-printed box already carries its packaging stickers; message us on Zalo for a gift note.']],
     credit: 'Designed and made by VuVo Studio · FDM 3D-printed in Vietnam' }
 };
 const UIB = {
@@ -73,12 +73,12 @@ const UIB = {
     figH: '6 tượng clicker, mua lẻ từng con', figLead: 'Thân in 3D liền một màu, mặt pixel in AMS cắm chốt, đế giấu phím cơ Cherry MX: ấn xuống là nghe "tách". Mua lẻ để sưu tầm, trưng bàn làm việc, hoặc thay tượng.',
     tabs: { all: 'Cả 6 con' }, side: { a: 'Clicker' }, assembled: 'Tượng hoàn thiện', clicker: 'Tách rời: đế, bệ, thân, mặt', ctaBox: 'Đặt cọc bộ hộp', ctaTry: 'Chơi thử miễn phí', ctaTrailer: 'Xem video 44 giây',
     playH: 'Luật chơi trong 1 phút', tryH: 'Chơi thử Bầu Cua Tách! trên trình duyệt', tryP: 'Đấu với 1–3 máy: lắc bát, canh đôi để đập Mõ bằng phím Space, chọn xúc xắc, Tách đẩy lùi đối thủ. 3 chặng, nhiều thóc nhất thắng.', tryBtn: 'Chơi ngay', tryTut: 'Đọc luật nhanh',
-    gdH: 'Tờ luật in kèm hộp', gdP: 'Hai trang A4, song ngữ, có hình từng bước: chuẩn bị, một lượt, đập Mõ, thẻ Sự kiện và Mẹo, tính thóc, hỏi nhanh.', gdBtn: 'Tải luật chơi PDF', gdBtn2: 'English rules (PDF)', setupH: 'Chuẩn bị', endH: 'Về Đình và tính thóc', otherH: 'Bộ game còn lại', addBox: 'Đặt cọc ngay', folk: 'Mô phỏng theo trò bầu cua dân gian: không cá cược, chỉ có thóc đồ chơi, tiếng xúc xắc và tiếng "tách". Lắc bát, thấy đôi là đập Mõ!' },
+    gdH: 'Tờ luật in kèm hộp', gdP: 'Hai trang A4, có hình từng bước: chuẩn bị, một lượt 3 bước, ví dụ, tính thóc, mẹo nhỏ và hỏi nhanh. Trẻ 8 tuổi đọc là chơi được.', gdBtn: 'Tải luật chơi PDF', gdBtn2: 'English rules (PDF)', setupH: 'Chuẩn bị', endH: 'Về Đình và tính thóc', otherH: 'Bộ game còn lại', addBox: 'Đặt cọc ngay', folk: 'Mô phỏng theo trò bầu cua dân gian: không cá cược, chỉ có thóc đồ chơi, tiếng xúc xắc và tiếng "tách". Lắc bát, thấy đôi là đập Mõ!' },
   en: { nHome: '‹ All games', nStory: 'Story', nPlay: 'How to play', nGuide: 'Rules PDF', nTry: 'Play online', nFig: 'Clicker figures', nBox: 'Boxed set', nBuy: 'Where to buy', nFaq: 'FAQ',
     figH: '6 clicker figures, sold one by one', figLead: 'A solid one-colour 3D-printed body, an AMS pixel face on pins, and a Cherry MX key switch in the base: press it and it clicks. Collect them, keep one on your desk, or replace a figure.',
     tabs: { all: 'All 6' }, side: { a: 'Clicker' }, assembled: 'Finished figure', clicker: 'Exploded: base, keycap, body, face', ctaBox: 'Reserve the boxed set', ctaTry: 'Play free online', ctaTrailer: 'Watch the 44s video',
     playH: 'The rules in 1 minute', tryH: 'Play Bau Cua Tak! in your browser', tryP: 'Play 1–3 computer players: shake the bowl, watch for pairs and slap the Mõ with Space, pick dice, use your Tak to push rivals back. 3 races, most rice wins.', tryBtn: 'Play now', tryTut: 'Quick rules',
-    gdH: 'The rules sheet in the box', gdP: 'Two A4 pages, bilingual, with a picture for every step: setup, a turn, slapping the Mõ, Event and Trick cards, scoring, FAQ.', gdBtn: 'Download the rules PDF', gdBtn2: 'Vietnamese rules (PDF)', setupH: 'Setup', endH: 'Finish and score', otherH: 'Our other game', addBox: 'Reserve now', folk: 'Based on the Vietnamese folk game bầu cua: no betting, just toy rice, rattling dice and a satisfying click. Shake the bowl, spot a pair, slap the Mõ!' }
+    gdH: 'The rules sheet in the box', gdP: 'Two A4 pages with a picture for every step: setup, a 3-step turn, an example, scoring, tips and FAQ. An 8-year-old can read it and play.', gdBtn: 'Download the rules PDF', gdBtn2: 'Vietnamese rules (PDF)', setupH: 'Setup', endH: 'Finish and score', otherH: 'Our other game', addBox: 'Reserve now', folk: 'Based on the Vietnamese folk game bầu cua: no betting, just toy rice, rattling dice and a satisfying click. Shake the bowl, spot a pair, slap the Mõ!' }
 };
 const UID = {
   vi: { nHome: '‹ Tất cả bộ game', nStory: 'Câu chuyện', nPlay: 'Cách chơi', nArmy: '4 phe', nTry: 'Chơi thử', ctaTry: 'Chơi thử miễn phí', tryH: 'Chơi thử ngay trên web', tryP: 'Chọn 1 phe, đấu với 1–3 tướng máy: đổ xúc xắc, mua đất, cắm cờ, bấm nút TÁCH! để thách đấu. Có âm thanh, chạy trên cả điện thoại.', tryBtn: 'Vào trận!', nGuide: 'Luật PDF', nBox: 'Bộ hộp', nBuy: 'Mua ở đâu', nFaq: 'Hỏi đáp',
@@ -172,10 +172,11 @@ function renderBCT() {
   $('#pTurn').innerHTML = g.turn.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${rich(p)}</p></li>`).join('');
   $('#pEnd').innerHTML = g.end.map(p => `<li>${rich(p)}</li>`).join('');
   $('#cH').textContent = g.click_h; $('#cList').innerHTML = g.click.map(p => `<li>${rich(p)}</li>`).join('');
+  if ($('#pEx') && g.example) $('#pEx').innerHTML = `<b>${esc(g.ex_h)}:</b> ${rich(g.example)}`;
   $('#cardsH').textContent = g.cards_h; $('#cardsList').innerHTML = g.cards.map(p => `<li>${rich(p)}</li>`).join('');
   $('#setupList').innerHTML = g.setup.map(p => `<li>${rich(p)}</li>`).join('');
-  for (const [id, f] of [['#tvc', `assets/bct/video/huong_dan_${L}.mp4`]]) { const v = $(id), s = v.querySelector('source'); if (!s.src.endsWith(f)) { s.src = f; v.poster = `assets/bct/video/poster_${L}.webp`; v.load() } }
-  { const pv = 'assets/docs/Bau_Cua_Tach_Luat_choi_VI.pdf', pe = 'assets/docs/Bau_Cua_Tak_Rules_EN.pdf'; $('#gdPdf').href = L === 'vi' ? pv : pe; $('#gdPdf2').href = L === 'vi' ? pe : pv; $('#gdCover').href = $('#gdPdf').href; $('#gdImg').src = `assets/bct/rules_cover_${L}.webp` }
+  for (const [id, f] of [['#tvc', `assets/bct/video/huong_dan_${L}.mp4?v=4`]]) { const v = $(id), s = v.querySelector('source'); if (!s.src.endsWith(f)) { s.src = f; v.poster = `assets/bct/video/poster_${L}.webp?v=4`; v.load() } }
+  { const pv = 'assets/docs/Bau_Cua_Tach_Luat_choi_VI.pdf?v=4', pe = 'assets/docs/Bau_Cua_Tak_Rules_EN.pdf?v=4'; $('#gdPdf').href = L === 'vi' ? pv : pe; $('#gdPdf2').href = L === 'vi' ? pe : pv; $('#gdCover').href = $('#gdPdf').href; $('#gdImg').src = `assets/bct/rules_cover_${L}.webp?v=4` }
   $('#fH').textContent = g.faq_h; $('#fList').innerHTML = g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${rich(a)}</p></details>`).join('');
   renderShared(); renderCommon();
 }
@@ -395,7 +396,7 @@ document.addEventListener('click', e => {
   else if (d.addbox) { add(d.addbox); openDrawer() }
   else if (el.id === 'gPrev') goSlide(slide - 1);
   else if (el.id === 'gNext') goSlide(slide + 1);
-  else if (el.id === 'trailerBtn') { modal(`<figure class="video"><video controls autoplay playsinline src="${PAGE === 'bau-cua-tach' ? `assets/bct/video/huong_dan_${L}.mp4` : PAGE === 'dai-chien-lanh-tho' ? `assets/dclt/video/tvc_${L}.mp4` : `assets/media/tvc_${L}.mp4`}"></video></figure>`); $('#mbox video').play().catch(() => {}) }
+  else if (el.id === 'trailerBtn') { modal(`<figure class="video"><video controls autoplay playsinline src="${PAGE === 'bau-cua-tach' ? `assets/bct/video/huong_dan_${L}.mp4?v=4` : PAGE === 'dai-chien-lanh-tho' ? `assets/dclt/video/tvc_${L}.mp4` : `assets/media/tvc_${L}.mp4`}"></video></figure>`); $('#mbox video').play().catch(() => {}) }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeAll();
@@ -403,7 +404,7 @@ document.addEventListener('keydown', e => {
 });
 $('#slides') && $('#slides').addEventListener('scroll', () => { const s = $('#slides'); const i = Math.round(s.scrollLeft / s.clientWidth); if (i !== slide) { slide = i; document.querySelectorAll('#gDots i').forEach((d, k) => d.classList.toggle('on', k === i)) } }, { passive: true });
 
-Promise.all([fetch('data/products.json?v=20261209b', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261208d', {cache: 'no-cache'}).then(r => r.json()), fetch('data/bct.json?v=20261208a', {cache: 'no-cache'}).then(r => r.json()), PAGE === 'dai-chien-lanh-tho' ? fetch('data/dclt.json?v=20261209a', {cache: 'no-cache'}).then(r => r.json()) : null]).then(([p, g, b, x]) => {
+Promise.all([fetch('data/products.json?v=20261209c', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261208d', {cache: 'no-cache'}).then(r => r.json()), fetch('data/bct.json?v=20261209c', {cache: 'no-cache'}).then(r => r.json()), PAGE === 'dai-chien-lanh-tho' ? fetch('data/dclt.json?v=20261209a', {cache: 'no-cache'}).then(r => r.json()) : null]).then(([p, g, b, x]) => {
   D = p; G = g; B = b; X = x; OAQM = D.collections[0]; COL = D.collections.find(c => c.id === PAGE) || OAQM;
   D.collections.forEach(c => { BOX[c.box.id] = c.box; c.figures.forEach(f => { f.colName = c.name; FIG[f.id] = f }); (c.bundles || []).forEach(x => BUN[x.id] = x) });
   renderStatic();

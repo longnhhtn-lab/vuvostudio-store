@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bầu Cua Tách! · VuVo Studio</title>
-<meta name="description" content="Bầu Cua Tách! – boardgame đua xúc xắc dân gian in 3D: 6 tượng clicker phím cơ, Mõ đập tay, 2–6 người, từ 10 tuổi. Giá đặc biệt cuối năm 690.000đ.">
+<meta name="description" content="Bầu Cua Tách! – boardgame đua xúc xắc dân gian in 3D: 6 tượng clicker phím cơ, Mõ đập tay, 2–6 người, từ 8 tuổi, luật 3 bước. Giá đặc biệt cuối năm 690.000đ.">
 <meta property="og:title" content="Bầu Cua Tách! – Lắc bát, thấy đôi là đập Mõ!">
 <meta property="og:image" content="assets/bct/box_mockup.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Baloo+2:wght@600;800&family=Bungee&family=Bangers&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=20261208b">
-<link rel="stylesheet" href="css/bct.css?v=20261208a">
+<link rel="stylesheet" href="css/bct.css?v=20261209c">
 <script>window.PAGE='bau-cua-tach'</script>
 </head>
 <body>
@@ -46,7 +46,7 @@
 <section class="band story" id="story">
   <div class="wrap two">
     <div><h2 id="sH">Câu chuyện</h2><div class="prose" id="sStory"></div></div>
-    <figure class="video"><video id="tvc" controls playsinline preload="none" poster="assets/bct/video/poster_vi.webp"><source src="assets/bct/video/huong_dan_vi.mp4" type="video/mp4"></video></figure>
+    <figure class="video"><video id="tvc" controls playsinline preload="none" poster="assets/bct/video/poster_vi.webp?v=4"><source src="assets/bct/video/huong_dan_vi.mp4?v=4" type="video/mp4"></video></figure>
   </div>
 </section>
 
@@ -54,6 +54,7 @@
   <div class="wrap">
     <h2 data-i="playH">Luật chơi trong 1 phút</h2>
     <p class="lead" id="pGoal"></p>
+    <p class="ex" id="pEx"></p>
     <div class="two top">
       <div><h3 data-i="setupH" class="mini">Chuẩn bị</h3><ol class="steps small" id="setupList"></ol>
         <h3 class="mini" id="cardsH"></h3><ul class="plain" id="cardsList"></ul></div>
@@ -71,9 +72,9 @@
     <div>
       <h2 data-i="gdH">Tờ luật in kèm hộp</h2>
       <p class="lead" data-i="gdP"></p>
-      <div class="cta"><a class="btn gold" id="gdPdf" href="assets/docs/Bau_Cua_Tach_Luat_choi_VI.pdf" target="_blank" rel="noopener" data-i="gdBtn">Tải luật chơi PDF</a><a class="btn line" id="gdPdf2" href="assets/docs/Bau_Cua_Tak_Rules_EN.pdf" target="_blank" rel="noopener" data-i="gdBtn2">English rules (PDF)</a></div>
+      <div class="cta"><a class="btn gold" id="gdPdf" href="assets/docs/Bau_Cua_Tach_Luat_choi_VI.pdf?v=4" target="_blank" rel="noopener" data-i="gdBtn">Tải luật chơi PDF</a><a class="btn line" id="gdPdf2" href="assets/docs/Bau_Cua_Tak_Rules_EN.pdf?v=4" target="_blank" rel="noopener" data-i="gdBtn2">English rules (PDF)</a></div>
     </div>
-    <a class="gdcover" id="gdCover" href="assets/docs/Bau_Cua_Tach_Luat_choi_VI.pdf" target="_blank" rel="noopener"><img id="gdImg" src="assets/bct/rules_cover_vi.webp" alt="Luật chơi PDF" width="620" height="877" loading="lazy"></a>
+    <a class="gdcover" id="gdCover" href="assets/docs/Bau_Cua_Tach_Luat_choi_VI.pdf?v=4" target="_blank" rel="noopener"><img id="gdImg" src="assets/bct/rules_cover_vi.webp?v=4" alt="Luật chơi PDF" width="620" height="877" loading="lazy"></a>
   </div>
 </section>
 
@@ -153,6 +154,6 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="mbox" id="mbox"></div></div>
 <script src="config.js?v=20261209a"></script>
 <script src="js/qrcode.js"></script>
-<script src="js/app.js?v=20261209b"></script>
+<script src="js/app.js?v=20261209c"></script>
 </body>
 </html>

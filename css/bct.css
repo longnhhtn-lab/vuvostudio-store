@@ -86,3 +86,4 @@ html.bct .bhero .hero-in{padding-top:8px}
 html.bct .grid.six{grid-template-columns:repeat(3,minmax(0,1fr));max-width:960px;margin-inline:auto}
 @media(max-width:600px){html.bct .grid.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html.bct .bhero .hero-bg{overflow:hidden}html.bct .bhero .hero-bg img{margin-bottom:-5%}
+html.bct .ex{background:#fff8e8;border-left:6px solid #e5493a;border-radius:12px;padding:12px 16px;max-width:none}

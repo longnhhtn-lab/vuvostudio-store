@@ -1,47 +1,216 @@
 {
-"vi": {
- "story_h": "Câu chuyện",
- "story": [
-  "Sáng mùng Một Tết, cả làng kéo nhau ra sân đình. Chiếc bát úp trên đĩa, ba hột xúc xắc lăn lóc cóc bên trong: trò bầu cua quen thuộc lại bắt đầu.",
-  "Nhưng năm nay, sáu con vật trên mặt xúc xắc không chịu nằm yên. Bầu lăn tròn, Cua bò ngang, Tôm búng càng, Cá quẫy đuôi, Gà vỗ cánh, Nai vểnh gạc: tất cả nhảy xuống ao làng, thi xem ai về tới cửa Đình trước.",
-  "Dân làng không đặt tiền. Mỗi người bí mật chọn vài con để cổ vũ và góp thóc làm phần thưởng. Hễ xúc xắc ra đôi, ai đập Mõ nhanh nhất được thêm một hạt thóc may mắn.",
-  "Ba chặng đua, một sân đình và tiếng \"tách!\" vang khắp xóm. Ai đoán giỏi, tay nhanh và khéo đẩy con mình cổ vũ lên trước, người đó gánh thóc về nhà."
- ],
- "goal": "Cổ vũ đúng con vật về Đình sớm và đập Mõ thật nhanh. Sau <b>3 chặng</b>, ai nhiều <b>thóc</b> nhất thắng.",
- "meta": ["2–6 người", "Từ 10 tuổi", "15–20 phút"],
- "box": [["6","Tượng clicker phím cơ: Bầu, Cua, Tôm, Cá, Gà, Nai"],["1","Mõ clicker đập tay giữa bàn"],["1","Đình in 3D làm vạch đích"],["2","Mảnh bàn đua 6 làn ghép khớp đuôi én"],["1","Bát + đĩa + 3 xúc xắc hình con vật (+1 dự phòng)"],["38","Thẻ: 12 Cổ vũ, 8 Sự kiện, 12 Mẹo, 6 Tra cứu"],["56","Hạt thóc vàng"],["1","Hộp in 3D có khay chia ngăn + tờ luật VI/EN"]],
- "setup": ["Ghép 2 mảnh bàn đua. Đặt 6 tượng ở cột xuất phát (đúng làn có hình con vật), Đình ở cuối bàn.","Đặt Mõ ở giữa bàn, ai cũng với tới. Mỗi người nhận 3 thóc, phần còn lại để làm kho.","Chia thẻ Cổ vũ úp: 2 lá mỗi người (4–6 người) hoặc 3 lá (2–3 người). Mỗi người rút 1 thẻ Mẹo. Trộn thẻ Sự kiện úp thành chồng."],
- "turn_h": "Một lượt",
- "turn": [["Lắc bát","Người tới lượt lắc bát. Mọi người để tay lên mép bàn rồi mới mở bát."],["Thấy đôi? Đập Mõ!","Có 2 viên giống nhau: ai làm Mõ kêu \"tách\" trước được +1 thóc. Đập khi không có đôi: −1 thóc. Ba viên giống nhau: rút 1 thẻ Sự kiện và làm theo."],["Chọn 2 xúc xắc","Người lắc chọn 2 trong 3 viên: mỗi viên đưa con vật đó tiến 1 ô."],["Tách 1 lần","Bấm \"tách\" một tượng: con vật có trên xúc xắc tiến thêm 1 ô, HOẶC kéo một con bất kỳ lùi 1 ô."]],
- "end_h": "Về Đình và tính thóc",
- "end": ["Con đầu tiên chạm cột Đình: chặng kết thúc ngay. Mọi người lật thẻ Cổ vũ.","Mỗi lá Cổ vũ: con đó về hạng 1 +5 thóc, hạng 2 +3, hạng 3 +1, bét −2. Đứng ngang nhau thì cùng nhận hạng cao hơn.","Chơi 3 chặng (chia lại thẻ Cổ vũ mỗi chặng). Nhiều thóc nhất thắng, hoà thì cùng thắng."],
- "cards_h": "Thẻ Sự kiện và Mẹo",
- "cards": ["<b>Sự kiện</b> (rút khi ra 3 viên giống nhau): Nước lên, Gà gáy sáng, Gió lớn, Mưa rào, Chợ phiên, Thả diều, Hội đình, Trăng rằm.","<b>Mẹo</b> (mỗi người giữ 1 lá, dùng trong lượt mình; Khiên chặn dùng ngay khi bị nhắm): Lắc lại, Đi cả 3, Đổi thẻ, Khiên chặn, Xem trộm, Mõ vàng. Dùng xong, rút lá mới ở chặng sau."],
- "click_h": "Bấm \"tách\" và đập Mõ",
- "click": ["Mỗi tượng có phím cơ thật trong đế: ấn xuống là nghe \"tách\".","Chỉ đập lên nắp Mõ bằng lòng bàn tay, không đập lên tượng hay xúc xắc.","Mõ có chân cao su: đặt trên mặt bàn phẳng ở giữa mọi người."],
- "faq_h": "Hỏi nhanh",
- "faq": [["Hai người đập Mõ cùng lúc?","Người có tay nằm dưới (chạm nắp trước) thắng. Không phân được thì không ai nhận thóc."],["Con vật lùi khỏi ô xuất phát được không?","Không. Ở ô xuất phát thì không lùi nữa."],["Có phải chọn 2 xúc xắc khác nhau không?","Không. Ra đôi Cua thì có thể cho Cua tiến 2 ô."],["Hết thóc thì sao?","Bạn vẫn chơi bình thường, thóc có thể về 0 nhưng không âm."],["Có phải trò cờ bạc không?","Không. Bầu Cua Tách! dùng thóc đồ chơi, không đặt tiền: đây là trò đua và phản xạ cho cả nhà."]]
-},
-"en": {
- "story_h": "The story",
- "story": [
-  "On the first morning of Tết, the whole village gathers in the temple yard. A bowl is turned over on a plate and three dice rattle inside: the old Bầu Cua game is about to begin.",
-  "But this year the six animals on the dice will not sit still. Gourd rolls, Crab scuttles, Shrimp flicks, Fish swishes, Rooster flaps and Deer lifts its antlers: they all leap into the village pond and race to the temple gate.",
-  "Nobody bets money. Each villager secretly cheers for a few animals and puts up rice as the prize. Whenever the dice show a pair, the fastest hand to slap the Mõ earns a lucky grain of rice.",
-  "Three races, one temple yard, and a \"tak!\" that rings across the village. Guess well, react fast, push your favourites forward, and carry the rice home."
- ],
- "goal": "Cheer for the animals that reach the Đình first and slap the Mõ fast. After <b>3 races</b>, the most <b>rice</b> wins.",
- "meta": ["2–6 players", "Ages 10+", "15–20 min"],
- "box": [["6","Clicky key-switch figures: Gourd, Crab, Shrimp, Fish, Rooster, Deer"],["1","Slap Mõ clicker for the middle of the table"],["1","3D-printed Đình (temple) finish"],["2","Race board halves, 6 lanes, dovetail joint"],["1","Bowl + plate + 3 animal dice (+1 spare)"],["38","Cards: 12 Cheer, 8 Event, 12 Trick, 6 Reference"],["56","Yellow rice tokens"],["1","3D-printed box with insert tray + VI/EN rules"]],
- "setup": ["Join the 2 board halves. Put the 6 figures on the start column (each in the lane with its icon), the Đình at the end.","Put the Mõ in the middle within everyone's reach. Each player takes 3 rice; the rest is the bank.","Deal Cheer cards face down: 2 each (4–6 players) or 3 (2–3 players). Each player draws 1 Trick. Shuffle the Events face down."],
- "turn_h": "A turn",
- "turn": [["Shake the bowl","The active player shakes the bowl. Everyone puts their hands on the table edge, then the bowl is lifted."],["A pair? Slap the Mõ!","Two matching dice: the first to make the Mõ click gets +1 rice. Slap with no pair: −1 rice. Three of a kind: draw an Event card and do it."],["Pick 2 dice","The roller picks 2 of the 3 dice: each moves its animal forward 1 square."],["One Tak","Click one figure: an animal on the dice moves +1 more, OR push any animal back 1."]],
- "end_h": "Finish and score",
- "end": ["The first animal to touch the Đình column ends the race at once. Everyone reveals their Cheer cards.","Each Cheer card: its animal 1st +5 rice, 2nd +3, 3rd +1, last −2. Tied animals share the better rank.","Play 3 races (deal new Cheer cards each race). Most rice wins; ties share the win."],
- "cards_h": "Event and Trick cards",
- "cards": ["<b>Events</b> (drawn on three of a kind): Flood tide, Dawn call, Strong wind, Sudden rain, Market day, Kite flying, Village festival, Full moon.","<b>Tricks</b> (keep 1, play on your turn; Shield is played the moment you are targeted): Re-roll, All three, Swap, Shield, Peek, Golden Mõ. Draw a new one next race."],
- "click_h": "Clicks and the Mõ",
- "click": ["Every figure hides a real mechanical key switch: press it and it clicks.","Slap only the top of the Mõ with an open palm, never the figures or the dice.","The Mõ has rubber feet: keep it on a flat table between all players."],
- "faq_h": "FAQ",
- "faq": [["Two people slap at the same time?","The hand underneath (first on the cap) wins. If you can't tell, nobody gets rice."],["Can an animal be pushed behind the start?","No. On the start column it cannot move back."],["Must the 2 dice be different?","No. A pair of Crabs can move the Crab 2 squares."],["Out of rice?","Keep playing; rice can go down to 0 but not below."],["Is this gambling?","No. Bầu Cua Tách! uses toy rice and no money: it is a family racing and reflex game."]]
-}}
+ "vi": {
+  "story_h": "Câu chuyện",
+  "story": [
+   "Sáng mùng Một Tết, cả làng kéo nhau ra sân đình. Chiếc bát úp trên đĩa, ba hột xúc xắc lăn lóc cóc bên trong: trò bầu cua quen thuộc lại bắt đầu.",
+   "Nhưng năm nay, sáu con vật trên mặt xúc xắc không chịu nằm yên. Bầu lăn tròn, Cua bò ngang, Tôm búng càng, Cá quẫy đuôi, Gà vỗ cánh, Nai vểnh gạc: tất cả nhảy xuống ao làng, thi xem ai về tới cửa Đình trước.",
+   "Dân làng không đặt tiền. Mỗi người bốc thăm một con vật bí mật để cổ vũ. Hễ xúc xắc ra đôi, ai đập Mõ nhanh nhất được thêm một hạt thóc may mắn.",
+   "Ba chặng đua ngắn, một sân đình và tiếng \"tách!\" vang khắp xóm. Ai tay nhanh, khéo giấu con mình cổ vũ và đẩy nó lên đúng lúc, người đó gánh thóc về nhà."
+  ],
+  "goal": "Cổ vũ con vật bí mật của bạn về Đình thật sớm và đập Mõ thật nhanh. Sau <b>3 chặng</b>, ai nhiều <b>thóc</b> nhất thắng.",
+  "meta": [
+   "2–6 người",
+   "Từ 8 tuổi",
+   "10–15 phút"
+  ],
+  "box": [
+   [
+    "6",
+    "Tượng clicker phím cơ: Bầu, Cua, Tôm, Cá, Gà, Nai"
+   ],
+   [
+    "1",
+    "Mõ clicker đập tay giữa bàn"
+   ],
+   [
+    "1",
+    "Đình in 3D làm vạch đích"
+   ],
+   [
+    "2",
+    "Mảnh bàn đua 6 làn ghép khớp đuôi én"
+   ],
+   [
+    "1",
+    "Bát + đĩa + 3 xúc xắc hình con vật (+1 dự phòng)"
+   ],
+   [
+    "18",
+    "Thẻ: 12 Cổ vũ (2 lá mỗi con) + 6 Tra cứu"
+   ],
+   [
+    "56",
+    "Hạt thóc vàng"
+   ],
+   [
+    "1",
+    "Hộp in 3D có khay chia ngăn + tờ luật VI/EN"
+   ]
+  ],
+  "setup": [
+   "Ghép 2 mảnh bàn. Đặt 6 tượng ở cột xuất phát, Đình ở cuối bàn, Mõ ở giữa bàn. Thóc để thành kho chung.",
+   "Trộn thẻ Cổ vũ, chia úp cho mỗi người <b>1 lá</b> (chơi 2–3 người: <b>2 lá</b>). Xem lén, đừng cho ai biết!"
+  ],
+  "turn_h": "Một lượt: 3 bước",
+  "turn": [
+   [
+    "Lắc bát",
+    "Mọi người để tay lên mép bàn. Người tới lượt lắc rồi mở bát."
+   ],
+   [
+    "Ra đôi? Đập Mõ!",
+    "Ai đập Mõ kêu \"tách\" trước được <b>+1 thóc</b>. Ra 3 viên giống nhau: hô <b>\"Đổi thẻ!\"</b>, ai cũng chuyền thẻ Cổ vũ cho người bên trái."
+   ],
+   [
+    "Đi và Tách!",
+    "Mỗi viên xúc xắc đưa con vật đó tiến 1 ô. Rồi người lắc bấm \"tách\" <b>1 tượng bất kỳ</b>: con đó tiến thêm 1 ô."
+   ]
+  ],
+  "end_h": "Về Đình",
+  "end": [
+   "Con đầu tiên chạm Đình: chặng kết thúc. Mọi người lật thẻ Cổ vũ.",
+   "Con về <b>nhất +3 thóc</b>, <b>nhì +2</b>, <b>ba +1</b> cho người giữ thẻ. Đứng ngang nhau thì cùng nhận phần cao hơn.",
+   "Thu thẻ, chia lại, xếp tượng về xuất phát. Người ít thóc nhất lắc trước. Sau 3 chặng, nhiều thóc nhất thắng."
+  ],
+  "cards_h": "Mẹo nhỏ để chơi vui hơn",
+  "cards": [
+   "<b>Giấu bài:</b> bấm \"tách\" cho con khác để đánh lừa cả bàn, miễn sao con của bạn vẫn về trước.",
+   "<b>Đập nhầm</b> khi không có đôi thì trả 1 thóc về kho (nếu có).",
+   "<b>Chơi nhanh:</b> chỉ đua 1 chặng, hợp khi chờ món hay giờ ra chơi."
+  ],
+  "click_h": "Bấm \"tách\" và đập Mõ",
+  "click": [
+   "Mỗi tượng có phím cơ thật trong đế: ấn xuống là nghe \"tách\".",
+   "Chỉ đập lên nắp Mõ bằng lòng bàn tay, không đập lên tượng hay xúc xắc.",
+   "Mõ có chân cao su: đặt trên mặt bàn phẳng ở giữa mọi người."
+  ],
+  "faq_h": "Hỏi nhanh",
+  "faq": [
+   [
+    "Hai người đập Mõ cùng lúc?",
+    "Tay ai nằm dưới (chạm nắp trước) thì thắng. Không phân được thì không ai nhận thóc."
+   ],
+   [
+    "Ra đôi thì con đó đi mấy ô?",
+    "Mỗi viên một ô: đôi Cua thì Cua tiến 2 ô, ba viên Cua thì tiến 3 ô."
+   ],
+   [
+    "Bé 8 tuổi chơi với người lớn có thua thiệt không?",
+    "Mỗi lượt chỉ có 1 lựa chọn, xúc xắc và tay nhanh quyết định phần lớn. Người lớn có lợi khi giấu bài, còn trẻ con thường đập Mõ nhanh hơn."
+   ],
+   [
+    "Có phải trò cờ bạc không?",
+    "Không. Bầu Cua Tách! dùng thóc đồ chơi, không đặt tiền: đây là trò đua và phản xạ cho cả nhà."
+   ]
+  ],
+  "ex_h": "Ví dụ một lượt",
+  "example": "Lan lắc ra <b>Cua · Cua · Gà</b>. Có đôi! Minh đập Mõ trước: <b>+1 thóc</b>. Cua tiến 2 ô, Gà tiến 1 ô. Lan bấm \"tách\" con <b>Tôm</b> (con bí mật của Lan) tiến thêm 1 ô. Tới lượt Minh."
+ },
+ "en": {
+  "story_h": "The story",
+  "story": [
+   "On the first morning of Tết, the whole village gathers in the temple yard. A bowl is turned over on a plate and three dice rattle inside: the old Bầu Cua game is about to begin.",
+   "But this year the six animals on the dice will not sit still. Gourd rolls, Crab scuttles, Shrimp flicks, Fish swishes, Rooster flaps and Deer lifts its antlers: they all leap into the village pond and race to the temple gate.",
+   "No money changes hands. Each villager secretly draws one animal to cheer for. Whenever the dice show a pair, the fastest hand on the Mõ wins a lucky grain of rice.",
+   "Three quick races, one temple yard and a \"tak!\" echoing through the village. Quick hands, a good poker face and a well-timed push win the most rice."
+  ],
+  "goal": "Get your secret animal to the Đình first and be fastest on the Mõ. After <b>3 races</b>, most <b>rice</b> wins.",
+  "meta": [
+   "2–6 players",
+   "Ages 8+",
+   "10–15 min"
+  ],
+  "box": [
+   [
+    "6",
+    "Clicky key-switch figures: Gourd, Crab, Shrimp, Fish, Rooster, Deer"
+   ],
+   [
+    "1",
+    "Slap Mõ clicker for the middle of the table"
+   ],
+   [
+    "1",
+    "3D-printed Đình (temple) finish"
+   ],
+   [
+    "2",
+    "Race board halves, 6 lanes, dovetail joint"
+   ],
+   [
+    "1",
+    "Bowl + plate + 3 animal dice (+1 spare)"
+   ],
+   [
+    "18",
+    "Cards: 12 Cheer (2 per animal) + 6 Reference"
+   ],
+   [
+    "56",
+    "Yellow rice tokens"
+   ],
+   [
+    "1",
+    "3D-printed box with insert tray + VI/EN rules"
+   ]
+  ],
+  "setup": [
+   "Join the 2 board halves. Put the 6 figures on the start column, the Đình at the far end and the Mõ in the middle. Rice is a shared pile.",
+   "Shuffle the Cheer cards and deal <b>1</b> face down to each player (<b>2</b> each with 2–3 players). Peek, but keep it secret!"
+  ],
+  "turn_h": "A turn: 3 steps",
+  "turn": [
+   [
+    "Shake",
+    "Everyone puts their hands on the table edge. The active player shakes and lifts the bowl."
+   ],
+   [
+    "A pair? Slap the Mõ!",
+    "First to make the Mõ click gets <b>+1 rice</b>. Three of a kind: shout <b>\"Swap!\"</b> and everyone passes their Cheer card to the left."
+   ],
+   [
+    "Move and Tak!",
+    "Each die moves its animal 1 space. Then the shaker clicks <b>any one figure</b>: it moves 1 more."
+   ]
+  ],
+  "end_h": "Reaching the Đình",
+  "end": [
+   "The first animal to touch the Đình ends the race. Everyone reveals their Cheer cards.",
+   "The animal in <b>1st gives +3 rice</b>, <b>2nd +2</b>, <b>3rd +1</b> to whoever holds its card. Tied animals all score the higher place.",
+   "Collect and deal the cards again, reset the figures. The player with the least rice shakes first. After 3 races, most rice wins."
+  ],
+  "cards_h": "Tips for more fun",
+  "cards": [
+   "<b>Bluff:</b> click a different animal to fool the table, as long as yours still gets there first.",
+   "<b>Slap with no pair:</b> return 1 rice to the pile (if you have any).",
+   "<b>Quick game:</b> play a single race, perfect while waiting for food or at break time."
+  ],
+  "click_h": "Clicks and the Mõ",
+  "click": [
+   "Every figure hides a real mechanical key switch: press it and it clicks.",
+   "Slap only the top of the Mõ with an open palm, never the figures or the dice.",
+   "The Mõ has rubber feet: keep it on a flat table between all players."
+  ],
+  "faq_h": "FAQ",
+  "faq": [
+   [
+    "Two hands hit the Mõ together?",
+    "The lower hand (touching the lid first) wins. If you can't tell, nobody gets the rice."
+   ],
+   [
+    "How far does a pair move?",
+    "One space per die: a pair of Crabs moves the Crab 2, three Crabs move it 3."
+   ],
+   [
+    "Can an 8-year-old play with adults?",
+    "Each turn has one simple choice; the dice and quick hands do most of the work. Adults bluff better, kids usually slap faster."
+   ],
+   [
+    "Is it gambling?",
+    "No. Bau Cua Tak! uses toy rice and no money: it is a family race and reflex game."
+   ]
+  ],
+  "ex_h": "An example turn",
+  "example": "Lan rolls <b>Crab · Crab · Rooster</b>. A pair! Minh slaps the Mõ first: <b>+1 rice</b>. The Crab moves 2, the Rooster moves 1. Lan clicks the <b>Shrimp</b> (her secret animal) 1 more. Now it is Minh's turn."
+ }
+}
