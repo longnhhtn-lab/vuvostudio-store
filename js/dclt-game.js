@@ -11,10 +11,10 @@ const IMG = (n, c = 'ei') => `<img class="${c}" src="${EL}${n}.webp" alt="">`;
 const ICON = { base: '🏰', hosp: '⛺', air: '✈️', mine: IMG('coin', 'ic2'), TT: '📦', NV: IMG('medal', 'ic2') };
 
 const T = {
-  vi: { back: '‹ Đại Chiến Lãnh Thổ', h: 'Chơi thử', intro: 'Bạn chỉ huy 1 phe, đấu với 1–3 tướng máy theo luật Lính mới. Mua đất, cắm cờ, xây doanh trại, bấm tướng “TÁCH!” để chiếm đất. Hết vòng cuối, nhiều SAO nhất thắng!',
-    pick: 'Chọn phe của bạn', bots: 'Số tướng máy', lvl: 'Độ khó', easy: 'Lính mới (dễ)', hard: 'Tướng giỏi (khó)', len: 'Độ dài', short: 'Ván nhanh · 8 vòng', full: 'Đủ luật · 12 vòng', start: 'VÀO TRẬN!',
+  vi: { back: '‹ Đại Chiến Lãnh Thổ', h: 'Chơi thử', intro: 'Người chơi chỉ huy 1 phe, đấu với 1–3 tướng máy theo luật Lính mới. Mua đất, cắm cờ, xây doanh trại, bấm tướng “TÁCH!” để chiếm đất. Hết vòng cuối, nhiều SAO nhất thắng!',
+    pick: 'Người chơi chọn phe', bots: 'Số tướng máy', lvl: 'Độ khó', easy: 'Lính mới (dễ)', hard: 'Tướng giỏi (khó)', len: 'Độ dài', short: 'Ván nhanh · 8 vòng', full: 'Đủ luật · 12 vòng', start: 'VÀO TRẬN!',
     credit: 'Thiết kế và sản xuất bởi VuVo Studio', buy: 'Mua bộ hộp 350.000đ',
-    how: ['<b>Đổ xúc xắc</b> (phím Space) và đi. Hoặc dùng <b>máy bay</b>: chọn đi 1–9 ô.', '<b>Đất trống:</b> mua và cắm cờ. Đất đầu tiên có thêm <b>xe tăng</b> giữ đất (+2 phòng thủ).', '<b>Đất đối thủ:</b> trả phí, hoặc trả 3 xu, bấm <b>TÁCH!</b> để thách đấu. <b>Pháo</b> +2 cho bạn; xe tăng +2 và mỗi doanh trại +1 cho chủ đất.', 'Qua <b>CĂN CỨ</b>: +15 xu, dựng lại vũ khí, xây doanh trại. <b>MỎ VÀNG</b> +10 xu. <b>SÂN BAY</b> dựng lại máy bay.', '<b>SAO</b> = sao đất + 1/doanh trại + 2/huy chương + 1 cho mỗi 20 xu.'],
+    how: ['<b>Đổ xúc xắc</b> (phím Space) và đi. Hoặc dùng <b>máy bay</b>: chọn đi 1–9 ô.', '<b>Đất trống:</b> mua và cắm cờ. Đất đầu tiên có thêm <b>xe tăng</b> giữ đất (+2 phòng thủ).', '<b>Đất đối thủ:</b> trả phí, hoặc trả 3 xu, bấm <b>TÁCH!</b> để thách đấu. <b>Pháo</b> +2 cho người thách đấu; xe tăng +2 và mỗi doanh trại +1 cho chủ đất.', 'Qua <b>CĂN CỨ</b>: +15 xu, dựng lại vũ khí, xây doanh trại. <b>MỎ VÀNG</b> +10 xu. <b>SÂN BAY</b> dựng lại máy bay.', '<b>SAO</b> = sao đất + 1/doanh trại + 2/huy chương + 1 cho mỗi 20 xu.'],
     round: 'Vòng', of: '/', you: 'BẠN', coins: 'xu', stars: 'sao',
     yourTurn: 'Lượt của bạn! Đổ xúc xắc hay dùng máy bay?', roll: '🎲 Đổ xúc xắc', plane: '✈ Máy bay', planeAsk: 'Máy bay cất cánh! Chọn số ô muốn đi:', cancel: 'Thôi',
     buyQ: (n, p) => `<b>${n}</b> còn trống. Mua với giá <b>${p} xu</b>?`, buyB: p => `Mua · ${p} xu`, skip: 'Bỏ qua', noMoney: 'Không đủ xu để mua.', full8: 'Bạn đã cắm hết 8 cờ.',
@@ -32,7 +32,7 @@ const T = {
     end: 'HẾT TRẬN!', winYou: 'BẠN THẮNG! 🏆', winBot: a => `${a} thắng!`, again: 'Chơi lại', buyBox: 'Mua bộ hộp 350.000đ', see: 'Xem bộ game',
     sc: ['Phe', 'Đất', 'Trại', 'Huy chương', 'Xu', 'SAO'], tip: 'Mẹo', freeBuild: 'Chọn đất để xây doanh trại miễn phí',
     relief: 'Cứu trợ: phe ít cờ nhất nhận 10 xu.', wind: 'Gió thuận! Đi tiếp 2 ô.', ready: 'Pháo và máy bay đã sẵn sàng!',
-    first: 'Mẹo: đất đầu tiên có xe tăng giữ, nên mua đất 2–3 sao nếu đủ xu.', sqInfo: (n, p, t, s, b) => `<b>${n}</b> · giá ${p} · xây ${b} · phí ${t} (+2/trại) · ${s}★`,
+    first: 'Mẹo: đất đầu tiên của người chơi có xe tăng giữ, nên mua đất 2–3 sao nếu đủ xu.', sqInfo: (n, p, t, s, b) => `<b>${n}</b> · giá ${p} · xây ${b} · phí ${t} (+2/trại) · ${s}★`,
     nobody: 'chưa ai', owner: 'chủ', order: 'Thứ tự đi', bank: 'ngân hàng' },
   en: { back: '‹ Pixel Territory Wars', h: 'Play online', intro: 'Command one army against 1–3 computer generals on Recruit rules. Buy land, plant flags, build barracks and press your general, “CLICK!”, to capture land. After the last round, the most STARS wins!',
     pick: 'Pick your army', bots: 'Computer generals', lvl: 'Difficulty', easy: 'Recruit (easy)', hard: 'Veteran (hard)', len: 'Length', short: 'Quick game · 8 rounds', full: 'Full rules · 12 rounds', start: 'TO BATTLE!',
