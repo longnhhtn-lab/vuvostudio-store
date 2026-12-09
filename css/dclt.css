@@ -1,0 +1,118 @@
+/* Đại Chiến Lãnh Thổ — pixel arcade: island sea blue, army red/blue/yellow/green, chunky pixel shadows. Font: Be Vietnam Pro 800–900. */
+html.dclt{--bg:#e9f4ff;--bg2:#cfe6ff;--pit:#fff;--ink:#14213d;--mute:#4a5878;--gold:#ffc81e;--gold2:#e0a400;--jade:#1f9d55;--red:#e2372b;--line:rgba(20,33,61,.18);color-scheme:light}
+html.dclt body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif}
+html.dclt h2{font-weight:900;letter-spacing:-.01em;color:var(--ink);text-shadow:3px 3px 0 var(--gold)}
+html.dclt h3{font-weight:800}
+html.dclt .nav{background:rgba(233,244,255,.94);border-bottom:3px solid var(--ink)}
+html.dclt .brand img{filter:invert(1) brightness(.2)}
+html.dclt .links a{color:var(--ink)}
+html.dclt .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+html.dclt .cartbtn{background:var(--red);color:#fff}
+html.dclt .btn{border-radius:6px;font-weight:800}
+html.dclt .btn.gold{background:var(--gold);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+html.dclt .btn.gold:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+html.dclt .btn.line{border:3px solid var(--ink);color:var(--ink);background:#fff}
+html.dclt .btn.ghost{background:#fff;border:3px solid var(--ink);color:var(--ink)}
+html.dclt .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* hero */
+html.dclt .dhero{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;max-width:1320px;margin:0 auto;padding:28px 20px 12px;background:none}
+html.dclt .dhero .hero-in{padding:0;text-align:left}
+html.dclt .dhero h1{margin:6px 0 4px}
+html.dclt .dhero .title{width:min(600px,100%);filter:drop-shadow(0 6px 0 rgba(20,33,61,.15))}
+html.dclt .heroimg img{width:100%;border:4px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--ink);background:#fff}
+html.dclt .tag2{margin:6px 0;font-weight:900;font-size:clamp(17px,2.1vw,24px);color:var(--red);letter-spacing:.02em}
+html.dclt .tag2 small{display:block;font-weight:700;font-size:.66em;color:var(--mute);letter-spacing:0}
+html.dclt .folk{color:var(--ink);text-shadow:none;font-weight:500;max-width:56ch}
+html.dclt .meta{justify-content:flex-start}
+html.dclt .meta li{background:#fff;border:2px solid var(--ink);color:var(--ink);font-weight:800;border-radius:6px}
+html.dclt .cta{justify-content:flex-start}
+html.dclt .promo.big{background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:900px){html.dclt .dhero{grid-template-columns:1fr}html.dclt .heroimg{order:-1}html.dclt .heroimg img{max-height:300px;object-fit:contain}}
+
+html.dclt .story{background:#fff}
+html.dclt .prose p{color:var(--ink)}
+html.dclt .prose b,html.dclt .steps b,html.dclt .play .lead b,html.dclt ul.plain b{color:var(--red)}
+html.dclt .video video{border:4px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink)}
+
+/* armies */
+html.dclt .armies{background:linear-gradient(180deg,#bfe0ff,#e9f4ff)}
+html.dclt .agrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+html.dclt .army{background:#fff;border:3px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);padding:12px;text-align:center;border-top-width:14px}
+html.dclt .army.do{border-top-color:#e2372b}html.dclt .army.xd{border-top-color:#2a6fdb}html.dclt .army.va{border-top-color:#ffc81e}html.dclt .army.xl{border-top-color:#1f9d55}
+html.dclt .army .gen{width:72%;margin:0 auto;aspect-ratio:3/4;object-fit:contain}
+html.dclt .army h3{margin:6px 0 0;font-weight:900;font-size:20px}
+html.dclt .army small{color:var(--mute);font-weight:700}
+html.dclt .wps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+html.dclt .wps img{aspect-ratio:4/3;object-fit:contain;background:#eef6ff;border-radius:6px}
+html.dclt .wlist{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html.dclt .wlist li{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:10px;padding:8px 12px}
+html.dclt .wlist img{grid-row:span 2;width:96px;aspect-ratio:4/3;object-fit:contain}
+html.dclt .wlist b{font-weight:900;font-size:18px;align-self:end}
+html.dclt .wlist span{color:var(--mute);font-size:15px;align-self:start}
+@media(max-width:900px){html.dclt .agrid{grid-template-columns:repeat(2,minmax(0,1fr))}html.dclt .wlist{grid-template-columns:1fr}}
+
+/* play */
+html.dclt .play{background:#fff}
+html.dclt .two.top{align-items:start}
+html.dclt .mini{font-weight:900;color:var(--red);margin:18px 0 10px;font-size:20px}
+html.dclt ul.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
+html.dclt .steps li{background:#eef6ff;border:2px solid var(--ink);border-radius:8px}
+html.dclt .steps li::before{background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:4px}
+html.dclt .steps p{color:var(--mute)}
+html.dclt .steps.small li{padding:10px 14px 10px 56px}
+html.dclt .modes{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html.dclt .modes li{border:3px solid var(--ink);border-radius:10px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink)}
+html.dclt .modes .m0{background:#e5f7ec}html.dclt .modes .m1{background:#ffe7e4}html.dclt .modes .m2{background:#fff6d6}
+html.dclt .modes b{font-weight:900;font-size:17px}
+html.dclt .modes p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:900px){html.dclt .modes{grid-template-columns:1fr}}
+html.dclt .click{background:var(--ink);color:#fff;border:0;border-radius:12px}
+html.dclt .click ul{color:#e8efff}
+html.dclt .click h3{color:var(--gold);font-weight:900}
+html.dclt .click b{color:var(--gold)}
+
+html.dclt .tut{background:var(--ink);color:#fff}
+html.dclt .tut h2{color:#fff;text-shadow:3px 3px 0 var(--red)}
+html.dclt .tut .lead{color:#cfdcff}
+html.dclt .tut .video video{border-color:var(--gold);box-shadow:6px 6px 0 var(--gold)}
+
+html.dclt .boardb{background:#e9f4ff}
+html.dclt .boardshot{display:block;margin-top:16px}
+html.dclt .boardshot img{width:100%;border:4px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--ink)}
+
+html.dclt .guide{background:#fff}
+html.dclt .gdcover img{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+html.dclt .boxs{background:#cfe6ff}
+html.dclt .gal{background:#fff;border:3px solid var(--ink);border-radius:10px}
+html.dclt .slides img{aspect-ratio:7/5;object-fit:contain;background:#fff}
+html.dclt .inbox li{color:var(--ink)}
+html.dclt .inbox b{color:var(--red)}
+html.dclt .buy{background:#fff;border:3px solid var(--ink);border-radius:10px}
+html.dclt .price{color:var(--ink);font-weight:900}
+html.dclt .ship{color:var(--jade)}
+html.dclt .mat{border-color:var(--ink);color:var(--ink)}
+html.dclt .mat:empty{display:none}
+html.dclt .buy .promo{background:var(--red);color:#fff}
+html.dclt .how{background:#fff}
+html.dclt .hsteps li::before{color:var(--red)}
+html.dclt .hsteps li{background:#eef6ff;border:3px solid var(--ink)}
+html.dclt .wbuy{background:#e9f4ff}
+html.dclt .wbuy .bcard{background:#fff;border:3px solid var(--ink)}
+html.dclt .wbuy .bcard h3{color:var(--red)}
+html.dclt .wbuy .bcard .big{color:var(--ink)}
+html.dclt .faq{background:#fff}
+html.dclt details p{color:var(--mute)}
+html.dclt summary::after{color:var(--red)}
+html.dclt .next{background:#eef6ff;border:3px solid var(--ink)}
+html.dclt .other{display:grid;gap:6px;text-decoration:none;color:var(--ink);margin-bottom:14px}
+html.dclt .other img{border-radius:8px}
+html.dclt .foot{background:var(--ink)}
+html.dclt .foot p{color:#cfdcff}
+html.dclt .drawer,html.dclt .mbox{background:#fff;color:var(--ink)}
+html.dclt .mbox .x{background:#fff}
+html.dclt .it img{background:#eef6ff}
+html.dclt .form input,html.dclt .form textarea{background:#fff;color:var(--ink)}
+html.dclt .kv div,html.dclt .sum{background:#eef6ff}
+html.dclt .toast{background:var(--ink);color:#fff}
+html.dclt .x{color:var(--ink)}

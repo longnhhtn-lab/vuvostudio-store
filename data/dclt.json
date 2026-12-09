@@ -1,0 +1,336 @@
+{
+  "vi": {
+    "meta": [
+      "2–4 người",
+      "Từ 7 tuổi",
+      "30–75 phút",
+      "4 tướng clicker",
+      "12 vũ khí pixel",
+      "Bàn chơi A3"
+    ],
+    "story_h": "Bốn phe đổ bộ Quần đảo Pixel",
+    "story": [
+      "Bốn đạo quân pixel cùng đổ bộ lên Quần đảo Pixel: <b>Hỏa Long</b> (đỏ), <b>Sóng Bạc</b> (xanh dương), <b>Sấm Sét</b> (vàng) và <b>Rừng Xanh</b> (xanh lá).",
+      "Mỗi vị tướng mang theo 3 vũ khí: <b>xe tăng</b> giữ đất, <b>máy bay</b> chọn đường đi, <b>pháo</b> trợ chiến khi thách đấu. Mua đất, cắm cờ, xây doanh trại, rồi cầm tướng lên bấm <b>“TÁCH!”</b> để giành đất của đối thủ.",
+      "Hết trận, phe nào nhiều <b>SAO</b> nhất sẽ thắng. Không ai bị loại giữa chừng: cả nhà chơi tới vòng cuối."
+    ],
+    "goal": "Đi quanh bàn bằng xúc xắc, <b>mua lãnh thổ</b>, xây <b>doanh trại</b> và <b>thách đấu</b> để chiếm đất. Sau 12 vòng (Lính mới) hoặc 16 vòng (Tướng), ai nhiều <b>SAO</b> nhất thắng.",
+    "setup": [
+      "Mở bàn chơi A3, đặt 2 hộp thẻ vào giữa bàn và ngôi sao đếm vòng ở ô 1.",
+      "Mỗi người chọn 1 phe: tướng, 3 vũ khí, 8 cờ, thẻ phe. Tướng đứng ở <b>CĂN CỨ</b>.",
+      "Máy bay và pháo đặt ở ô <b>SẴN SÀNG</b>. Xe tăng chờ lãnh thổ đầu tiên.",
+      "Nhận xu khởi đầu theo thứ tự đi: <b>63 · 62 · 61 · 60</b>. Chơi 2 người: mỗi người điều khiển 2 phe."
+    ],
+    "turn": [
+      [
+        "Đổ xúc xắc và đi",
+        "Đi đúng số ô. Hoặc dùng <b>máy bay</b> (báo trước khi đổ): chọn đi 1–9 ô."
+      ],
+      [
+        "Dừng ở lãnh thổ trống",
+        "Mua theo giá in trên ô và cắm cờ. Lãnh thổ đầu tiên: đặt luôn <b>xe tăng</b> giữ đất."
+      ],
+      [
+        "Dừng ở đất đối thủ",
+        "Trả phí, hoặc trả 3 xu để <b>THÁCH ĐẤU</b>: cầm tướng lên, bấm “TÁCH!”, hai bên cùng đổ xúc xắc."
+      ],
+      [
+        "Thắng là chiếm đất",
+        "Pháo +2 cho bên thách đấu. Xe tăng +2 và mỗi doanh trại +1 cho chủ đất. Lớn hơn thì đổi cờ!"
+      ]
+    ],
+    "end": [
+      "Mỗi lãnh thổ: số sao in trên ô (1–3 sao).",
+      "Mỗi doanh trại +1 sao · mỗi huy chương NHIỆM VỤ +2 sao · cứ 20 xu +1 sao.",
+      "Đi qua <b>CĂN CỨ</b>: nhận 15 xu, dựng lại vũ khí, xây thêm doanh trại."
+    ],
+    "click_h": "Tiếng “TÁCH!” là tiếng trống trận",
+    "click": [
+      "Mỗi vị tướng đứng trên đế giấu <b>phím cơ Cherry MX</b>: ấn xuống là nghe “tách”.",
+      "Thách đấu: cầm tướng lên bấm “TÁCH!”, chủ đất bấm lại để nhận trận.",
+      "Chế độ Tướng: người cầm trịch đấu giá bấm “tách – tách – tách”, hết 3 tiếng là chốt giá."
+    ],
+    "modes_h": "Hai chế độ, một hộp",
+    "modes": [
+      [
+        "LÍNH MỚI · 7+",
+        "12 vòng, 30–45 phút. Luật gọn: đi, mua, xây, thách đấu. Bé 7 tuổi đọc thẻ phe là chơi được."
+      ],
+      [
+        "TƯỚNG · 12+ và người lớn",
+        "16 vòng, 45–75 phút. Phí nhân đôi, cặp đất cùng màu, đấu giá, trao đổi, nhiệm vụ bí mật, phòng thủ kiên cường."
+      ],
+      [
+        "GIA ĐÌNH",
+        "Người lớn chơi cùng trẻ nhỏ theo luật Lính mới. Bé nhận thêm 10 xu và +1 mỗi lần thách đấu."
+      ]
+    ],
+    "armies_h": "4 phe, mỗi phe 1 tướng + 3 vũ khí",
+    "armies": [
+      [
+        "Hỏa Long",
+        "Đỏ"
+      ],
+      [
+        "Sóng Bạc",
+        "Xanh dương"
+      ],
+      [
+        "Sấm Sét",
+        "Vàng"
+      ],
+      [
+        "Rừng Xanh",
+        "Xanh lá"
+      ]
+    ],
+    "weapons": [
+      [
+        "Xe tăng",
+        "Giữ đất: chủ đất +2 khi bị thách đấu"
+      ],
+      [
+        "Máy bay",
+        "Chọn đi 1–9 ô thay vì đổ xúc xắc"
+      ],
+      [
+        "Pháo",
+        "Hô “Bắn pháo!”: +2 khi thách đấu"
+      ]
+    ],
+    "material": "Tướng, vũ khí, cờ, doanh trại in 3D FDM nhựa PLA 6 màu, mặt tướng in AMS nhiều màu. Bàn chơi in giấy bìa A3. Hộp kraft trắng dán sticker 6 mặt.",
+    "box": [
+      [
+        "1",
+        "Bàn chơi khổ A3: 28 ô, 16 lãnh thổ tranh pixel, bảng phí in sẵn"
+      ],
+      [
+        "4",
+        "Tướng pixel trên đế clicker phím cơ Cherry MX, bấm kêu “TÁCH!”"
+      ],
+      [
+        "12",
+        "Vũ khí pixel: mỗi phe 1 xe tăng, 1 máy bay, 1 pháo"
+      ],
+      [
+        "32",
+        "Cờ lãnh thổ in 3D (8 cờ mỗi phe)"
+      ],
+      [
+        "12",
+        "Doanh trại in 3D dùng chung"
+      ],
+      [
+        "32",
+        "Thẻ TIẾP TẾ và NHIỆM VỤ trong 2 hộp thẻ in 3D có khe rút"
+      ],
+      [
+        "4",
+        "Thẻ phe có ô SẴN SÀNG / ĐÃ DÙNG"
+      ],
+      [
+        "2",
+        "Xúc xắc · xu pixel · sao đếm vòng"
+      ],
+      [
+        "1",
+        "Sách luật song ngữ + tờ luật nhanh + tờ ghi điểm"
+      ]
+    ],
+    "launch": "Mở bán · 350.000đ/bộ · cọc 30% qua QR",
+    "faq_h": "Hỏi nhanh",
+    "faq": [
+      [
+        "Bé 7 tuổi chơi được không?",
+        "Được. Chế độ Lính mới chỉ có 4 việc: đi, mua, xây, thách đấu. Thẻ phe có hình để bé nhớ vũ khí. Hộp có chi tiết nhỏ, không dành cho trẻ dưới 3 tuổi."
+      ],
+      [
+        "Người lớn chơi có chán không?",
+        "Chế độ Tướng thêm đấu giá, trao đổi, phí nhân đôi và nhiệm vụ bí mật, đủ tính toán cho một buổi tối."
+      ],
+      [
+        "Mấy người chơi?",
+        "2–4 người. Chơi 2 người thì mỗi người điều khiển 2 phe, dùng chung ví xu."
+      ],
+      [
+        "Có phải cờ tỷ phú không?",
+        "Cũng đi vòng quanh bàn và mua đất, nhưng điểm chính là thách đấu chiếm đất bằng vũ khí. Không ai bị phá sản hay bị loại giữa chừng."
+      ],
+      [
+        "Có cá cược không?",
+        "Không. Xu chỉ là xu đồ chơi trong game. Các phe và quần đảo đều là hư cấu."
+      ],
+      [
+        "Cọc bao nhiêu?",
+        "Cọc 30% qua QR ngân hàng, phần còn lại trả khi nhận hàng (COD)."
+      ]
+    ]
+  },
+  "en": {
+    "meta": [
+      "2–4 players",
+      "Ages 7+",
+      "30–75 min",
+      "4 clicker generals",
+      "12 pixel weapons",
+      "A3 board"
+    ],
+    "story_h": "Four armies land on the Pixel Islands",
+    "story": [
+      "Four pixel armies land on the Pixel Islands together: the <b>Fire Dragons</b> (red), <b>Silver Waves</b> (blue), <b>Thunder Bolts</b> (yellow) and <b>Green Jungle</b> (green).",
+      "Every general brings 3 weapons: a <b>tank</b> to hold land, a <b>plane</b> to choose your move, a <b>cannon</b> to back up a challenge. Buy land, plant flags, build barracks, then pick up your general and press <b>“CLICK!”</b> to take land from a rival.",
+      "When the battle ends, the army with the most <b>STARS</b> wins. Nobody is knocked out: everyone plays to the last round."
+    ],
+    "goal": "Roll around the board, <b>buy territories</b>, build <b>barracks</b> and <b>challenge</b> to capture land. After 12 rounds (Recruit) or 16 rounds (General), the most <b>STARS</b> wins.",
+    "setup": [
+      "Open the A3 board, put the 2 card boxes in the middle and the round star on space 1.",
+      "Each player picks an army: general, 3 weapons, 8 flags, army card. Generals start on <b>HQ</b>.",
+      "Plane and cannon go on <b>READY</b>. The tank waits for your first territory.",
+      "Starting coins in turn order: <b>63 · 62 · 61 · 60</b>. With 2 players, each runs 2 armies."
+    ],
+    "turn": [
+      [
+        "Roll and move",
+        "Move exactly that many spaces. Or use your <b>plane</b> (say so before rolling): move 1–9 spaces."
+      ],
+      [
+        "Land on an empty territory",
+        "Buy it at the printed price and plant a flag. Your first territory also gets your <b>tank</b>."
+      ],
+      [
+        "Land on a rival's territory",
+        "Pay the toll, or pay 3 coins to <b>CHALLENGE</b>: pick up your general, press “CLICK!”, both players roll."
+      ],
+      [
+        "Win and take the land",
+        "Cannon +2 for the challenger. Tank +2 and +1 per barracks for the owner. Roll higher and swap the flag!"
+      ]
+    ],
+    "end": [
+      "Each territory: the stars printed on it (1–3).",
+      "Each barracks +1 star · each MISSION medal +2 stars · every 20 coins +1 star.",
+      "Passing <b>HQ</b>: take 15 coins, ready your weapons, build another barracks."
+    ],
+    "click_h": "The “CLICK!” is your battle drum",
+    "click": [
+      "Every general stands on a base hiding a <b>Cherry MX key switch</b>: press it down and it clicks.",
+      "To challenge, pick up your general and press “CLICK!”; the owner clicks back to accept.",
+      "General mode: the auctioneer goes “click – click – click”, and after 3 clicks the price is final."
+    ],
+    "modes_h": "Two modes, one box",
+    "modes": [
+      [
+        "RECRUIT · 7+",
+        "12 rounds, 30–45 min. Short rules: move, buy, build, challenge. A 7-year-old can play from the army card."
+      ],
+      [
+        "GENERAL · 12+ and adults",
+        "16 rounds, 45–75 min. Double tolls, colour pairs, auctions, trading, secret missions and a last stand."
+      ],
+      [
+        "FAMILY",
+        "Adults and young children on Recruit rules. The child gets 10 extra coins and +1 on every challenge."
+      ]
+    ],
+    "armies_h": "4 armies, each with 1 general + 3 weapons",
+    "armies": [
+      [
+        "Fire Dragons",
+        "Red"
+      ],
+      [
+        "Silver Waves",
+        "Blue"
+      ],
+      [
+        "Thunder Bolts",
+        "Yellow"
+      ],
+      [
+        "Green Jungle",
+        "Green"
+      ]
+    ],
+    "weapons": [
+      [
+        "Tank",
+        "Holds land: the owner gets +2 when challenged"
+      ],
+      [
+        "Plane",
+        "Move 1–9 spaces instead of rolling"
+      ],
+      [
+        "Cannon",
+        "Call “Fire!”: +2 on a challenge"
+      ]
+    ],
+    "material": "Generals, weapons, flags and barracks are FDM 3D-printed in 6 colours of PLA, with multi-colour AMS faces. A3 card board. White kraft box with stickers on all 6 sides.",
+    "box": [
+      [
+        "1",
+        "A3 game board: 28 spaces, 16 pixel-art territories, tolls printed on each"
+      ],
+      [
+        "4",
+        "Pixel generals on Cherry MX clicker bases that go “CLICK!”"
+      ],
+      [
+        "12",
+        "Pixel weapons: 1 tank, 1 plane, 1 cannon per army"
+      ],
+      [
+        "32",
+        "3D-printed territory flags (8 per army)"
+      ],
+      [
+        "12",
+        "Shared 3D-printed barracks"
+      ],
+      [
+        "32",
+        "SUPPLY and MISSION cards in 2 printed card boxes with finger notches"
+      ],
+      [
+        "4",
+        "Army cards with READY / USED spaces"
+      ],
+      [
+        "2",
+        "Dice · pixel coins · round star"
+      ],
+      [
+        "1",
+        "Bilingual rulebook + quick rules + score sheet"
+      ]
+    ],
+    "launch": "Now on sale · 350,000₫ per set · 30% QR deposit",
+    "faq_h": "FAQ",
+    "faq": [
+      [
+        "Can a 7-year-old play?",
+        "Yes. Recruit mode has just 4 actions: move, buy, build, challenge. The army card shows each weapon in pictures. Small parts: not for children under 3."
+      ],
+      [
+        "Will adults get bored?",
+        "General mode adds auctions, trading, double tolls and secret missions: plenty to plan over an evening."
+      ],
+      [
+        "How many players?",
+        "2–4. With 2 players, each runs 2 armies sharing one purse."
+      ],
+      [
+        "Is it like Monopoly?",
+        "You also go round the board and buy land, but the heart of it is challenging for land with your weapons. Nobody goes bankrupt or gets knocked out."
+      ],
+      [
+        "Is there any betting?",
+        "No. The coins are toy coins inside the game. The armies and islands are all fictional."
+      ],
+      [
+        "How much is the deposit?",
+        "30% by bank QR; pay the rest on delivery (COD)."
+      ]
+    ]
+  }
+}

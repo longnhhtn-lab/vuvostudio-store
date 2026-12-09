@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi" class="dclt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đại Chiến Lãnh Thổ · Pixel Territory Wars · VuVo Studio</title>
+<meta name="description" content="Đại Chiến Lãnh Thổ – boardgame chiến thuật đối kháng in 3D: 4 tướng clicker phím cơ, 12 vũ khí pixel, bàn chơi A3, song ngữ Việt–Anh. 2–4 người, từ 7 tuổi. Giá 350.000đ, đặt cọc qua QR.">
+<meta property="og:title" content="Đại Chiến Lãnh Thổ – Bấm tướng “TÁCH!”, chiếm đất!">
+<meta property="og:image" content="assets/dclt/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20261208b">
+<link rel="stylesheet" href="css/dclt.css?v=20261209a">
+<script>window.PAGE='dai-chien-lanh-tho'</script>
+</head>
+<body>
+<header class="nav" id="top">
+  <a class="brand" href="index.html" aria-label="VuVo Studio"><img src="assets/media/logo_cream.png" alt="VuVo Studio"></a>
+  <nav class="links scroll">
+    <a href="index.html" class="homel" data-i="nHome">‹ Tất cả bộ game</a><a href="#story" data-i="nStory">Câu chuyện</a><a href="#play" data-i="nPlay">Cách chơi</a><a href="#armies" data-i="nArmy">4 phe</a><a href="#guide" data-i="nGuide">Luật PDF</a><a href="#box" data-i="nBox">Bộ hộp</a><a href="#buy" data-i="nBuy">Mua ở đâu</a><a href="#faq" data-i="nFaq">Hỏi đáp</a>
+  </nav>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Language"><button data-l="vi" aria-pressed="true">VI</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <button class="cartbtn" id="cartBtn" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg><span id="cartN">0</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero dhero">
+  <div class="hero-in">
+    <span class="promo big promoTxt own"></span>
+    <h1><img id="hLogo" class="title" src="assets/dclt/logo_vi.webp" alt="Đại Chiến Lãnh Thổ" width="1200" height="593"><span class="vh">Đại Chiến Lãnh Thổ · Pixel Territory Wars</span></h1>
+    <p class="tag2">MUA ĐẤT · CẮM CỜ · BẤM “TÁCH!” <small>Buy land · Plant flags · Press “CLICK!”</small></p>
+    <p class="folk" data-i="folk"></p>
+    <ul class="meta" id="hMeta"></ul>
+    <div class="cta">
+      <a class="btn gold" href="#box" data-i="ctaBox">Đặt cọc 350k</a>
+      <button class="btn ghost" id="trailerBtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span data-i="ctaTrailer">Xem TVC 30 giây</span></button>
+      <a class="btn line" href="#tutorial" data-i="ctaTut">Video dạy chơi 90 giây</a>
+    </div>
+  </div>
+  <div class="heroimg"><img src="assets/dclt/box.webp" alt="" width="1400" height="1089"></div>
+</section>
+
+<section class="band story" id="story">
+  <div class="wrap two">
+    <div><h2 id="sH">Câu chuyện</h2><div class="prose" id="sStory"></div></div>
+    <figure class="video"><video id="tvc" controls playsinline preload="none" poster="assets/dclt/video/poster_tvc_vi.webp"><source src="assets/dclt/video/tvc_vi.mp4" type="video/mp4"></video></figure>
+  </div>
+</section>
+
+<section class="band armies" id="armies">
+  <div class="wrap">
+    <h2 id="aH">4 phe</h2>
+    <div class="agrid" id="aList"></div>
+    <ul class="wlist" id="wList"></ul>
+  </div>
+</section>
+
+<section class="band play" id="play">
+  <div class="wrap">
+    <h2 data-i="playH">Luật chơi trong 1 phút</h2>
+    <p class="lead" id="pGoal"></p>
+    <div class="two top">
+      <div><h3 data-i="setupH" class="mini">Chuẩn bị</h3><ol class="steps small" id="setupList"></ol>
+        <h3 class="mini" data-i="endH">Tính SAO</h3><ul class="plain" id="pEnd"></ul></div>
+      <div><ol class="steps" id="pTurn"></ol></div>
+    </div>
+    <h3 class="mini" id="mH"></h3>
+    <ul class="modes" id="mList"></ul>
+    <div class="click">
+      <img src="assets/dclt/general_0.webp" alt="" width="180" loading="lazy">
+      <div><h3 id="cH"></h3><ul id="cList"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tut" id="tutorial">
+  <div class="wrap two">
+    <div><h2 data-i="tutH">Video dạy chơi 90 giây</h2><p class="lead" data-i="tutP"></p></div>
+    <figure class="video"><video id="tut" controls playsinline preload="none" poster="assets/dclt/video/poster_hd_vi.webp"><source src="assets/dclt/video/huong_dan_vi.mp4" type="video/mp4"></video></figure>
+  </div>
+</section>
+
+<section class="band boardb">
+  <div class="wrap">
+    <h2 data-i="boardH">Bàn chơi khổ A3</h2>
+    <p class="lead" data-i="boardP"></p>
+    <a class="boardshot" id="boardZoom" href="assets/dclt/board_vi.webp" target="_blank" rel="noopener"><img id="boardImg" src="assets/dclt/board_vi.webp" alt="" loading="lazy" width="1800" height="1280"></a>
+  </div>
+</section>
+
+<section class="band guide" id="guide">
+  <div class="wrap two">
+    <div>
+      <h2 data-i="gdH">Sách luật song ngữ</h2>
+      <p class="lead" data-i="gdP"></p>
+      <div class="cta"><a class="btn gold" id="gdPdf" href="assets/docs/Dai_Chien_Lanh_Tho_Luat_choi_VI.pdf" target="_blank" rel="noopener" data-i="gdBtn">Tải sách luật PDF</a><a class="btn line" id="gdPdf2" href="assets/docs/Pixel_Territory_Wars_Rules_EN.pdf" target="_blank" rel="noopener" data-i="gdBtn2">English rulebook (PDF)</a><a class="btn line" href="assets/docs/Dai_Chien_Lanh_Tho_Luat_nhanh_Quick_rules.pdf" target="_blank" rel="noopener" data-i="gdBtn3">Luật nhanh + ghi điểm (PDF)</a></div>
+    </div>
+    <a class="gdcover" id="gdCover" href="assets/docs/Dai_Chien_Lanh_Tho_Luat_choi_VI.pdf" target="_blank" rel="noopener"><img id="gdImg" src="assets/dclt/rules_cover_vi.webp" alt="PDF" width="496" height="702" loading="lazy"></a>
+  </div>
+</section>
+
+<section class="band boxs" id="box">
+  <div class="wrap two">
+    <div class="gal">
+      <div class="slides" id="slides" tabindex="0" aria-label="Ảnh bộ hộp"></div>
+      <div class="gnav"><button class="rb" id="gPrev" aria-label="Ảnh trước">‹</button><span id="gDots"></span><button class="rb" id="gNext" aria-label="Ảnh sau">›</button></div>
+    </div>
+    <div>
+      <h2 id="bName"></h2>
+      <p class="mat" id="bMat"></p>
+      <ul class="inbox" id="bList"></ul>
+      <div class="buy">
+        <div><div class="promo" id="bPromo"></div><div class="price" id="bPrice"></div><div class="ship" id="bShip"></div><div class="dep" id="bDep"></div></div>
+        <button class="btn gold" id="bAdd" data-i="addBox">Đặt cọc ngay</button>
+      </div>
+      <p class="fine" id="depNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band how">
+  <div class="wrap">
+    <h2 data-i="howH">Đặt cọc qua QR, ba bước</h2>
+    <ol class="hsteps">
+      <li><b data-i="h1">Chọn sản phẩm</b><span data-i="h1t"></span></li>
+      <li><b data-i="h2">Điền thông tin</b><span data-i="h2t"></span></li>
+      <li><b data-i="h3">Quét QR chuyển cọc</b><span data-i="h3t"></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band wbuy" id="buy">
+  <div class="wrap">
+    <h2 data-i="buyH">Mua ở đâu, giao khi nào</h2>
+    <div class="buyg">
+      <div class="bcard"><h3 data-i="buyShop">Mua trực tiếp tại Hà Nội</h3><div class="shoprow"><a class="shopimg" href="assets/real/soular_coffee.webp" target="_blank" rel="noopener"><img src="assets/real/soular_coffee_sm.webp" alt="Soular Coffee" width="320" height="320" loading="lazy"></a><div><p><b id="shopName"></b></p><p id="shopAddr"></p></div></div><a class="btn line sm" id="shopMap" target="_blank" rel="noopener" data-i="buyMap">Xem bản đồ</a></div>
+      <div class="bcard"><h3 data-i="buyShip">Mua online</h3><ul id="shipList"></ul></div>
+      <div class="bcard"><h3 data-i="buyZalo">Tư vấn qua Zalo</h3><p class="big" id="zaloNum"></p><a class="btn gold sm" id="zaloBtn" target="_blank" rel="noopener" data-i="buyChat">Nhắn Zalo</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap two">
+    <div><h2 id="fH">Hỏi nhanh</h2><div id="fList"></div></div>
+    <div class="next"><h3 data-i="otherH">Các bộ game khác</h3>
+      <a class="other" href="o-an-quan-ma.html"><img src="assets/media/poster_sm.webp" alt="Ô Ăn Quan Ma" loading="lazy"><b>Ô Ăn Quan Ma</b></a>
+      <a class="other" href="bau-cua-tach.html"><img src="assets/bct/box_mockup.webp" alt="Bầu Cua Tách!" loading="lazy"><b>Bầu Cua Tách!</b></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/media/logo_cream.png" alt="VuVo Studio" width="150">
+    <p data-i="credit">Thiết kế và sản xuất bởi VuVo Studio · Tượng in 3D FDM tại Việt Nam</p>
+    <p id="contact" class="fine"></p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Giỏ hàng" hidden></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="mbox" id="mbox"></div></div>
+<script src="config.js?v=20261209a"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/app.js?v=20261209a"></script>
+</body>
+</html>

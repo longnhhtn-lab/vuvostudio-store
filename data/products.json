@@ -811,6 +811,75 @@
           ]
         }
       }
+    },
+    {
+      "id": "dai-chien-lanh-tho",
+      "status": "preorder",
+      "name": {
+        "vi": "Đại Chiến Lãnh Thổ",
+        "en": "Pixel Territory Wars"
+      },
+      "sub": {
+        "vi": "Boardgame chiến thuật đối kháng",
+        "en": "A versus strategy boardgame"
+      },
+      "box": {
+        "id": "dclt-box",
+        "price": 350000,
+        "name": {
+          "vi": "Đại Chiến Lãnh Thổ · Bộ hộp đầy đủ",
+          "en": "Pixel Territory Wars · Full boxed set"
+        },
+        "img": {
+          "vi": [
+            "assets/dclt/box.webp",
+            "assets/dclt/board_vi.webp",
+            "assets/dclt/components.webp",
+            "assets/dclt/hero.webp",
+            "assets/dclt/lid.webp",
+            "assets/dclt/bottom.webp"
+          ],
+          "en": [
+            "assets/dclt/box.webp",
+            "assets/dclt/board_en.webp",
+            "assets/dclt/components.webp",
+            "assets/dclt/hero.webp",
+            "assets/dclt/lid.webp",
+            "assets/dclt/bottom.webp"
+          ]
+        }
+      },
+      "figures": [],
+      "bundles": [],
+      "card": {
+        "page": "dai-chien-lanh-tho.html",
+        "try": null,
+        "img": "assets/dclt/box.webp",
+        "old": null,
+        "badge": {
+          "vi": "Mới ra mắt",
+          "en": "Just launched"
+        },
+        "tone": "day",
+        "tag": {
+          "vi": "4 phe pixel tranh Quần đảo Pixel: mua đất, cắm cờ, xây doanh trại, cầm tướng bấm “TÁCH!” để thách đấu. Mỗi phe 1 tướng clicker + xe tăng, máy bay, pháo.",
+          "en": "4 pixel armies fight for the Pixel Islands: buy land, plant flags, build barracks, press your general, “CLICK!”, to challenge. Each army: a clicker general + tank, plane, cannon."
+        },
+        "chips": {
+          "vi": [
+            "2–4 người",
+            "Từ 7 tuổi",
+            "30–75 phút",
+            "4 tướng + 12 vũ khí"
+          ],
+          "en": [
+            "2–4 players",
+            "Ages 7+",
+            "30–75 min",
+            "4 generals + 12 weapons"
+          ]
+        }
+      }
     }
   ],
   "upcoming": [

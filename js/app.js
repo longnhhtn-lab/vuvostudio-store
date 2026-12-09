@@ -80,12 +80,22 @@ const UIB = {
     playH: 'The rules in 1 minute', tryH: 'Play Bau Cua Tak! in your browser', tryP: 'Play 1–3 computer players: shake the bowl, watch for pairs and slap the Mõ with Space, pick dice, use your Tak to push rivals back. 3 races, most rice wins.', tryBtn: 'Play now', tryTut: 'Quick rules',
     gdH: 'The rules sheet in the box', gdP: 'Two A4 pages, bilingual, with a picture for every step: setup, a turn, slapping the Mõ, Event and Trick cards, scoring, FAQ.', gdBtn: 'Download the rules PDF', gdBtn2: 'Vietnamese rules (PDF)', setupH: 'Setup', endH: 'Finish and score', otherH: 'Our other game', addBox: 'Reserve now', folk: 'Based on the Vietnamese folk game bầu cua: no betting, just toy rice, rattling dice and a satisfying click. Shake the bowl, spot a pair, slap the Mõ!' }
 };
+const UID = {
+  vi: { nHome: '‹ Tất cả bộ game', nStory: 'Câu chuyện', nPlay: 'Cách chơi', nArmy: '4 phe', nGuide: 'Luật PDF', nBox: 'Bộ hộp', nBuy: 'Mua ở đâu', nFaq: 'Hỏi đáp',
+    ctaBox: 'Đặt cọc 350k', ctaTrailer: 'Xem TVC 30 giây', ctaTut: 'Video dạy chơi 90 giây', playH: 'Luật chơi trong 1 phút', setupH: 'Chuẩn bị', endH: 'Tính SAO cuối trận', tutH: 'Video dạy chơi 90 giây', tutP: 'Xem một lượt chơi từ đầu tới cuối: đi, mua đất, xây doanh trại, thách đấu và tính sao.',
+    gdH: 'Sách luật song ngữ', gdP: 'Sách luật đầy đủ (Lính mới, Tướng, Gia đình, hỏi đáp) và tờ luật nhanh kèm bảng ghi điểm.', gdBtn: 'Tải sách luật PDF', gdBtn2: 'English rulebook (PDF)', gdBtn3: 'Luật nhanh + ghi điểm (PDF)',
+    otherH: 'Các bộ game khác', addBox: 'Đặt cọc ngay', folk: 'Boardgame chiến thuật đối kháng: đi vòng quanh bàn, mua đất, cắm cờ và bấm tướng “TÁCH!” để thách đấu. Bé 7 tuổi chơi được, người lớn vẫn phải tính.', boardH: 'Bàn chơi khổ A3', boardP: '16 lãnh thổ có tranh pixel, giá, giá xây và phí in sẵn trên từng ô. Bãi đỗ xe tăng, đường đếm vòng và chỗ đặt hộp thẻ ngay trên bàn.', boxH2: 'Hộp kraft dán sticker 6 mặt' },
+  en: { nHome: '‹ All games', nStory: 'Story', nPlay: 'How to play', nArmy: '4 armies', nGuide: 'Rules PDF', nBox: 'Boxed set', nBuy: 'Where to buy', nFaq: 'FAQ',
+    ctaBox: 'Reserve for 350k', ctaTrailer: 'Watch the 30s TVC', ctaTut: '90s how-to-play video', playH: 'The rules in 1 minute', setupH: 'Setup', endH: 'Count your STARS', tutH: '90-second how-to-play video', tutP: 'Watch a round from start to finish: move, buy land, build barracks, challenge and count stars.',
+    gdH: 'Bilingual rulebook', gdP: 'The full rulebook (Recruit, General, Family, FAQ) plus a quick-rules sheet with the score sheet.', gdBtn: 'Download the rulebook PDF', gdBtn2: 'Vietnamese rulebook (PDF)', gdBtn3: 'Quick rules + score sheet (PDF)',
+    otherH: 'Our other games', addBox: 'Reserve now', folk: 'A versus strategy boardgame: go round the board, buy land, plant flags and press your general, “CLICK!”, to challenge. Easy for a 7-year-old, still a puzzle for adults.', boardH: 'The A3 game board', boardP: '16 territories with pixel art, each with its price, build cost and tolls printed on it. Tank parks, a round track and card-box spots are all on the board.', boxH2: 'Kraft box with stickers on all 6 sides' }
+};
 let L = store.get('vv_lang', 'vi');
 let D, G, COL, FIG = {}, filter = 'all', cart = store.get('vv_cart', {}), slide = 0;
 const PAGE = window.PAGE || 'o-an-quan-ma';
-const OV = PAGE === 'bau-cua-tach' ? UIB : PAGE === 'home' ? UIH : null;
+const OV = PAGE === 'bau-cua-tach' ? UIB : PAGE === 'dai-chien-lanh-tho' ? UID : PAGE === 'home' ? UIH : null;
 const t = k => (OV && OV[L] && OV[L][k] !== undefined ? OV[L][k] : UI[L][k]);
-let B = null, BOX = {}, BUN = {}, OAQM = null;
+let B = null, X = null, BOX = {}, BUN = {}, OAQM = null;
 const vnd = n => new Intl.NumberFormat(L === 'vi' ? 'vi-VN' : 'en-US').format(Math.round(n)) + ' ₫';
 const rate = () => C.depositRate || 0.3;
 
@@ -113,6 +123,7 @@ function renderStatic() {
     const sh = $('#gdSheet'); if (sh) sh.href = L === 'vi' ? 'assets/docs/O_An_Quan_Ma_Luat_1_trang_VI.pdf?v=20261208d' : 'assets/docs/O_An_Quan_Ma_Rules_1_page_EN.pdf?v=20261208d'; }
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
   if (PAGE === 'bau-cua-tach') { renderBCT(); return }
+  if (PAGE === 'dai-chien-lanh-tho') { renderDCLT(); return }
   const g = G[L];
   $('#hSub').textContent = g.sub;
   $('#hMeta').innerHTML = g.meta.map(m => `<li>${esc(m)}</li>`).join('');
@@ -168,6 +179,29 @@ function renderBCT() {
   $('#fH').textContent = g.faq_h; $('#fList').innerHTML = g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${rich(a)}</p></details>`).join('');
   renderShared(); renderCommon();
 }
+function renderDCLT() {
+  const g = X[L], A = 'assets/dclt/', ARM = ['do', 'xd', 'va', 'xl'];
+  $('#hLogo').src = `${A}logo_${L}.webp`; $('#hLogo').alt = L === 'vi' ? 'Đại Chiến Lãnh Thổ' : 'Pixel Territory Wars';
+  $('#hMeta').innerHTML = g.meta.map(m => `<li>${esc(m)}</li>`).join('');
+  $('#sH').textContent = g.story_h; $('#sStory').innerHTML = g.story.map(p => `<p>${rich(p)}</p>`).join('');
+  $('#pGoal').innerHTML = rich(g.goal);
+  $('#setupList').innerHTML = g.setup.map(p => `<li>${rich(p)}</li>`).join('');
+  $('#pTurn').innerHTML = g.turn.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${rich(p)}</p></li>`).join('');
+  $('#pEnd').innerHTML = g.end.map(p => `<li>${rich(p)}</li>`).join('');
+  $('#cH').textContent = g.click_h; $('#cList').innerHTML = g.click.map(p => `<li>${rich(p)}</li>`).join('');
+  $('#mH').textContent = g.modes_h; $('#mList').innerHTML = g.modes.map(([h, p], i) => `<li class="m${i}"><b>${esc(h)}</b><p>${esc(p)}</p></li>`).join('');
+  $('#aH').textContent = g.armies_h;
+  const W = ['tank', 'plane', 'cannon'];
+  $('#aList').innerHTML = g.armies.map(([n, c], i) => `<article class="army ${ARM[i]}"><img class="gen" src="${A}general_${i}.webp" alt="${esc(n)}" loading="lazy"><h3>${esc(n)}</h3><small>${esc(c)}</small>
+    <div class="wps">${W.map(w => `<img src="${A}${w}_${i}.webp" alt="" loading="lazy">`).join('')}</div></article>`).join('');
+  $('#wList').innerHTML = g.weapons.map(([n, p], i) => `<li><img src="${A}${W[i]}_0.webp" alt="" loading="lazy"><b>${esc(n)}</b><span>${esc(p)}</span></li>`).join('');
+  $('#boardImg').src = `${A}board_${L}.webp`; $('#boardZoom').href = `${A}board_${L}.webp`;
+  for (const [id, f, po] of [['#tvc', `${A}video/tvc_${L}.mp4`, `${A}video/poster_tvc_${L}.webp`], ['#tut', `${A}video/huong_dan_${L}.mp4`, `${A}video/poster_hd_${L}.webp`]]) { const v = $(id), s = v.querySelector('source'); if (!s.src.endsWith(f)) { s.src = f; v.poster = po; v.load() } }
+  { const pv = 'assets/docs/Dai_Chien_Lanh_Tho_Luat_choi_VI.pdf', pe = 'assets/docs/Pixel_Territory_Wars_Rules_EN.pdf'; $('#gdPdf').href = L === 'vi' ? pv : pe; $('#gdPdf2').href = L === 'vi' ? pe : pv; $('#gdCover').href = $('#gdPdf').href; $('#gdImg').src = `${A}rules_cover_${L}.webp` }
+  $('#fH').textContent = g.faq_h; $('#fList').innerHTML = g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${rich(a)}</p></details>`).join('');
+  renderShared(); renderCommon();
+  document.querySelectorAll('.promoTxt.own').forEach(e => e.textContent = g.launch); if ($('#bPromo')) $('#bPromo').textContent = g.launch;
+}
 function renderTabs() {
   if (!$('#tabs')) return;
   $('#tabs').innerHTML = Object.entries(t('tabs')).map(([k, v]) => `<button role="tab" data-f="${k}" aria-selected="${k === filter}">${esc(v)}</button>`).join('');
@@ -200,7 +234,7 @@ function renderBox() {
   $('#slides').innerHTML = imgs.map((s, i) => `<img src="${s}" alt="${esc(b.name[L])} ${i + 1}" loading="lazy">`).join('');
   $('#gDots').innerHTML = imgs.map((_, i) => `<i class="${i === slide ? 'on' : ''}"></i>`).join('');
   $('#bName').textContent = b.name[L];
-  const GG = PAGE === 'bau-cua-tach' ? B[L] : G[L];
+  const GG = PAGE === 'bau-cua-tach' ? B[L] : PAGE === 'dai-chien-lanh-tho' ? X[L] : G[L];
   $('#bMat').textContent = GG.material || '';
   $('#bList').innerHTML = GG.box.map(([n, s]) => `<li><b>${esc(n)}</b><span>${esc(s)}</span></li>`).join('');
   $('#bPrice').textContent = vnd(b.price);
@@ -229,8 +263,9 @@ function renderHome() {
         </div>
       </div>
     </article>` }).join('');
-  if (!hcol || !cols.find(c => c.id === hcol)) hcol = cols[cols.length - 1].id;
-  $('#hTabs').innerHTML = cols.map(c => `<button role="tab" data-hcol="${c.id}" aria-selected="${c.id === hcol}">${esc(c.name[L])} <small>${c.figures.length}</small></button>`).join('');
+  const fcols = cols.filter(c => c.figures.length);
+  if (!hcol || !fcols.find(c => c.id === hcol)) hcol = fcols[fcols.length - 1].id;
+  $('#hTabs').innerHTML = fcols.map(c => `<button role="tab" data-hcol="${c.id}" aria-selected="${c.id === hcol}">${esc(c.name[L])} <small>${c.figures.length}</small></button>`).join('');
   renderHomeFigs();
   $('#hWhy').innerHTML = t('why').map(([h, p], i) => `<li><span>${i + 1}</span><b>${esc(h)}</b><p>${esc(p)}</p></li>`).join('');
   $('#fList').innerHTML = t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${rich(a)}</p></details>`).join('');
@@ -360,7 +395,7 @@ document.addEventListener('click', e => {
   else if (d.addbox) { add(d.addbox); openDrawer() }
   else if (el.id === 'gPrev') goSlide(slide - 1);
   else if (el.id === 'gNext') goSlide(slide + 1);
-  else if (el.id === 'trailerBtn') { modal(`<figure class="video"><video controls autoplay playsinline src="${PAGE === 'bau-cua-tach' ? `assets/bct/video/huong_dan_${L}.mp4` : `assets/media/tvc_${L}.mp4`}"></video></figure>`); $('#mbox video').play().catch(() => {}) }
+  else if (el.id === 'trailerBtn') { modal(`<figure class="video"><video controls autoplay playsinline src="${PAGE === 'bau-cua-tach' ? `assets/bct/video/huong_dan_${L}.mp4` : PAGE === 'dai-chien-lanh-tho' ? `assets/dclt/video/tvc_${L}.mp4` : `assets/media/tvc_${L}.mp4`}"></video></figure>`); $('#mbox video').play().catch(() => {}) }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeAll();
@@ -368,8 +403,8 @@ document.addEventListener('keydown', e => {
 });
 $('#slides') && $('#slides').addEventListener('scroll', () => { const s = $('#slides'); const i = Math.round(s.scrollLeft / s.clientWidth); if (i !== slide) { slide = i; document.querySelectorAll('#gDots i').forEach((d, k) => d.classList.toggle('on', k === i)) } }, { passive: true });
 
-Promise.all([fetch('data/products.json?v=20261208d', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261208d', {cache: 'no-cache'}).then(r => r.json()), fetch('data/bct.json?v=20261208a', {cache: 'no-cache'}).then(r => r.json())]).then(([p, g, b]) => {
-  D = p; G = g; B = b; OAQM = D.collections[0]; COL = D.collections.find(c => c.id === PAGE) || OAQM;
+Promise.all([fetch('data/products.json?v=20261209a', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261208d', {cache: 'no-cache'}).then(r => r.json()), fetch('data/bct.json?v=20261208a', {cache: 'no-cache'}).then(r => r.json()), PAGE === 'dai-chien-lanh-tho' ? fetch('data/dclt.json?v=20261209a', {cache: 'no-cache'}).then(r => r.json()) : null]).then(([p, g, b, x]) => {
+  D = p; G = g; B = b; X = x; OAQM = D.collections[0]; COL = D.collections.find(c => c.id === PAGE) || OAQM;
   D.collections.forEach(c => { BOX[c.box.id] = c.box; c.figures.forEach(f => { f.colName = c.name; FIG[f.id] = f }); (c.bundles || []).forEach(x => BUN[x.id] = x) });
   renderStatic();
 }).catch(err => { document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="warn" style="margin:16px">Không tải được dữ liệu sản phẩm (${esc(err.message)}).</p>`) });

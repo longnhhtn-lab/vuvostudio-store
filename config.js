@@ -8,7 +8,7 @@ window.SHOP = {
   facebook: '',                // link fanpage
   email: 'longnh.htn@gmail.com',
   sheetEndpoint: 'https://script.google.com/macros/s/AKfycbzm4cfMz-k0x3VIs0mdc_ZSe6hlqu9jtjeWvdZcB1ockag44o5SJ9yVrDSES8R4WDVTcw/exec',           // (tuỳ chọn) URL Google Apps Script để lưu đơn vào Google Sheets
-  promo: { vi: 'Giá đặc biệt dịp cuối năm: 690.000đ cho mỗi bộ game', en: 'Year-end special: 690,000₫ per boxed game' },
+  promo: { vi: 'Giá cuối năm: 690.000đ cho Ô Ăn Quan Ma và Bầu Cua Tách! · Mới: Đại Chiến Lãnh Thổ 350.000đ', en: 'Year-end price: 690,000₫ for Ô Ăn Quan Ma and Bau Cua Tak! · New: Pixel Territory Wars 350,000₫' },
   priceNote: { vi: 'Freeship COD toàn quốc cho đơn từ 500k.', en: 'Free nationwide COD shipping on orders from 500k.' },
   shipFee: 30000,              // phí ship COD toàn quốc cho đơn dưới freeShipFrom
   freeShipFrom: 500000,
