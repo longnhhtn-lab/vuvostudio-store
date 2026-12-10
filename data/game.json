@@ -17,7 +17,7 @@
    "Ở hai đầu bàn vẫn còn hai kẻ canh cũ đứng nhìn. <b>Bạch Mã</b> — con ngựa trắng từng chỉ đường xây thành — đứng bên ô Quan trái. <b>Cao Biền</b>, kẻ đã chôn Ấn năm 866, đứng bên ô Quan phải: hắn muốn lời nguyền của mình còn mãi."
   ],
   "h_goal": "Mục tiêu",
-  "goal": "Luật là <b>ô ăn quan dân gian</b>. Mỗi ván chọn <b>3 trong 6 nhân vật</b>, mỗi người một phép. Hết ván, ai <b>nhiều điểm hơn</b> thắng: mỗi <b>hồn trắng</b> 1 điểm, mỗi <b>Hồn Quan vàng</b> 10 điểm.",
+  "goal": "Luật là <b>ô ăn quan truyền thống</b>. Mỗi ván chọn <b>3 trong 6 nhân vật</b>, mỗi người một phép. Hết ván, ai <b>nhiều điểm hơn</b> thắng: mỗi <b>hồn trắng</b> 1 điểm, mỗi <b>Hồn Quan vàng</b> 10 điểm.",
   "box": [
    [
     "1",
@@ -76,7 +76,7 @@
   "sow": [
    "Bày bàn: mỗi ô dân 5 hồn trắng, mỗi ô quan 1 Hồn Quan vàng. <b>Ma đi trước</b>, <b>Người có sẵn 4 hồn bù</b> trong bát.",
    "<b>Ăn:</b> ô kế trống, ô sau có hồn » lấy hết ô đó. Lại 1 ô trống rồi 1 ô có hồn » ăn tiếp.",
-   "<b>Quan non:</b> ô quan phải có <b>từ 10 viên trở lên, đếm cả Hồn Quan</b>, mới ăn được. Chưa đủ thì lượt dừng.",
+   "<b>Quan non:</b> ô quan phải có <b>từ 5 viên trở lên, đếm cả Hồn Quan</b>, mới ăn được (như ô ăn quan truyền thống). Chưa đủ thì lượt dừng.",
    "<b>Hết dân:</b> đầu lượt mà 5 ô của bạn trống » lấy 5 hồn trong bát, đặt mỗi ô 1 hồn. Không đủ thì <b>mượn đối thủ</b>, hết ván trả lại."
   ],
   "h_cap": "Chọn 3 trong 6 nhân vật, 6 phép, luật Lật kèo",
@@ -88,12 +88,13 @@
    "<b>Đổi gánh</b> (Cô Lan, Ma Xó): trước khi bốc, đổi toàn bộ hồn giữa 2 ô của bạn.",
    "<b>Kéo hồn</b> (Hạnh, Cô Áo Trắng): chỉ khi đang ít điểm hơn, bốc 1 ô dân của đối thủ (bạn chọn) rải như ô của mình.",
    "<b>Chặn đường</b> (Chú Hùng, Quỷ Nhập Tràng): cả lượt, hồn của bạn đi qua các ô dân đối thủ mà không thả lại.",
+   "<b>Lượt có dùng phép</b> (kể cả lượt được thêm) <b>không được ăn ô quan</b>: phép chỉ giúp ăn hồn dân.",
    "<b>Lật kèo:</b> đầu lượt mà bạn thua từ 15 điểm trở lên, dựng dậy 1 nhân vật đã dùng phép (tối đa 2 lần mỗi ván). Thua xa vẫn còn cửa, đừng bỏ cuộc!"
   ],
   "h_end": "Hết ván và tính điểm",
   "end": [
-   "Ván kết thúc khi <b>cả 2 Hồn Quan vàng đã bị ăn</b>.",
-   "Mỗi người lấy hồn trong 5 ô của mình (hồn trong ô quan không tính), trả hồn đã mượn, rồi đếm điểm. Chơi nghiêm túc thì đấu 2 ván đổi phe, cộng điểm."
+   "Ván kết thúc khi <b>cả 2 Hồn Quan vàng đã bị ăn</b>: \"hết quan, tàn dân, thu quân, kéo về\".",
+   "Mỗi người lấy hồn trong 5 ô của mình (hồn trong ô quan không tính), trả hồn đã mượn, rồi đếm điểm. Đấu nghiêm túc thì chơi 2 ván, đổi bên đi trước, cộng điểm."
   ],
   "h_click": "Bấm \"tách\" là dùng phép",
   "click": [
@@ -104,15 +105,19 @@
   "faq": [
    [
     "Tôi đã biết chơi ô ăn quan. Có gì khác?",
-    "Chỉ 4 điều: ô quan phải có từ 10 viên (đếm cả Hồn Quan) mới ăn được, bên đi sau có 4 hồn bù, mỗi ván chọn 3 trong 6 nhân vật có phép, và luật Lật kèo cho người đang thua xa."
+    "Rất ít: ô quan chỉ xếp 1 Hồn Quan và ăn được khi có từ 5 viên, như truyền thống. Thêm vào đó: bên đi sau có 4 hồn bù, mỗi ván chọn 3 trong 6 nhân vật có phép (lượt dùng phép không ăn ô quan), và luật Lật kèo cho người đang thua xa."
    ],
    [
     "Ô kế tiếp là ô dân của đối thủ còn hồn, có bốc rải tiếp không?",
     "Có. Ô dân của ai cũng bốc tiếp được. Chỉ ô quan là dừng."
    ],
    [
-    "Ô quan có Hồn Quan vàng nhưng ít hồn trắng thì sao?",
-    "Đếm tất cả các viên trong ô quan, kể cả Hồn Quan. Dưới 10 viên là quan non: chưa ăn được, lượt dừng."
+    "Ô quan có Hồn Quan nhưng ít hồn trắng thì sao?",
+    "Đếm tất cả các viên trong ô quan, kể cả Hồn Quan. Dưới 5 viên là quan non: chưa ăn được, lượt dừng."
+   ],
+   [
+    "Vì sao lượt dùng phép không được ăn ô quan?",
+    "Ô quan chỉ cần 5 viên là ăn được. Nếu phép cũng giúp ăn quan thì ván hết quá sớm (máy chơi thử: nhiều ván xong sau 4 lượt). Phép chỉ giúp ăn hồn dân, ván dài vừa phải."
    ],
    [
     "Dùng 2 phép trong 1 lượt được không?",
@@ -148,7 +153,7 @@
    ],
    [
     "Có đội nào mạnh hơn hẳn không?",
-    "Không. Máy đã chơi thử hàng nghìn ván: mỗi phép thắng 47–52%, bên đi trước và đi sau thắng gần ngang nhau."
+    "Không. Máy đã chơi thử hàng nghìn ván: mỗi phép thắng 47–53%. Bên đi trước thắng nhỉnh hơn (khoảng 58%), như ô ăn quan truyền thống, nên đấu nghiêm túc thì chơi 2 ván đổi bên đi trước."
    ]
   ],
   "h_modes": "Cách chơi khác",
@@ -240,7 +245,7 @@
    "At the two ends of the board, two old keepers stand and watch. <b>Bạch Mã</b>, the White Horse who once showed where to build the citadel, stands by the left Quan pit. <b>Cao Biền</b>, who buried the Seal in 866, stands by the right one: he wants his curse to last forever."
   ],
   "h_goal": "Goal",
-  "goal": "The rules are <b>folk Ô ăn quan</b>. Each game you pick <b>3 of 6 characters</b>, each with one spell. When the game ends, <b>more points</b> wins: each <b>white soul</b> 1 point, each <b>golden Quan soul</b> 10 points.",
+  "goal": "The rules are <b>traditional Ô ăn quan</b>. Each game you pick <b>3 of 6 characters</b>, each with one spell. When the game ends, <b>more points</b> wins: each <b>white soul</b> 1 point, each <b>golden Quan soul</b> 10 points.",
   "box": [
    [
     "1",
@@ -299,7 +304,7 @@
   "sow": [
    "Set up: 5 white souls in each small pit, 1 golden Quan soul in each Quan pit. <b>Ghosts go first</b>, <b>Humans start with 4 bonus souls</b> in their bowl.",
    "<b>Capture:</b> next pit empty, the one after has souls » take them all. Empty again then souls » capture again.",
-   "<b>Young Quan:</b> a Quan pit needs <b>10 or more pieces, counting the Quan soul</b>, to be captured. Fewer, and the turn stops.",
+   "<b>Young Quan:</b> a Quan pit needs <b>5 or more pieces, counting the Quan soul</b>, to be captured (as in traditional Ô ăn quan). Fewer, and the turn stops.",
    "<b>Out of villagers:</b> all 5 of your pits empty at the start of your turn » put 5 souls from your bowl, 1 per pit. Short? <b>Borrow from your opponent</b>, pay back at the end."
   ],
   "h_cap": "Pick 3 of 6 characters, 6 spells, the Comeback rule",
@@ -311,12 +316,13 @@
    "<b>Swap baskets</b> (Auntie Lan, Corner Spirit): before picking up, swap all the souls of 2 of your pits.",
    "<b>Pull souls</b> (Hạnh, Lady in White): only while you have fewer points, pick up one of your opponent's small pits (your choice) and sow it as your own.",
    "<b>Roadblock</b> (Uncle Hùng, Risen Corpse): for the whole turn, your souls pass over your opponent's small pits without dropping.",
+   "<b>No Quan captures in a turn with a spell</b> (the extra turn included): spells only help you take villagers.",
    "<b>Comeback:</b> at the start of your turn, 15 or more points behind? Stand 1 used character back up (at most 2 times per game). Far behind is not lost!"
   ],
   "h_end": "Game end and scoring",
   "end": [
-   "The game ends when <b>both golden Quan souls have been captured</b>.",
-   "Everyone takes the souls in their 5 pits (souls in the Quan pits don't count), pays back what they borrowed, then counts. For a serious match, play 2 games swapping sides and add up."
+   "The game ends when <b>both golden Quan souls are captured</b>: \"no more Quan, villagers scatter, gather your army, head home\".",
+   "Each player takes the souls in their 5 pits (souls in the Quan pits do not count), pays back borrowed souls, then counts. For a serious match play 2 games, swapping who goes first, and add up."
   ],
   "h_click": "Click to cast",
   "click": [
@@ -327,7 +333,7 @@
   "faq": [
    [
     "I already know Ô ăn quan. What's different?",
-    "Just 4 things: a Quan pit needs 10 pieces (counting the Quan soul) to be captured, the second player gets 4 bonus souls, each game you pick 3 of 6 characters with spells, and the Comeback rule for whoever is far behind."
+    "Very little: each Quan pit starts with 1 Quan soul and can be captured with 5 or more pieces, as in the traditional game. On top of that: the second player gets 4 bonus souls, each game you pick 3 of 6 characters with spells (no Quan captures in a spell turn), and the Comeback rule for whoever is far behind."
    ],
    [
     "The next pit is my opponent's small pit with souls. Do I keep sowing?",
@@ -335,7 +341,11 @@
    ],
    [
     "What if a Quan pit has its Quan soul but few white souls?",
-    "Count every piece in the Quan pit, Quan soul included. Fewer than 10 is a young Quan: no capture, the turn stops."
+    "Count every piece in the Quan pit, Quan soul included. Fewer than 5 is a young Quan: no capture, the turn stops."
+   ],
+   [
+    "Why no Quan captures in a spell turn?",
+    "A Quan pit needs only 5 pieces. If spells could take it too, games ended far too soon (in computer tests many were over in 4 turns). Spells only help you take villagers, so games last a good while."
    ],
    [
     "Can I cast 2 spells in one turn?",
@@ -371,7 +381,7 @@
    ],
    [
     "Is any team much stronger?",
-    "No. The computer played thousands of games: every spell wins 47–52%, and the first and second player win about equally often."
+    "No. The computer played thousands of games: every spell wins 47–53%. The first player wins a little more often (about 58%), as in traditional Ô ăn quan, so for a serious match play 2 games, swapping who goes first."
    ]
   ],
   "h_modes": "Other ways to play",

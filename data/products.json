@@ -148,8 +148,8 @@
             "en": "Spell · once per game"
           },
           "text": {
-            "vi": "Rải xong lượt này, bạn đi thêm 1 lượt nữa. Lượt thêm không dùng phép.",
-            "en": "After this turn you play one more turn. No spell in the extra turn."
+            "vi": "Rải xong lượt này, bạn đi thêm 1 lượt nữa (lượt thêm không dùng phép và không ăn được ô quan).",
+            "en": "After this turn you play one more turn (no spell and no Quan capture in the extra turn)."
           },
           "note": {
             "vi": "\"Thêm hơi nữa!\" · Cô gái bơi hồ Gươm, nín thở lâu hơn ai hết.",
@@ -340,8 +340,8 @@
             "en": "Spell · once per game"
           },
           "text": {
-            "vi": "Rải xong lượt này, bạn đi thêm 1 lượt nữa. Lượt thêm không dùng phép.",
-            "en": "After this turn you play one more turn. No spell in the extra turn."
+            "vi": "Rải xong lượt này, bạn đi thêm 1 lượt nữa (lượt thêm không dùng phép và không ăn được ô quan).",
+            "en": "After this turn you play one more turn (no spell and no Quan capture in the extra turn)."
           },
           "note": {
             "vi": "\"Xuống thêm lần nữa!\" · Ma dưới hồ, kéo chân người xuống thêm lần nữa.",
@@ -436,8 +436,8 @@
             "en": "Quan guardian · keeps the rule"
           },
           "text": {
-            "vi": "Ô quan bên cạnh ta chưa đủ 10 viên (đếm cả Hồn Quan) thì không ai ăn được.",
-            "en": "Nobody captures the Quan pit beside me until it holds 10 pieces, Quan soul included."
+            "vi": "Ô quan bên cạnh ta chưa đủ 5 viên (đếm cả Hồn Quan) thì không ai ăn được.",
+            "en": "Nobody captures the Quan pit beside me until it holds 5 pieces, Quan soul included."
           },
           "note": {
             "vi": "Bạch Mã canh ô quan phe Người.",
@@ -464,8 +464,8 @@
             "en": "Quan guardian · keeps the rule"
           },
           "text": {
-            "vi": "Ô quan bên cạnh ta chưa đủ 10 viên (đếm cả Hồn Quan) thì không ai ăn được.",
-            "en": "Nobody captures the Quan pit beside me until it holds 10 pieces, Quan soul included."
+            "vi": "Ô quan bên cạnh ta chưa đủ 5 viên (đếm cả Hồn Quan) thì không ai ăn được.",
+            "en": "Nobody captures the Quan pit beside me until it holds 5 pieces, Quan soul included."
           },
           "note": {
             "vi": "Cao Biền canh ô quan phe Ma.",

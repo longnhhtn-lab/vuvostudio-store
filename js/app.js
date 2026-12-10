@@ -404,7 +404,7 @@ document.addEventListener('keydown', e => {
 });
 $('#slides') && $('#slides').addEventListener('scroll', () => { const s = $('#slides'); const i = Math.round(s.scrollLeft / s.clientWidth); if (i !== slide) { slide = i; document.querySelectorAll('#gDots i').forEach((d, k) => d.classList.toggle('on', k === i)) } }, { passive: true });
 
-Promise.all([fetch('data/products.json?v=20261210a', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261210a', {cache: 'no-cache'}).then(r => r.json()), fetch('data/bct.json?v=20261209d', {cache: 'no-cache'}).then(r => r.json()), PAGE === 'dai-chien-lanh-tho' ? fetch('data/dclt.json?v=20261209b', {cache: 'no-cache'}).then(r => r.json()) : null]).then(([p, g, b, x]) => {
+Promise.all([fetch('data/products.json?v=20261210b', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261210b', {cache: 'no-cache'}).then(r => r.json()), fetch('data/bct.json?v=20261209d', {cache: 'no-cache'}).then(r => r.json()), PAGE === 'dai-chien-lanh-tho' ? fetch('data/dclt.json?v=20261209b', {cache: 'no-cache'}).then(r => r.json()) : null]).then(([p, g, b, x]) => {
   D = p; G = g; B = b; X = x; OAQM = D.collections[0]; COL = D.collections.find(c => c.id === PAGE) || OAQM;
   D.collections.forEach(c => { BOX[c.box.id] = c.box; c.figures.forEach(f => { f.colName = c.name; FIG[f.id] = f }); (c.bundles || []).forEach(x => BUN[x.id] = x) });
   renderStatic();

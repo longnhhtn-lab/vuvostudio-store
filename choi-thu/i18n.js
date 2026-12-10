@@ -552,3 +552,35 @@ Object.assign(window.I18N.en, {
     'Done! Ghosts go first, Humans get 4 bonus souls. Tap to pick your team and play the computer.'
   ]
 });
+
+/* ===== v14 (10/12/2026): bám ô ăn quan truyền thống — quan ăn được khi có từ 5 viên; lượt dùng phép không ăn ô quan ===== */
+(function () {
+  const vi = window.I18N.vi, en = window.I18N.en;
+  Object.assign(vi, {
+    home_sub: 'Đêm Rằm tháng Bảy, người và ma phố cổ không được đánh nhau: họ phải thi ô ăn quan, ai giành được 2 Hồn Quan thì giữ được cả phố. Luật là ô ăn quan truyền thống, thêm 3 nhân vật có phép cho mỗi bên.',
+    ev_young: 'Quan non: ô quan mới có {n} viên (cần từ {q}), chưa ăn được.',
+    ev_young_spell: 'Lượt có dùng phép không được ăn ô quan. Hết lượt.',
+    rules_h: 'Luật nhanh (v14)',
+    rules_html: vi.rules_html.replace('<b>từ 10 viên trở lên, đếm cả Hồn Quan</b>, mới ăn được.', '<b>từ 5 viên trở lên, đếm cả Hồn Quan</b>, mới ăn được (luật quan non của ô ăn quan truyền thống).')
+      .replace('rồi đặt tượng nằm xuống.</li>', 'rồi đặt tượng nằm xuống. <b>Lượt có dùng phép (kể cả lượt được thêm) không được ăn ô quan.</b></li>')
+      .replace('Hồn trắng 1 điểm, Hồn Quan 10 điểm.</li></ol>', 'Hồn trắng 1 điểm, Hồn Quan 10 điểm.</li><li><b>Đấu nghiêm túc:</b> chơi 2 ván, đổi bên đi trước, cộng điểm.</li></ol>'),
+    tut: vi.tut.map((t, i) => i === 4 ? 'Bạn ăn liền 2 ô, được 5 hồn! Ô quan cũng ăn như vậy, nhưng phải có từ 5 viên trở lên (đếm cả Hồn Quan). Thử: bấm ô 5 (5 hồn), rồi ▶.'
+      : i === 5 ? 'Ô quan trái mới có 3 viên: quan non, thần canh giữ lại, chưa ăn được. Bây giờ tới phép. Bấm vào Tú (trên bàn thật: bấm tượng nghe "tách" và hô "Nhảy qua!").'
+      : i === 7 ? 'Không có phép thì lần rải này dừng ở ô quan. Nhờ Bay sang bạn ăn được 4 hồn! Tú nằm xuống: phép đã dùng. Nhớ: mỗi lượt tối đa 1 phép, và lượt có dùng phép không được ăn ô quan.' : t)
+  });
+  Object.assign(en, {
+    home_sub: 'On the full moon of the seventh month, humans and ghosts of the Old Quarter may not fight: they play Ô ăn quan, and whoever wins both Quan souls keeps the street. The rules are traditional Ô ăn quan, plus 3 characters with spells on each side.',
+    ev_young: 'Young Quan: the Quan pit has only {n} pieces (needs {q}), no capture.',
+    ev_young_spell: 'No Quan captures in a turn with a spell. Turn over.',
+    rules_h: 'Quick rules (v14)',
+    rules_html: en.rules_html.replace('<b>10 or more pieces, counting the Quan soul</b>, to be captured.', '<b>5 or more pieces, counting the Quan soul</b>, to be captured (the young Quan rule of traditional Ô ăn quan).')
+      .replace('then lay it down.</li>', 'then lay it down. <b>No Quan captures in a turn with a spell (the extra turn included).</b></li>')
+      .replace('White soul 1 point, Quan soul 10.</li></ol>', 'White soul 1 point, Quan soul 10.</li><li><b>Serious match:</b> 2 games, swap who goes first, add up.</li></ol>'),
+    tut: en.tut.map((t, i) => i === 4 ? 'Two pits in a row: 5 souls! Quan pits are captured the same way, but only with 5 or more pieces (counting the Quan soul). Try: tap pit 5 (5 souls), then ▶.'
+      : i === 5 ? 'The left Quan pit has only 3 pieces: a young Quan, its guardian keeps it safe. Now the spells. Tap Tú (on the real board: click the figure and shout "Jump over!").'
+      : i === 7 ? 'Without the spell this sowing would stop at the Quan pit. With Fly over you captured 4 souls! Tú lies down: spell used. Remember: at most 1 spell per turn, and no Quan captures in a turn with a spell.' : t)
+  });
+  for (const L of [vi, en]) L.spd = Object.assign({}, L.spd, { them_luot: L === vi ? 'Rải xong lượt này, bạn đi thêm 1 lượt nữa (lượt thêm không dùng phép và cũng không ăn được ô quan).' : 'After this turn you play one more turn (no spell and no Quan capture in the extra turn).' });
+})();
+Object.assign(window.I18N.vi, { guardian_d: 'Thần canh ô quan: "Ô quan bên cạnh ta chưa đủ 5 viên (đếm cả Hồn Quan) thì không ai ăn được."' });
+Object.assign(window.I18N.en, { guardian_d: 'Quan guardian: "Nobody captures the Quan pit beside me until it holds 5 pieces, Quan soul included."' });

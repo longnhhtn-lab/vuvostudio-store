@@ -1,4 +1,4 @@
-/* Ô Ăn Quan Ma – play page UI, luật v13 (10/12/2026): quan 10 viên, 6 phép mới, luật Lật kèo. Engine in engine.js, strings in i18n.js. */
+/* Ô Ăn Quan Ma – play page UI, luật v14 (10/12/2026): ô ăn quan truyền thống, quan 5 viên, lượt phép không ăn quan, 6 phép, Lật kèo. Engine in engine.js, strings in i18n.js. */
 (() => {
 'use strict';
 const E = window.OAQ, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -305,7 +305,7 @@ async function animate(evs, P, g) {
       case 'cap': { const el = $(`.pit[data-pit="${e.pit}"]`); el.classList.remove('capfx'); void el.offsetWidth; el.classList.add('capfx');
         if (e.goldN) { sfx.gold(); toast(fmt(T('ev_capg'), { s: sideLabel(e.side), n: e.n })); } else { sfx.cap(); toast(fmt(T('ev_cap'), { s: sideLabel(e.side), n: e.n })); }
         await sleep(700, g); break; }
-      case 'young': sfx.bad(); toast(fmt(T('ev_young'), { n: e.n + ((e.gold && e.gold[e.pit]) || 0), q: E.CFG.QUAN_MIN }), 1); await sleep(900, g); break;
+      case 'young': sfx.bad(); toast(fmt(T(e.spell ? 'ev_young_spell' : 'ev_young'), { n: e.n + ((e.gold && e.gold[e.pit]) || 0), q: E.CFG.QUAN_MIN }), 1); await sleep(1000, g); break;
     }
   }
 }
@@ -380,7 +380,7 @@ const PRESET = {
   sow:   { c: { h0: 2, h1: 3, h2: 1, h3: 0, h4: 2, R: 5, g4: 3, g3: 1, g2: 4, g1: 2, g0: 3, L: 5 } },
   relay: { c: { h0: 2, h1: 0, h2: 0, h3: 1, h4: 0, R: 5, g4: 3, g3: 1, g2: 4, g1: 2, g0: 3, L: 5 } },
   chain: { c: { h0: 1, h1: 3, h2: 2, h3: 1, h4: 2, R: 5, g4: 1, g3: 0, g2: 3, g1: 0, g0: 2, L: 5 } },
-  young: { c: { h0: 1, h1: 3, h2: 2, h3: 1, h4: 5, R: 5, g4: 1, g3: 2, g2: 3, g1: 1, g0: 0, L: 6 } },
+  young: { c: { h0: 1, h1: 3, h2: 2, h3: 1, h4: 5, R: 5, g4: 1, g3: 2, g2: 3, g1: 1, g0: 0, L: 2 } },
   fly:   { c: { h0: 2, h1: 3, h2: 2, h3: 1, h4: 2, R: 3, g4: 0, g3: 4, g2: 2, g1: 5, g0: 3, L: 2 } },
   empty: { c: { h0: 0, h1: 0, h2: 0, h3: 0, h4: 0, R: 5, g4: 3, g3: 1, g2: 4, g1: 2, g0: 3, L: 5 }, store: { H: 7 } }
 };

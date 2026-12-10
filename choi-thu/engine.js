@@ -1,4 +1,6 @@
-/* Ô Ăn Quan Ma — rules engine, LUẬT v13 (10/12/2026): quan ăn được khi có từ 10 viên (đếm cả Hồn Quan); 6 phép: Bay sang, Đổi chiều (tự quay ở lần rải tiếp đầu),
+/* Ô Ăn Quan Ma — rules engine, LUẬT v14 (10/12/2026): bám ô ăn quan truyền thống — ô quan xếp 1 Hồn Quan, ăn được khi có từ 5 viên;
+   lượt dùng phép (và lượt được thêm) không được ăn ô quan. Phần còn lại như v13.
+   LUẬT v13 (10/12/2026): quan ăn được khi có từ 10 viên (đếm cả Hồn Quan); 6 phép: Bay sang, Đổi chiều (tự quay ở lần rải tiếp đầu),
    Thêm lượt, Đổi gánh, Kéo hồn (khi đang thua: bốc 1 ô dân đối thủ), Chặn đường; luật Lật kèo (thua từ 15 điểm: dựng lại 1 nhân vật, tối đa 2 lần/ván).
    v12 notes below kept for history.
    LUẬT v12 "Ô ăn quan dân gian + chọn 3 trong 6 nhân vật" (08/12/2026).
@@ -20,7 +22,7 @@
   const OWN = { H: ['h0', 'h1', 'h2', 'h3', 'h4'], G: ['g0', 'g1', 'g2', 'g3', 'g4'] };
   const LEFT = { H: OWN.H, G: OWN.G.slice().reverse() };          // pit 1..5 from each player's own left
   const OPP = { H: 'G', G: 'H' };
-  const CFG = { QUAN_MIN: 10, EXTRA: 'always', RESEED: 'borrow', KOMI: 4, FIRST: 'G', END: 'gold', NOISE: 0.3, QCOUNT: 'all', PULL_BEHIND: true, REVIVE: 15, RV_MAX: 2 };   // chosen by 1,000-game runs (08/12/2026)
+  const CFG = { QUAN_MIN: 5, EXTRA: 'always', RESEED: 'borrow', KOMI: 4, FIRST: 'G', END: 'gold', NOISE: 0.3, QCOUNT: 'all', PULL_BEHIND: true, REVIVE: 15, RV_MAX: 2, SPELL_NOQUAN: true };   // v14, chosen by 1,000-game runs (10/12/2026)
   const LAP_CAP = 40;
   // all 6 figures stand on the board; 3 of them carry the spells (slot = pit number - 1 from the owner's left, 5 = Shrine)
   const FIGS = {
@@ -105,9 +107,9 @@
     const f = m.fid ? s.fig[P].find(x => x.id === m.fid) : null;
     if (f) { f.st = 'back'; rec('cast', { side: P, fid: f.id, sk: f.sk }); }
     if (m.catchup) { s.cu = s.cu || { H: 0, G: 0 }; s.cu[P]++; rec('catchup', { side: P }); }
-    const res = sow(s, P, m, rec, ask);
+    s._sk = !!m.sk || s._xt === P; s._xt = null; const res = sow(s, P, m, rec, ask); s._sk = false;
     if (f && f.sk === 'doi_chieu' && !res.reversed) { f.st = 'front'; rec('unused', { side: P, fid: f.id }); }   // no relay: the spell was not used
-    if (m.sk === 'them_luot' && (CFG.EXTRA === 'always' || res.cap === 0)) s.extra = P;
+    if (m.sk === 'them_luot' && (CFG.EXTRA === 'always' || res.cap === 0)) { s.extra = P; s._xt = P; }
     if (CFG.END === 'quan' && !s.gold.L && !s.gold.R && !s.c.L && !s.c.R) s.end = 'quan';
     else if (CFG.END === 'gold' && !s.gold.L && !s.gold.R) s.end = 'quan';
     else if (s.turns > 400) s.end = 'cap';
@@ -115,7 +117,11 @@
     return res;
   }
   function capture(s, P, k, rec) {
-    if (isQuan(k) && (CFG.QCOUNT === 'all' ? s.c[k] + (s.gold[k] || 0) : s.c[k]) < CFG.QUAN_MIN) { rec('young', { pit: k, n: s.c[k] }); return 'young'; }
+    if (isQuan(k)) {
+      const cnt = CFG.QCOUNT === 'all' ? s.c[k] + (s.gold[k] || 0) : s.c[k];
+      if (cnt < CFG.QUAN_MIN) { rec('young', { pit: k, n: s.c[k] }); return 'young'; }
+      if (CFG.SPELL_NOQUAN && s._sk) { rec('young', { pit: k, n: s.c[k], spell: true }); return 'young'; }   // v14: no Quan capture in a spell turn
+    }
     const n = s.c[k]; s.store[P] += n; s.c[k] = 0;
     let gold = 0;
     if (isQuan(k) && s.gold[k]) { gold = s.gold[k]; s.sgold[P] += gold; s.gold[k] = 0; }
