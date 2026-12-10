@@ -12,6 +12,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=20261208b">
 <link rel="stylesheet" href="css/home.css?v=20261208b">
+<link rel="stylesheet" href="css/decor.css?v=20261210d">
+<link rel="preload" as="image" href="assets/decor/hero.webp" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/decor/hero-m.webp" media="(max-width:900px)" fetchpriority="high">
 <script>window.PAGE='home'</script>
 </head>
 <body class="home">
@@ -28,6 +31,8 @@
 
 <main>
 <section class="hhero">
+  <div class="hhscene">
+  <div class="hstage" aria-hidden="true"><picture class="pic"><source media="(max-width:900px)" srcset="assets/decor/hero-m.webp" width="944" height="1680"><img src="assets/decor/hero.webp" alt="" width="1680" height="944"></picture><img class="hmist" src="assets/decor/mist.webp" alt="" aria-hidden="true" width="1776" height="896"></div>
   <div class="wrap hhin">
     <div class="hhtxt">
       <p class="eyebrow" data-i="hEy">VuVo Studio · Boardgame in 3D tại Hà Nội</p>
@@ -38,6 +43,7 @@
     </div>
     <a class="hhimg" href="#games"><img src="assets/home/boxes.webp" alt="Ô Ăn Quan Ma và Bầu Cua Tách!" width="1500" height="950"></a>
   </div>
+  </div>
   <ul class="trust wrap">
     <li><b data-i="t1">Phím cơ thật</b><span data-i="t1t"></span></li>
     <li><b data-i="t2">In 3D tại Hà Nội</b><span data-i="t2t"></span></li>
@@ -46,14 +52,18 @@
   </ul>
 </section>
 
-<section class="band" id="games">
+<section class="band pat" id="games">
+  <img class="deco lan" src="assets/decor/lanterns.webp" alt="" aria-hidden="true" width="760" height="744" loading=lazy>
   <div class="wrap">
     <div class="shd"><h2 data-i="gamesH">Các bộ boardgame</h2><p class="lead" data-i="gamesP"></p></div>
     <div class="hgames" id="hGames"></div>
   </div>
 </section>
 
+<div class="roofwrap" aria-hidden="true"><div class="roofs"></div></div>
+
 <section class="band alt" id="figures">
+  <img class="deco shelf" src="assets/decor/shelf.webp" alt="" aria-hidden="true" width="1680" height="944" loading=lazy>
   <div class="wrap">
     <div class="shd row2"><div><h2 data-i="figH">Tượng clicker mua lẻ</h2><p class="lead" data-i="figP"></p></div><div class="tabs" role="tablist" id="hTabs"></div></div>
     <div class="hfigs" id="hFigs"></div>
@@ -61,9 +71,10 @@
   </div>
 </section>
 
-<section class="band" id="why">
+<section class="band pat" id="why">
+  <span class="deco fl wide" style="width:74px;left:max(1.5vw,calc(50% - 690px));top:16%" data-par=".10" aria-hidden="true"><img src="assets/decor/obj-3.webp" alt="" loading="lazy"></span><span class="deco fl wide" style="width:84px;right:max(1.5vw,calc(50% - 700px));bottom:14%" data-par="-.08" aria-hidden="true"><img src="assets/decor/obj-8.webp" alt="" loading="lazy"></span>
   <div class="wrap two">
-    <figure class="whyimg"><img src="assets/bct/parts.webp" alt="" loading="lazy"></figure>
+    <figure class="whyimg"><button type="button" class="tach" data-a="tachTry"><img class="b" src="assets/decor/burst.webp" alt="" loading="lazy"><img class="tx" src="assets/bct/x_ga.webp" alt="" loading="lazy"><img class="tf" src="assets/bct/fig_ga.webp" alt="" loading="lazy"></button><figcaption class="tachcap"><b data-i="tachTry">Bấm vào gà, nghe “tách”</b><button type="button" data-zoom="assets/bct/parts.webp" data-i="tachParts">Xem bản vẽ cấu tạo</button></figcaption></figure>
     <div><h2 data-i="whyH">Một tượng, ba lớp in, một tiếng “tách”</h2><ol class="why" id="hWhy"></ol></div>
   </div>
 </section>
@@ -71,23 +82,25 @@
 <section class="band alt" id="real">
   <div class="wrap">
     <div class="shd"><h2 data-i="realH">Ảnh thật tại Soular Coffee</h2><p class="lead" data-i="realP"></p></div>
+    <div class="realbox"><img class="deco cof" src="assets/decor/coffee.webp" alt="" aria-hidden="true" width="560" height="652" loading=lazy>
     <div class="hreal">
       <button type="button" data-zoom="assets/real/hop_va_sach.webp"><img src="assets/real/hop_va_sach.webp" alt="" loading="lazy"></button>
       <button type="button" data-zoom="assets/real/choi_cung_ban.webp"><img src="assets/real/choi_cung_ban.webp" alt="" loading="lazy"></button>
       <button type="button" data-zoom="assets/real/tuong_hai_phe.webp"><img src="assets/real/tuong_hai_phe.webp" alt="" loading="lazy"></button>
       <button type="button" data-zoom="assets/real/the_va_tuong.webp"><img src="assets/real/the_va_tuong.webp" alt="" loading="lazy"></button>
-    </div>
+    </div></div>
   </div>
 </section>
 <div class="zoom" id="zoom" hidden><img alt=""><button type="button" aria-label="Đóng">✕</button></div>
 
-<section class="band how">
+<section class="band how pat">
+  <span class="deco fl wide" style="width:78px;right:max(1.5vw,calc(50% - 700px));top:12%" data-par=".12" aria-hidden="true"><img src="assets/decor/obj-5.webp" alt="" loading="lazy"></span><span class="deco fl wide" style="width:62px;left:max(1vw,calc(50% - 700px));bottom:16%" data-par="-.1" aria-hidden="true"><img src="assets/decor/obj-7.webp" alt="" loading="lazy"></span>
   <div class="wrap">
     <h2 data-i="howH">Đặt cọc qua QR, ba bước</h2>
     <ol class="hsteps">
-      <li><b data-i="h1">Chọn sản phẩm</b><span data-i="h1t"></span></li>
-      <li><b data-i="h2">Điền thông tin</b><span data-i="h2t"></span></li>
-      <li><b data-i="h3">Quét QR chuyển cọc</b><span data-i="h3t"></span></li>
+      <li><img class="ic" src="assets/decor/step-1.webp" alt="" aria-hidden="true" width="420" height="457" loading=lazy><b data-i="h1">Chọn sản phẩm</b><span data-i="h1t"></span></li>
+      <li><img class="ic" src="assets/decor/step-2.webp" alt="" aria-hidden="true" width="420" height="521" loading=lazy><b data-i="h2">Điền thông tin</b><span data-i="h2t"></span></li>
+      <li><img class="ic" src="assets/decor/step-3.webp" alt="" aria-hidden="true" width="420" height="632" loading=lazy><b data-i="h3">Quét QR chuyển cọc</b><span data-i="h3t"></span></li>
     </ol>
   </div>
 </section>
@@ -95,20 +108,23 @@
 <section class="band wbuy" id="buy">
   <div class="wrap">
     <h2 data-i="buyH">Mua ở đâu, giao khi nào</h2>
+    <div class="buybox"><img class="deco scooter" src="assets/decor/scooter.webp" alt="" aria-hidden="true" width="760" height="638" loading=lazy>
     <div class="buyg">
       <div class="bcard"><h3 data-i="buyShop">Mua trực tiếp tại Hà Nội</h3><div class="shoprow"><a class="shopimg" href="assets/real/soular_coffee.webp" target="_blank" rel="noopener"><img src="assets/real/soular_coffee_sm.webp" alt="Soular Coffee" width="320" height="320" loading="lazy"></a><div><p><b id="shopName"></b></p><p id="shopAddr"></p></div></div><a class="btn line sm" id="shopMap" target="_blank" rel="noopener" data-i="buyMap">Xem bản đồ</a></div>
       <div class="bcard"><h3 data-i="buyShip">Mua online</h3><ul id="shipList"></ul></div>
       <div class="bcard"><h3 data-i="buyZalo">Tư vấn qua Zalo</h3><p class="big" id="zaloNum"></p><a class="btn gold sm" id="zaloBtn" target="_blank" rel="noopener" data-i="buyChat">Nhắn Zalo</a></div>
-    </div>
+    </div></div>
   </div>
 </section>
 
 <section class="band faq" id="faq">
+  <img class="deco qm" src="assets/decor/question.webp" alt="" aria-hidden="true" width="480" height="906" loading=lazy>
   <div class="wrap narrow"><h2 data-i="fH">Hỏi nhanh</h2><div id="fList"></div></div>
 </section>
 </main>
 
 <footer class="foot">
+  <div class="pano" aria-hidden="true"><img src="assets/decor/mist.webp" alt="" loading="lazy"></div>
   <div class="wrap">
     <img src="assets/media/logo_cream.png" alt="VuVo Studio" width="150">
     <p class="flinks"><a href="o-an-quan-ma.html">Ô Ăn Quan Ma</a> · <a href="bau-cua-tach.html">Bầu Cua Tách!</a> · <a href="dai-chien-lanh-tho.html">Đại Chiến Lãnh Thổ</a> · <a href="choi-thu/" data-i="nTryO">Chơi thử</a></p>
@@ -122,6 +138,7 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="mbox" id="mbox"></div></div>
 <script src="config.js?v=20261209a"></script>
 <script src="js/qrcode.js"></script>
-<script src="js/app.js?v=20261210a"></script>
+<script src="js/app.js?v=20261210d"></script>
+<script src="js/decor.js?v=20261210d"></script>
 </body>
 </html>

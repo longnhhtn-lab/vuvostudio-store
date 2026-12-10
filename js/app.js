@@ -51,6 +51,7 @@ const UIH = {
     hEy: 'VuVo Studio · Boardgame in 3D tại Hà Nội', hH: 'Trò chơi dân gian Việt, in 3D, bấm là kêu “tách”.', hP: 'Mỗi bộ game là một trò chơi dân gian được làm mới: tượng pixel in 3D giấu phím cơ trong đế, luật và thẻ song ngữ Việt–Anh, đóng trong hộp in 3D.',
     ctaGames: 'Xem các bộ game', ctaFig: 'Mua tượng lẻ',
     t1: 'Phím cơ thật', t1t: 'Đế mỗi tượng giấu một phím Cherry MX.', t2: 'In 3D tại Hà Nội', t2t: 'Nhựa nhiều màu, không sơn tay.', t3: 'Song ngữ Việt–Anh', t3t: 'Luật, thẻ, video đều có 2 thứ tiếng.', t4: 'Cọc 30%, ship COD', t4t: 'Freeship toàn quốc cho bộ hộp.',
+    stH: 'Chưa biết chọn bộ nào?', stP: 'Mời người chơi ngồi xuống thử trước. Cả ba bộ đều chơi miễn phí ngay trên trình duyệt.', tachTry: 'Bấm vào gà, nghe “tách”', tachParts: 'Xem bản vẽ cấu tạo',
     gamesH: 'Các bộ boardgame', gamesP: 'Chọn một bộ để xem câu chuyện, luật chơi, video và chơi thử ngay trên trình duyệt.', gMore: 'Xem chi tiết', gTry: 'Chơi thử', gBuy: 'Đặt cọc', from: 'Bộ hộp',
     figH: 'Tượng clicker mua lẻ', figP: 'Sưu tầm nhân vật bạn thích, trưng bàn làm việc, hoặc thay tượng trong bộ. Bấm vào tượng để xem chi tiết.', figAll: 'Xem cả bộ',
     whyH: 'Một tượng, ba lớp in, một tiếng “tách”', why: [['Thân in liền một màu', 'In đứng, chắc tay, không cần sơn.'], ['Mặt pixel in nhiều màu', 'Cắm chốt vào thân, màu sắc nét từng ô.'], ['Đế phím cơ Cherry MX', 'Ấn đầu tượng xuống là nghe “tách”, hành trình 4 mm.']],
@@ -61,6 +62,7 @@ const UIH = {
     hEy: 'VuVo Studio · 3D-printed boardgames from Hà Nội', hH: 'Vietnamese folk games, 3D-printed, with a satisfying click.', hP: 'Each set reimagines a Vietnamese folk game: 3D-printed pixel figures with a mechanical key in the base, bilingual rules and cards, in a 3D-printed box.',
     ctaGames: 'See the games', ctaFig: 'Shop single figures',
     t1: 'Real key switches', t1t: 'A Cherry MX switch in every base.', t2: 'Printed in Hà Nội', t2t: 'Multi-colour filament, no hand paint.', t3: 'Vietnamese + English', t3t: 'Rules, cards and videos in both.', t4: '30% deposit, COD', t4t: 'Free shipping on boxed sets.',
+    stH: 'Not sure which one?', stP: 'Take a seat and try first. All three games are free to play in your browser.', tachTry: 'Press the rooster, hear the click', tachParts: 'See the assembly drawing',
     gamesH: 'Our boardgames', gamesP: 'Pick a set for its story, rules and video, or play it free in your browser.', gMore: 'Details', gTry: 'Play online', gBuy: 'Reserve', from: 'Boxed set',
     figH: 'Single clicker figures', figP: 'Collect your favourites, keep one on your desk, or replace a figure in your set. Tap a figure for details.', figAll: 'See the full set',
     whyH: 'One figure, three prints, one click', why: [['A one-colour body', 'Printed upright, sturdy, no paint needed.'], ['A multi-colour pixel face', 'Pinned onto the body, crisp in every pixel.'], ['A Cherry MX key base', 'Press the head and it clicks, 4 mm of travel.']],
@@ -263,7 +265,9 @@ function renderHome() {
           <div class="hgacts"><a class="btn line sm" href="${k.page}">${esc(t('gMore'))}</a>${k.try ? `<a class="btn ghost sm" href="${k.try}">${esc(t('gTry'))}</a>` : ''}<button class="btn gold sm" data-addbox="${c.box.id}">${esc(t('gBuy'))}</button></div>
         </div>
       </div>
-    </article>` }).join('');
+    </article>` }).join('') + (cols.length % 2 ? `
+    <article class="hstall"><img src="assets/decor/stall.webp" alt="" loading="lazy"><div class="in"><h3>${esc(t('stH'))}</h3><p>${esc(t('stP'))}</p>
+      <div class="hgacts">${cols.filter(c => c.card.try).map(c => `<a class="btn ghost sm" href="${c.card.try}">${esc(c.name[L])}</a>`).join('')}</div></div></article>` : '');
   const fcols = cols.filter(c => c.figures.length);
   if (!hcol || !fcols.find(c => c.id === hcol)) hcol = fcols[fcols.length - 1].id;
   $('#hTabs').innerHTML = fcols.map(c => `<button role="tab" data-hcol="${c.id}" aria-selected="${c.id === hcol}">${esc(c.name[L])} <small>${c.figures.length}</small></button>`).join('');
