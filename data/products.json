@@ -576,20 +576,20 @@
         },
         "img": {
           "vi": [
-            "assets/bct/box_mockup.webp?v=4",
+            "assets/bct/box_mockup.webp?v=5",
             "assets/bct/board.webp?v=4",
-            "assets/bct/box_lid.webp?v=4",
+            "assets/bct/box_lid.webp?v=5",
             "assets/bct/parts.webp?v=4",
             "assets/bct/cards.webp?v=4",
-            "assets/bct/box_bottom.webp?v=4"
+            "assets/bct/box_bottom.webp?v=5"
           ],
           "en": [
-            "assets/bct/box_mockup.webp?v=4",
+            "assets/bct/box_mockup.webp?v=5",
             "assets/bct/board.webp?v=4",
-            "assets/bct/box_lid.webp?v=4",
+            "assets/bct/box_lid.webp?v=5",
             "assets/bct/parts.webp?v=4",
             "assets/bct/cards.webp?v=4",
-            "assets/bct/box_bottom.webp?v=4"
+            "assets/bct/box_bottom.webp?v=5"
           ]
         }
       },

@@ -2,7 +2,7 @@
  "vi": {
   "story_h": "Câu chuyện",
   "story": [
-   "Sáng mùng Một Tết, cả làng kéo nhau ra sân đình. Chiếc bát úp trên đĩa, ba hột xúc xắc lăn lóc cóc bên trong: trò bầu cua quen thuộc lại bắt đầu.",
+   "Ngày hội làng, cả xóm kéo nhau ra sân đình. Chiếc bát úp trên đĩa, ba hột xúc xắc lăn lóc cóc bên trong: trò bầu cua quen thuộc lại bắt đầu.",
    "Nhưng năm nay, sáu con vật trên mặt xúc xắc không chịu nằm yên. Bầu lăn tròn, Cua bò ngang, Tôm búng càng, Cá quẫy đuôi, Gà vỗ cánh, Nai vểnh gạc: tất cả nhảy xuống ao làng, thi xem ai về tới cửa Đình trước.",
    "Dân làng không đặt tiền. Mỗi người bốc thăm một con vật bí mật để cổ vũ. Hễ xúc xắc ra đôi, ai đập Mõ nhanh nhất được thêm một hạt thóc may mắn.",
    "Ba chặng đua ngắn, một sân đình và tiếng \"tách!\" vang khắp xóm. Ai tay nhanh, khéo giấu con mình cổ vũ và đẩy nó lên đúng lúc, người đó gánh thóc về nhà."
@@ -28,11 +28,11 @@
    ],
    [
     "2",
-    "Mảnh bàn đua 6 làn ghép khớp đuôi én"
+    "Mảnh bàn đua fomex in UV, ghép khoá"
    ],
    [
     "1",
-    "Bát + đĩa + 3 xúc xắc hình con vật (+1 dự phòng)"
+    "Bát + đĩa + 3 xúc xắc hình con vật"
    ],
    [
     "18",
@@ -44,7 +44,7 @@
    ],
    [
     "1",
-    "Hộp in 3D có khay chia ngăn + tờ luật VI/EN"
+    "Hộp giấy kraft + 2 khay in 3D + tờ luật song ngữ"
    ]
   ],
   "setup": [
@@ -109,7 +109,7 @@
  "en": {
   "story_h": "The story",
   "story": [
-   "On the first morning of Tết, the whole village gathers in the temple yard. A bowl is turned over on a plate and three dice rattle inside: the old Bầu Cua game is about to begin.",
+   "On village festival day, everyone gathers in the temple yard. A bowl is turned over on a plate and three dice rattle inside: the old Bầu Cua game is about to begin.",
    "But this year the six animals on the dice will not sit still. Gourd rolls, Crab scuttles, Shrimp flicks, Fish swishes, Rooster flaps and Deer lifts its antlers: they all leap into the village pond and race to the temple gate.",
    "No money changes hands. Each villager secretly draws one animal to cheer for. Whenever the dice show a pair, the fastest hand on the Mõ wins a lucky grain of rice.",
    "Three quick races, one temple yard and a \"tak!\" echoing through the village. Quick hands, a good poker face and a well-timed push win the most rice."
@@ -135,11 +135,11 @@
    ],
    [
     "2",
-    "Race board halves, 6 lanes, dovetail joint"
+    "UV-printed foam board halves, locking joint"
    ],
    [
     "1",
-    "Bowl + plate + 3 animal dice (+1 spare)"
+    "Bowl + plate + 3 animal dice"
    ],
    [
     "18",
@@ -151,7 +151,7 @@
    ],
    [
     "1",
-    "3D-printed box with insert tray + VI/EN rules"
+    "Kraft box + 2 printed trays + bilingual rules"
    ]
   ],
   "setup": [
@@ -203,7 +203,7 @@
    ],
    [
     "Can an 8-year-old play with adults?",
-    "Each turn has one simple choice; the dice and quick hands do most of the work. Adults bluff better, kids usually slap faster."
+    "Each turn has one simple choice; the dice and quick hands do most of the work. Adults bluff better, younger players usually slap faster."
    ],
    [
     "Is it gambling?",

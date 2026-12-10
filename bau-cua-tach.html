@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Baloo+2:wght@600;800&family=Bungee&family=Bangers&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=20261208b">
-<link rel="stylesheet" href="css/bct.css?v=20261209c">
+<link rel="stylesheet" href="css/bct.css?v=20261210f">
 <script>window.PAGE='bau-cua-tach'</script>
 </head>
 <body>
@@ -43,14 +43,14 @@
   </div>
 </section>
 
-<section class="band story" id="story">
+<section class="band story deco" id="story">
   <div class="wrap two">
     <div><h2 id="sH">Câu chuyện</h2><div class="prose" id="sStory"></div></div>
     <figure class="video"><video id="tvc" controls playsinline preload="none" poster="assets/bct/video/poster_vi.webp?v=4"><source src="assets/bct/video/huong_dan_vi.mp4?v=4" type="video/mp4"></video></figure>
   </div>
 </section>
 
-<section class="band play" id="play">
+<section class="band play deco r" id="play">
   <div class="wrap">
     <h2 data-i="playH">Luật chơi trong 1 phút</h2>
     <p class="lead" id="pGoal"></p>
@@ -67,14 +67,18 @@
   </div>
 </section>
 
-<section class="band guide" id="guide">
+<section class="band guide deco" id="guide">
   <div class="wrap two">
     <div>
       <h2 data-i="gdH">Tờ luật in kèm hộp</h2>
       <p class="lead" data-i="gdP"></p>
-      <div class="cta"><a class="btn gold" id="gdPdf" href="assets/docs/Bau_Cua_Tach_Luat_choi_VI.pdf?v=4" target="_blank" rel="noopener" data-i="gdBtn">Tải luật chơi PDF</a><a class="btn line" id="gdPdf2" href="assets/docs/Bau_Cua_Tak_Rules_EN.pdf?v=4" target="_blank" rel="noopener" data-i="gdBtn2">English rules (PDF)</a></div>
+      <div class="cta"><a class="btn gold" id="gdPdf" href="assets/docs/Bau_Cua_Tach_Luat_choi_song_ngu_VI_EN.pdf?v=5" target="_blank" rel="noopener" data-i="gdBtn">Tải luật chơi PDF</a><a class="btn line" id="gdPdf2" href="https://facebook.com/VuvoStudioVietNam" target="_blank" rel="noopener" data-i="gdBtn2">Học luật qua video (Facebook)</a></div>
+      <div class="qrrow">
+        <a class="qrc" href="choi-bau-cua.html"><img src="assets/bct/deco/qr_game.webp" alt="QR chơi thử" width="120" height="120" loading="lazy"><span><b>Chơi thử online</b><small>Play the online demo</small></span></a>
+        <a class="qrc fb" href="https://facebook.com/VuvoStudioVietNam" target="_blank" rel="noopener"><img src="assets/bct/deco/qr_fb.webp" alt="QR Facebook VuVo Studio" width="120" height="120" loading="lazy"><span><b><i class="fbi">f</i> VuVo Studio</b><small>Học luật, xem video · Rules &amp; videos</small><em>facebook.com/VuvoStudioVietNam</em></span></a>
+      </div>
     </div>
-    <a class="gdcover" id="gdCover" href="assets/docs/Bau_Cua_Tach_Luat_choi_VI.pdf?v=4" target="_blank" rel="noopener"><img id="gdImg" src="assets/bct/rules_cover_vi.webp?v=4" alt="Luật chơi PDF" width="620" height="877" loading="lazy"></a>
+    <a class="gdcover" id="gdCover" href="assets/docs/Bau_Cua_Tach_Luat_choi_song_ngu_VI_EN.pdf?v=5" target="_blank" rel="noopener"><img id="gdImg" src="assets/bct/rules_cover_bi.webp?v=5" alt="Luật chơi PDF" width="620" height="877" loading="lazy"></a>
   </div>
 </section>
 
@@ -133,7 +137,7 @@
   </div>
 </section>
 
-<section class="band faq" id="faq">
+<section class="band faq deco r" id="faq">
   <div class="wrap two">
     <div><h2 id="fH">Hỏi nhanh</h2><div id="fList"></div></div>
     <div class="next"><h3 data-i="otherH">Bộ game còn lại</h3><a class="other" href="o-an-quan-ma.html"><img src="assets/media/poster_sm.webp" alt="Ô Ăn Quan Ma" loading="lazy"><b>Ô Ăn Quan Ma</b><span class="promoTxt"></span></a><a class="other" href="dai-chien-lanh-tho.html"><img src="assets/dclt/box.webp" alt="Đại Chiến Lãnh Thổ" loading="lazy"><b>Đại Chiến Lãnh Thổ · 350.000đ</b></a></div>
@@ -141,19 +145,21 @@
 </section>
 </main>
 
+<div class="pond" aria-hidden="true"></div>
 <footer class="foot">
   <div class="wrap">
     <img src="assets/media/logo_cream.png" alt="VuVo Studio" width="150">
     <p data-i="credit">Thiết kế và sản xuất bởi VuVo Studio · Tượng in 3D FDM tại Việt Nam</p>
     <p id="contact" class="fine"></p>
+    <p class="fine"><a href="https://facebook.com/VuvoStudioVietNam" target="_blank" rel="noopener"><i class="fbi">f</i> facebook.com/VuvoStudioVietNam</a> · Chơi thử, học luật online</p>
   </div>
 </footer>
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Giỏ hàng" hidden></aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="mbox" id="mbox"></div></div>
-<script src="config.js?v=20261209a"></script>
+<script src="config.js?v=20261210f"></script>
 <script src="js/qrcode.js"></script>
-<script src="js/app.js?v=20261210e"></script>
+<script src="js/app.js?v=20261210f"></script>
 </body>
 </html>

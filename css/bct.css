@@ -87,3 +87,19 @@ html.bct .grid.six{grid-template-columns:repeat(3,minmax(0,1fr));max-width:960px
 @media(max-width:600px){html.bct .grid.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html.bct .bhero .hero-bg{overflow:hidden}html.bct .bhero .hero-bg img{margin-bottom:-5%}
 html.bct .ex{background:#fff8e8;border-left:6px solid #e5493a;border-radius:12px;padding:12px 16px;max-width:none}
+
+/* Hội Làng decor: pixel bamboo at the edges, lotus pond above the footer (v5) */
+html.bct .deco{position:relative;overflow:hidden}
+html.bct .deco::before,html.bct .deco::after{content:"";position:absolute;top:0;bottom:0;width:104px;background:url('../assets/bct/deco/bamboo_l.webp') no-repeat left top/104px auto;pointer-events:none;opacity:.95;z-index:0}
+html.bct .deco::before{left:-22px}
+html.bct .deco::after{right:-22px;background-image:url('../assets/bct/deco/bamboo_r.webp');background-position:right top}
+html.bct .deco.r::before{background-position:left 40%}html.bct .deco.r::after{background-position:right 40%}
+html.bct .deco>.wrap{position:relative;z-index:1}
+@media(max-width:1420px){html.bct .deco::before,html.bct .deco::after{opacity:.35}}
+@media(max-width:700px){html.bct .deco::before,html.bct .deco::after{display:none}}
+html.bct .pond{height:120px;background:url('../assets/bct/deco/pond.webp') repeat-x left bottom/1200px 120px;margin-top:-40px;position:relative;z-index:1}
+html.bct .qrrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+html.bct .qrc{display:flex;gap:12px;align-items:center;background:#fff;border:3px solid #1877f2;border-radius:18px;padding:10px 16px 10px 10px;color:#14203c;text-decoration:none;box-shadow:0 6px 18px rgba(24,119,242,.12)}
+html.bct .qrc img{width:104px;height:104px;image-rendering:pixelated;border-radius:6px}
+html.bct .qrc span{display:grid;line-height:1.25}html.bct .qrc b{font-size:18px}html.bct .qrc small{color:#1e4fa0;font-weight:700}html.bct .qrc em{font-style:normal;color:#1877f2;font-weight:800;font-size:14px}
+html.bct .fbi{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;background:#1877f2;color:#fff;font-style:normal;font-weight:800;font-family:"Baloo 2",sans-serif;line-height:1;vertical-align:-.15em;margin-right:.2em}

@@ -5,7 +5,7 @@ window.SHOP = {
   depositRate: 0.3,            // tỉ lệ cọc trên tổng đơn
   orderPrefix: 'VUVO',         // nội dung chuyển khoản: VUVO + mã đơn
   zalo: '0904511988',                    // số Zalo nhận đơn, ví dụ '0912345678'
-  facebook: '',                // link fanpage
+  facebook: 'https://facebook.com/VuvoStudioVietNam',                // link fanpage
   email: 'longnh.htn@gmail.com',
   sheetEndpoint: 'https://script.google.com/macros/s/AKfycbzm4cfMz-k0x3VIs0mdc_ZSe6hlqu9jtjeWvdZcB1ockag44o5SJ9yVrDSES8R4WDVTcw/exec',           // (tuỳ chọn) URL Google Apps Script để lưu đơn vào Google Sheets
   promo: { vi: 'Giá cuối năm: 690.000đ cho Ô Ăn Quan Ma và Bầu Cua Tách! · Mới: Đại Chiến Lãnh Thổ 350.000đ', en: 'Year-end price: 690,000₫ for Ô Ăn Quan Ma and Bau Cua Tak! · New: Pixel Territory Wars 350,000₫' },
