@@ -1,899 +1,899 @@
 {
- "currency": "VND",
- "collections": [
-  {
-   "id": "o-an-quan-ma",
-   "status": "preorder",
-   "name": {
-    "vi": "Ô Ăn Quan Ma",
-    "en": "Ô Ăn Quan Ma"
-   },
-   "sub": {
-    "vi": "Lời nguyền phố cổ",
-    "en": "Curse of the Old Quarter"
-   },
-   "box": {
-    "id": "oaqm-box",
-    "price": 690000,
-    "name": {
-     "vi": "Ô Ăn Quan Ma · Bộ hộp đầy đủ — Phiên bản giới hạn",
-     "en": "Ô Ăn Quan Ma · Full boxed set — Limited edition"
+  "currency": "VND",
+  "collections": [
+    {
+      "id": "o-an-quan-ma",
+      "status": "preorder",
+      "name": {
+        "vi": "Ô Ăn Quan Ma",
+        "en": "Ô Ăn Quan Ma"
+      },
+      "sub": {
+        "vi": "Lời nguyền phố cổ",
+        "en": "Curse of the Old Quarter"
+      },
+      "box": {
+        "id": "oaqm-box",
+        "price": 690000,
+        "name": {
+          "vi": "Ô Ăn Quan Ma · Bộ hộp đầy đủ — Phiên bản giới hạn",
+          "en": "Ô Ăn Quan Ma · Full boxed set — Limited edition"
+        },
+        "img": {
+          "vi": [
+            "assets/box/vi_front.webp",
+            "assets/box/vi_open.webp",
+            "assets/box/vi_exploded.webp",
+            "assets/box/vi_back.webp"
+          ],
+          "en": [
+            "assets/box/en_front.webp",
+            "assets/box/en_open.webp",
+            "assets/box/en_exploded.webp",
+            "assets/box/en_back.webp"
+          ]
+        }
+      },
+      "figures": [
+        {
+          "id": "minh",
+          "side": "h",
+          "price": 50000,
+          "name": {
+            "vi": "Minh",
+            "en": "Minh"
+          },
+          "spell": {
+            "vi": "ĐỔI CHIỀU",
+            "en": "REVERSE"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Lần đầu tiên phải bốc ô để rải tiếp, bạn tự động rải ngược chiều lại. Lượt đó không có lần rải tiếp nào thì phép chưa mất.",
+            "en": "The first time you pick up a pit to keep sowing, you automatically sow back the other way. If that turn has no relay, the spell is not used up."
+          },
+          "note": {
+            "vi": "\"Quay đầu!\" · Anh shipper thuộc từng ngõ tắt. Từng nghe tiếng gọi sau lưng và quay đầu xe kịp lúc.",
+            "en": "\"Turn back!\" · A delivery rider who knows every shortcut. He once heard a voice behind him and turned back just in time."
+          },
+          "art": "assets/art/minh.webp",
+          "fig": "assets/fig/minh.webp",
+          "fig_x": "assets/fig/minh_x.webp",
+          "quote": {
+            "vi": "Quay đầu!",
+            "en": "Turn back!"
+          }
+        },
+        {
+          "id": "hanh",
+          "side": "h",
+          "price": 50000,
+          "name": {
+            "vi": "Hạnh",
+            "en": "Hạnh"
+          },
+          "spell": {
+            "vi": "KÉO HỒN",
+            "en": "PULL SOULS"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Chỉ dùng khi bạn đang ít điểm hơn: bốc 1 ô dân của đối thủ (bạn chọn ô) và rải như ô của mình.",
+            "en": "Only while you have fewer points: pick up one of your opponent's small pits (your choice) and sow it as your own."
+          },
+          "note": {
+            "vi": "\"Về đây!\" · Cô y tá trực đêm, đã kéo bao người về từ cõi chết.",
+            "en": "\"Come back here!\" · A night-shift nurse who has pulled many people back from death."
+          },
+          "art": "assets/art/hanh.webp",
+          "fig": "assets/fig/hanh.webp",
+          "fig_x": "assets/fig/hanh_x.webp",
+          "quote": {
+            "vi": "Về đây!",
+            "en": "Come back here!"
+          }
+        },
+        {
+          "id": "tu",
+          "side": "h",
+          "price": 50000,
+          "name": {
+            "vi": "Tú",
+            "en": "Tú"
+          },
+          "spell": {
+            "vi": "BAY SANG",
+            "en": "FLY OVER"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Hồn đầu tiên nhảy qua 1 ô (kể cả ô quan), rồi rải tiếp như thường.",
+            "en": "The first soul jumps over 1 pit (Quan pits too), then sow as usual."
+          },
+          "note": {
+            "vi": "\"Nhảy qua!\" · Cậu học trò mê nhảy mái phố cổ. Vào ván để giành lại hồn em gái bị Ma Lai bắt.",
+            "en": "\"Jump over!\" · A schoolboy who leaps across Old Quarter rooftops. He plays to win back the sister the Flying Head took."
+          },
+          "art": "assets/art/tu.webp",
+          "fig": "assets/fig/tu.webp",
+          "fig_x": "assets/fig/tu_x.webp",
+          "quote": {
+            "vi": "Nhảy qua!",
+            "en": "Jump over!"
+          }
+        },
+        {
+          "id": "vy",
+          "side": "h",
+          "price": 50000,
+          "name": {
+            "vi": "Vy",
+            "en": "Vy"
+          },
+          "spell": {
+            "vi": "THÊM LƯỢT",
+            "en": "EXTRA TURN"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Rải xong lượt này, bạn đi thêm 1 lượt nữa. Lượt thêm không dùng phép.",
+            "en": "After this turn you play one more turn. No spell in the extra turn."
+          },
+          "note": {
+            "vi": "\"Thêm hơi nữa!\" · Cô gái bơi hồ Gươm, nín thở lâu hơn ai hết.",
+            "en": "\"One more breath!\" · A Hoàn Kiếm Lake swimmer who holds her breath longer than anyone."
+          },
+          "art": "assets/art/vy.webp",
+          "fig": "assets/fig/vy.webp",
+          "fig_x": "assets/fig/vy_x.webp",
+          "quote": {
+            "vi": "Thêm hơi nữa!",
+            "en": "One more breath!"
+          }
+        },
+        {
+          "id": "co_lan",
+          "side": "h",
+          "price": 50000,
+          "name": {
+            "vi": "Cô Lan",
+            "en": "Auntie Lan"
+          },
+          "spell": {
+            "vi": "ĐỔI GÁNH",
+            "en": "SWAP BASKETS"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Trước khi bốc, đổi toàn bộ hồn giữa 2 ô của bạn, rồi rải như thường.",
+            "en": "Before you pick up, swap all the souls of 2 of your pits, then sow as usual."
+          },
+          "note": {
+            "vi": "\"Đổi gánh!\" · Cô bán hàng rong, hai vai hai thúng. Quyết lấy lại phần cơm cúng của cả phố.",
+            "en": "\"Swap baskets!\" · A street vendor with a basket on each end of her pole. She wants the street's offerings back."
+          },
+          "art": "assets/art/co_lan.webp",
+          "fig": "assets/fig/co_lan.webp",
+          "fig_x": "assets/fig/co_lan_x.webp",
+          "quote": {
+            "vi": "Đổi gánh!",
+            "en": "Swap baskets!"
+          }
+        },
+        {
+          "id": "hung",
+          "side": "h",
+          "price": 50000,
+          "name": {
+            "vi": "Chú Hùng",
+            "en": "Uncle Hùng"
+          },
+          "spell": {
+            "vi": "CHẶN ĐƯỜNG",
+            "en": "ROADBLOCK"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Cả lượt này, hồn của bạn đi qua các ô dân của đối thủ mà không thả lại: chỉ thả vào ô của bạn và ô quan.",
+            "en": "For this whole turn your souls pass over your opponent's small pits without dropping: only into your own pits and the Quan pits."
+          },
+          "note": {
+            "vi": "\"Dừng lại!\" · Cảnh sát giao thông về hưu. Chỉ giơ tay là cả ngã tư đứng lại.",
+            "en": "\"Stop right there!\" · A retired traffic officer. One raised hand and the whole crossroads stops."
+          },
+          "art": "assets/art/hung.webp",
+          "fig": "assets/fig/hung.webp",
+          "fig_x": "assets/fig/hung_x.webp",
+          "quote": {
+            "vi": "Dừng lại!",
+            "en": "Stop right there!"
+          }
+        },
+        {
+          "id": "ma_tranh",
+          "side": "g",
+          "price": 50000,
+          "name": {
+            "vi": "Ma Trành",
+            "en": "Tiger Thrall"
+          },
+          "spell": {
+            "vi": "ĐỔI CHIỀU",
+            "en": "REVERSE"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Lần đầu tiên phải bốc ô để rải tiếp, bạn tự động rải ngược chiều lại. Lượt đó không có lần rải tiếp nào thì phép chưa mất.",
+            "en": "The first time you pick up a pit to keep sowing, you automatically sow back the other way. If that turn has no relay, the spell is not used up."
+          },
+          "note": {
+            "vi": "\"Ai gọi đấy?\" · Gọi tên người từ sau lưng, dụ họ quay đầu đi lạc.",
+            "en": "\"Who's calling?\" · Calls your name from behind and lures you the wrong way."
+          },
+          "art": "assets/art/ma_tranh.webp",
+          "fig": "assets/fig/ma_tranh.webp",
+          "fig_x": "assets/fig/ma_tranh_x.webp",
+          "quote": {
+            "vi": "Ai gọi đấy?",
+            "en": "Who's calling?"
+          }
+        },
+        {
+          "id": "co_ao_trang",
+          "side": "g",
+          "price": 50000,
+          "name": {
+            "vi": "Cô Áo Trắng",
+            "en": "Lady in White"
+          },
+          "spell": {
+            "vi": "KÉO HỒN",
+            "en": "PULL SOULS"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Chỉ dùng khi bạn đang ít điểm hơn: bốc 1 ô dân của đối thủ (bạn chọn ô) và rải như ô của mình.",
+            "en": "Only while you have fewer points: pick up one of your opponent's small pits (your choice) and sow it as your own."
+          },
+          "note": {
+            "vi": "\"Cho đi nhờ một đoạn...\" · Cô gái áo trắng xin đi nhờ, rồi kéo người theo mình.",
+            "en": "\"Give me a ride...\" · The girl in white who asks for a ride, then takes you with her."
+          },
+          "art": "assets/art/co_ao_trang.webp",
+          "fig": "assets/fig/co_ao_trang.webp",
+          "fig_x": "assets/fig/co_ao_trang_x.webp",
+          "quote": {
+            "vi": "Cho đi nhờ một đoạn...",
+            "en": "Give me a ride..."
+          }
+        },
+        {
+          "id": "ma_lai",
+          "side": "g",
+          "price": 50000,
+          "name": {
+            "vi": "Ma Lai",
+            "en": "Flying Head"
+          },
+          "spell": {
+            "vi": "BAY SANG",
+            "en": "FLY OVER"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Hồn đầu tiên nhảy qua 1 ô (kể cả ô quan), rồi rải tiếp như thường.",
+            "en": "The first soul jumps over 1 pit (Quan pits too), then sow as usual."
+          },
+          "note": {
+            "vi": "\"Bay đi!\" · Cái đầu bay đêm đêm lượn qua mái nhà tìm bữa.",
+            "en": "\"Fly!\" · A floating head that glides over the rooftops at night, looking for a meal."
+          },
+          "art": "assets/art/ma_lai.webp",
+          "fig": "assets/fig/ma_lai.webp",
+          "fig_x": "assets/fig/ma_lai_x.webp",
+          "quote": {
+            "vi": "Bay đi!",
+            "en": "Fly!"
+          }
+        },
+        {
+          "id": "ma_da",
+          "side": "g",
+          "price": 50000,
+          "name": {
+            "vi": "Ma Da",
+            "en": "Water Wraith"
+          },
+          "spell": {
+            "vi": "THÊM LƯỢT",
+            "en": "EXTRA TURN"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Rải xong lượt này, bạn đi thêm 1 lượt nữa. Lượt thêm không dùng phép.",
+            "en": "After this turn you play one more turn. No spell in the extra turn."
+          },
+          "note": {
+            "vi": "\"Xuống thêm lần nữa!\" · Ma dưới hồ, kéo chân người xuống thêm lần nữa.",
+            "en": "\"Down once more!\" · The lake wraith that pulls swimmers down one more time."
+          },
+          "art": "assets/art/ma_da.webp",
+          "fig": "assets/fig/ma_da.webp",
+          "fig_x": "assets/fig/ma_da_x.webp",
+          "quote": {
+            "vi": "Xuống thêm lần nữa!",
+            "en": "Down once more!"
+          }
+        },
+        {
+          "id": "ma_xo",
+          "side": "g",
+          "price": 50000,
+          "name": {
+            "vi": "Ma Xó",
+            "en": "Corner Spirit"
+          },
+          "spell": {
+            "vi": "ĐỔI GÁNH",
+            "en": "SWAP BASKETS"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Trước khi bốc, đổi toàn bộ hồn giữa 2 ô của bạn, rồi rải như thường.",
+            "en": "Before you pick up, swap all the souls of 2 of your pits, then sow as usual."
+          },
+          "note": {
+            "vi": "\"Hai tay hai bát!\" · Hồn ma góc bếp, ăn vụng bằng cả hai tay.",
+            "en": "\"Two hands, two bowls!\" · The kitchen-corner spirit that steals food with both hands."
+          },
+          "art": "assets/art/ma_xo.webp",
+          "fig": "assets/fig/ma_xo.webp",
+          "fig_x": "assets/fig/ma_xo_x.webp",
+          "quote": {
+            "vi": "Hai tay hai bát!",
+            "en": "Two hands, two bowls!"
+          }
+        },
+        {
+          "id": "quy_nhap_trang",
+          "side": "g",
+          "price": 50000,
+          "name": {
+            "vi": "Quỷ Nhập Tràng",
+            "en": "Risen Corpse"
+          },
+          "spell": {
+            "vi": "CHẶN ĐƯỜNG",
+            "en": "ROADBLOCK"
+          },
+          "kind": {
+            "vi": "Phép · dùng 1 lần mỗi ván",
+            "en": "Spell · once per game"
+          },
+          "text": {
+            "vi": "Cả lượt này, hồn của bạn đi qua các ô dân của đối thủ mà không thả lại: chỉ thả vào ô của bạn và ô quan.",
+            "en": "For this whole turn your souls pass over your opponent's small pits without dropping: only into your own pits and the Quan pits."
+          },
+          "note": {
+            "vi": "\"Đứng im!\" · Cái xác đứng sững giữa đường, không ai đẩy nổi.",
+            "en": "\"Freeze!\" · A corpse frozen in the road that nobody can move."
+          },
+          "art": "assets/art/quy_nhap_trang.webp",
+          "fig": "assets/fig/quy_nhap_trang.webp",
+          "fig_x": "assets/fig/quy_nhap_trang_x.webp",
+          "quote": {
+            "vi": "Đứng im!",
+            "en": "Freeze!"
+          }
+        },
+        {
+          "id": "bach_ma",
+          "side": "q",
+          "price": 50000,
+          "name": {
+            "vi": "Bạch Mã",
+            "en": "Bạch Mã"
+          },
+          "spell": {
+            "vi": "QUAN NON",
+            "en": "YOUNG QUAN"
+          },
+          "kind": {
+            "vi": "Thần canh ô quan · giữ luật",
+            "en": "Quan guardian · keeps the rule"
+          },
+          "text": {
+            "vi": "Ô quan bên cạnh ta chưa đủ 10 viên (đếm cả Hồn Quan) thì không ai ăn được.",
+            "en": "Nobody captures the Quan pit beside me until it holds 10 pieces, Quan soul included."
+          },
+          "note": {
+            "vi": "Bạch Mã canh ô quan phe Người.",
+            "en": "Guards the Humans' Quan pit."
+          },
+          "art": "assets/art/bach_ma.webp",
+          "fig": "assets/fig/bach_ma.webp",
+          "fig_x": "assets/fig/bach_ma_x.webp"
+        },
+        {
+          "id": "cao_bien",
+          "side": "q",
+          "price": 50000,
+          "name": {
+            "vi": "Cao Biền",
+            "en": "Cao Biền"
+          },
+          "spell": {
+            "vi": "QUAN NON",
+            "en": "YOUNG QUAN"
+          },
+          "kind": {
+            "vi": "Thần canh ô quan · giữ luật",
+            "en": "Quan guardian · keeps the rule"
+          },
+          "text": {
+            "vi": "Ô quan bên cạnh ta chưa đủ 10 viên (đếm cả Hồn Quan) thì không ai ăn được.",
+            "en": "Nobody captures the Quan pit beside me until it holds 10 pieces, Quan soul included."
+          },
+          "note": {
+            "vi": "Cao Biền canh ô quan phe Ma.",
+            "en": "Guards the Ghosts' Quan pit."
+          },
+          "art": "assets/art/cao_bien.webp",
+          "fig": "assets/fig/cao_bien.webp",
+          "fig_x": "assets/fig/cao_bien_x.webp"
+        }
+      ],
+      "bundles": [
+        {
+          "id": "pack-humans",
+          "price": 270000,
+          "items": [
+            "minh",
+            "hanh",
+            "tu",
+            "vy",
+            "co_lan",
+            "hung"
+          ],
+          "name": {
+            "vi": "Trọn phe Người (6 tượng)",
+            "en": "All Humans (6 figures)"
+          },
+          "img": "assets/media/lineup_hum.webp"
+        },
+        {
+          "id": "pack-ghosts",
+          "price": 270000,
+          "items": [
+            "ma_tranh",
+            "co_ao_trang",
+            "ma_lai",
+            "ma_da",
+            "ma_xo",
+            "quy_nhap_trang"
+          ],
+          "name": {
+            "vi": "Trọn phe Ma (6 tượng)",
+            "en": "All Ghosts (6 figures)"
+          },
+          "img": "assets/media/lineup_gho.webp"
+        },
+        {
+          "id": "pack-guardians",
+          "price": 90000,
+          "items": [
+            "bach_ma",
+            "cao_bien"
+          ],
+          "name": {
+            "vi": "Cặp thần canh Quan",
+            "en": "Guardian pair"
+          },
+          "img": null
+        }
+      ],
+      "duo_price": 90000,
+      "card": {
+        "page": "o-an-quan-ma.html",
+        "try": "choi-thu/",
+        "img": "assets/media/poster_sm.webp",
+        "old": 890000,
+        "badge": {
+          "vi": "Bán chạy",
+          "en": "Bestseller"
+        },
+        "tone": "night",
+        "tag": {
+          "vi": "Chiến thuật đối kháng: rải hồn, dùng phép, giành ô Quan trước khi gà gáy. 14 tượng clicker, 2 phe Người và Ma.",
+          "en": "Head-to-head strategy: sow souls, cast spells, win the Quan pits before the rooster crows. 14 clicker figures, Humans vs Ghosts."
+        },
+        "chips": {
+          "vi": [
+            "2 người",
+            "Từ 10 tuổi",
+            "15–25 phút",
+            "14 tượng"
+          ],
+          "en": [
+            "2 players",
+            "Ages 10+",
+            "15–25 min",
+            "14 figures"
+          ]
+        }
+      }
     },
-    "img": {
-     "vi": [
-      "assets/box/vi_front.webp",
-      "assets/box/vi_open.webp",
-      "assets/box/vi_exploded.webp",
-      "assets/box/vi_back.webp"
-     ],
-     "en": [
-      "assets/box/en_front.webp",
-      "assets/box/en_open.webp",
-      "assets/box/en_exploded.webp",
-      "assets/box/en_back.webp"
-     ]
+    {
+      "id": "bau-cua-tach",
+      "status": "preorder",
+      "name": {
+        "vi": "Bầu Cua Tách!",
+        "en": "Bau Cua Tak!"
+      },
+      "sub": {
+        "vi": "Đua xúc xắc dân gian",
+        "en": "A folk dice race"
+      },
+      "box": {
+        "id": "bct-box",
+        "price": 690000,
+        "name": {
+          "vi": "Bầu Cua Tách! · Bộ hộp đầy đủ",
+          "en": "Bau Cua Tak! · Full boxed set"
+        },
+        "img": {
+          "vi": [
+            "assets/bct/box_mockup.webp?v=4",
+            "assets/bct/board.webp?v=4",
+            "assets/bct/box_lid.webp?v=4",
+            "assets/bct/parts.webp?v=4",
+            "assets/bct/cards.webp?v=4",
+            "assets/bct/box_bottom.webp?v=4"
+          ],
+          "en": [
+            "assets/bct/box_mockup.webp?v=4",
+            "assets/bct/board.webp?v=4",
+            "assets/bct/box_lid.webp?v=4",
+            "assets/bct/parts.webp?v=4",
+            "assets/bct/cards.webp?v=4",
+            "assets/bct/box_bottom.webp?v=4"
+          ]
+        }
+      },
+      "figures": [
+        {
+          "id": "bct_bau",
+          "side": "a",
+          "price": 60000,
+          "name": {
+            "vi": "Bầu",
+            "en": "Gourd"
+          },
+          "spell": {
+            "vi": "CLICKER",
+            "en": "CLICKER"
+          },
+          "kind": {
+            "vi": "Làn xanh lá",
+            "en": "Green lane"
+          },
+          "text": {
+            "vi": "Lăn tròn, cười tươi. Bầu có tấm đế phẳng chắc chân, bấm là kêu \"tách\".",
+            "en": "Rolls along with a grin. A flat sturdy footing, and it clicks when pressed."
+          },
+          "note": {
+            "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+            "en": "Cherry MX key-switch base · it clicks"
+          },
+          "art": "assets/bct/card_bau.webp?v=4",
+          "fig": "assets/bct/fig_bau.webp",
+          "fig_x": "assets/bct/x_bau.webp"
+        },
+        {
+          "id": "bct_cua",
+          "side": "a",
+          "price": 60000,
+          "name": {
+            "vi": "Cua",
+            "en": "Crab"
+          },
+          "spell": {
+            "vi": "CLICKER",
+            "en": "CLICKER"
+          },
+          "kind": {
+            "vi": "Làn đỏ",
+            "en": "Red lane"
+          },
+          "text": {
+            "vi": "Bò ngang, giơ hai càng to. Thân đỏ in liền, mặt pixel cắm chốt.",
+            "en": "Scuttles sideways with two big claws. Solid red body, pixel face on pins."
+          },
+          "note": {
+            "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+            "en": "Cherry MX key-switch base · it clicks"
+          },
+          "art": "assets/bct/card_cua.webp?v=4",
+          "fig": "assets/bct/fig_cua.webp",
+          "fig_x": "assets/bct/x_cua.webp"
+        },
+        {
+          "id": "bct_tom",
+          "side": "a",
+          "price": 60000,
+          "name": {
+            "vi": "Tôm",
+            "en": "Shrimp"
+          },
+          "spell": {
+            "vi": "CLICKER",
+            "en": "CLICKER"
+          },
+          "kind": {
+            "vi": "Làn vàng",
+            "en": "Yellow lane"
+          },
+          "text": {
+            "vi": "Búng càng cong mình, râu dày ôm sát đầu cho chắc tay.",
+            "en": "Curled and ready to flick, with thick antennae hugging its head."
+          },
+          "note": {
+            "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+            "en": "Cherry MX key-switch base · it clicks"
+          },
+          "art": "assets/bct/card_tom.webp?v=4",
+          "fig": "assets/bct/fig_tom.webp",
+          "fig_x": "assets/bct/x_tom.webp"
+        },
+        {
+          "id": "bct_ca",
+          "side": "a",
+          "price": 60000,
+          "name": {
+            "vi": "Cá",
+            "en": "Fish"
+          },
+          "spell": {
+            "vi": "CLICKER",
+            "en": "CLICKER"
+          },
+          "kind": {
+            "vi": "Làn xanh dương",
+            "en": "Blue lane"
+          },
+          "text": {
+            "vi": "Quẫy đuôi trên bọt sóng trắng, hai mặt pixel hai bên.",
+            "en": "Leaps over a white splash, with a pixel face on each side."
+          },
+          "note": {
+            "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+            "en": "Cherry MX key-switch base · it clicks"
+          },
+          "art": "assets/bct/card_ca.webp?v=4",
+          "fig": "assets/bct/fig_ca.webp",
+          "fig_x": "assets/bct/x_ca.webp"
+        },
+        {
+          "id": "bct_ga",
+          "side": "a",
+          "price": 60000,
+          "name": {
+            "vi": "Gà",
+            "en": "Rooster"
+          },
+          "spell": {
+            "vi": "CLICKER",
+            "en": "CLICKER"
+          },
+          "kind": {
+            "vi": "Làn trắng",
+            "en": "White lane"
+          },
+          "text": {
+            "vi": "Mào đỏ, chân vàng liền tấm bàn chân, gáy sáng gọi trận.",
+            "en": "Red comb, yellow legs on one foot plate, crows to start the race."
+          },
+          "note": {
+            "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+            "en": "Cherry MX key-switch base · it clicks"
+          },
+          "art": "assets/bct/card_ga.webp?v=4",
+          "fig": "assets/bct/fig_ga.webp",
+          "fig_x": "assets/bct/x_ga.webp"
+        },
+        {
+          "id": "bct_nai",
+          "side": "a",
+          "price": 60000,
+          "name": {
+            "vi": "Nai",
+            "en": "Deer"
+          },
+          "spell": {
+            "vi": "CLICKER",
+            "en": "CLICKER"
+          },
+          "kind": {
+            "vi": "Làn đen",
+            "en": "Black lane"
+          },
+          "text": {
+            "vi": "Gạc vàng, bốn chân 3×3 khối liền tấm móng, đứng vững.",
+            "en": "Yellow antlers, four chunky legs on a hoof plate, stands firm."
+          },
+          "note": {
+            "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
+            "en": "Cherry MX key-switch base · it clicks"
+          },
+          "art": "assets/bct/card_nai.webp?v=4",
+          "fig": "assets/bct/fig_nai.webp",
+          "fig_x": "assets/bct/x_nai.webp"
+        }
+      ],
+      "bundles": [
+        {
+          "id": "bct-pack6",
+          "price": 330000,
+          "items": [
+            "bct_bau",
+            "bct_cua",
+            "bct_tom",
+            "bct_ca",
+            "bct_ga",
+            "bct_nai"
+          ],
+          "name": {
+            "vi": "Trọn bộ 6 tượng clicker",
+            "en": "All 6 clicker figures"
+          },
+          "img": "assets/bct/lineup.webp"
+        }
+      ],
+      "card": {
+        "page": "bau-cua-tach.html",
+        "try": "choi-bau-cua.html",
+        "img": "assets/bct/hero.webp",
+        "old": null,
+        "badge": {
+          "vi": "Mới",
+          "en": "New"
+        },
+        "tone": "day",
+        "tag": {
+          "vi": "Đua xúc xắc cho cả nhà, luật 3 bước: lắc bát, ra đôi là đập Mõ, bấm \"tách\" đẩy con vật bí mật của bạn về Đình.",
+          "en": "A family dice race in 3 steps: shake the bowl, slap the Mõ on a pair, click your secret animal home to the temple."
+        },
+        "chips": {
+          "vi": [
+            "2–6 người",
+            "Từ 8 tuổi",
+            "10–15 phút",
+            "6 tượng"
+          ],
+          "en": [
+            "2–6 players",
+            "Ages 8+",
+            "10–15 min",
+            "6 figures"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dai-chien-lanh-tho",
+      "status": "preorder",
+      "name": {
+        "vi": "Đại Chiến Lãnh Thổ",
+        "en": "Pixel Territory Wars"
+      },
+      "sub": {
+        "vi": "Boardgame chiến thuật đối kháng",
+        "en": "A versus strategy boardgame"
+      },
+      "box": {
+        "id": "dclt-box",
+        "price": 350000,
+        "name": {
+          "vi": "Đại Chiến Lãnh Thổ · Bộ hộp đầy đủ",
+          "en": "Pixel Territory Wars · Full boxed set"
+        },
+        "img": {
+          "vi": [
+            "assets/dclt/box.webp",
+            "assets/dclt/board_vi.webp",
+            "assets/dclt/components.webp",
+            "assets/dclt/hero.webp",
+            "assets/dclt/lid.webp",
+            "assets/dclt/bottom.webp"
+          ],
+          "en": [
+            "assets/dclt/box.webp",
+            "assets/dclt/board_en.webp",
+            "assets/dclt/components.webp",
+            "assets/dclt/hero.webp",
+            "assets/dclt/lid.webp",
+            "assets/dclt/bottom.webp"
+          ]
+        }
+      },
+      "figures": [],
+      "bundles": [],
+      "card": {
+        "page": "dai-chien-lanh-tho.html",
+        "try": "choi-dai-chien.html",
+        "img": "assets/dclt/box.webp",
+        "old": null,
+        "badge": {
+          "vi": "Mới ra mắt",
+          "en": "Just launched"
+        },
+        "tone": "day",
+        "tag": {
+          "vi": "4 phe pixel tranh Quần đảo Pixel: mua đất, cắm cờ, xây doanh trại, cầm tướng bấm “TÁCH!” để thách đấu. Mỗi phe 1 tướng clicker + xe tăng, máy bay, pháo.",
+          "en": "4 pixel armies fight for the Pixel Islands: buy land, plant flags, build barracks, press your general, “CLICK!”, to challenge. Each army: a clicker general + tank, plane, cannon."
+        },
+        "chips": {
+          "vi": [
+            "2–4 người",
+            "Từ 7 tuổi",
+            "30–75 phút",
+            "4 tướng + 12 vũ khí"
+          ],
+          "en": [
+            "2–4 players",
+            "Ages 7+",
+            "30–75 min",
+            "4 generals + 12 weapons"
+          ]
+        }
+      }
     }
-   },
-   "figures": [
+  ],
+  "upcoming": [
     {
-     "id": "minh",
-     "side": "h",
-     "price": 50000,
-     "name": {
-      "vi": "Minh",
-      "en": "Minh"
-     },
-     "spell": {
-      "vi": "ĐỔI CHIỀU",
-      "en": "REVERSE"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Lúc bốc ô để rải tiếp, bạn được quay ngược chiều rải 1 lần.",
-      "en": "When you pick up a pit to keep sowing, you may sow back the other way, once."
-     },
-     "note": {
-      "vi": "\"Quay đầu!\" · Anh shipper thuộc từng ngõ tắt. Từng nghe tiếng gọi sau lưng và quay đầu xe kịp lúc.",
-      "en": "\"Turn back!\" · A delivery rider who knows every shortcut. He once heard a voice behind him and turned back just in time."
-     },
-     "art": "assets/art/minh.webp",
-     "fig": "assets/fig/minh.webp",
-     "fig_x": "assets/fig/minh_x.webp",
-     "quote": {
-      "vi": "Quay đầu!",
-      "en": "Turn back!"
-     }
+      "name": {
+        "vi": "Kaiju Clash Hạ Long",
+        "en": "Kaiju Clash Hạ Long"
+      }
     },
     {
-     "id": "hanh",
-     "side": "h",
-     "price": 50000,
-     "name": {
-      "vi": "Hạnh",
-      "en": "Hạnh"
-     },
-     "spell": {
-      "vi": "KÉO HỒN",
-      "en": "PULL A SOUL"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Trước khi bốc, chuyển 1 hồn từ một ô dân của đối thủ vào ô bạn sắp bốc.",
-      "en": "Before you pick up, move 1 soul from one of your opponent's small pits into the pit you are about to pick up."
-     },
-     "note": {
-      "vi": "\"Về đây!\" · Cô y tá trực đêm, đã kéo bao người về từ cõi chết.",
-      "en": "\"Come back here!\" · A night-shift nurse who has pulled many people back from death."
-     },
-     "art": "assets/art/hanh.webp",
-     "fig": "assets/fig/hanh.webp",
-     "fig_x": "assets/fig/hanh_x.webp",
-     "quote": {
-      "vi": "Về đây!",
-      "en": "Come back here!"
-     }
-    },
-    {
-     "id": "tu",
-     "side": "h",
-     "price": 50000,
-     "name": {
-      "vi": "Tú",
-      "en": "Tú"
-     },
-     "spell": {
-      "vi": "BAY SANG",
-      "en": "FLY OVER"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Hồn đầu tiên nhảy qua 1 ô (kể cả ô quan), rồi rải tiếp như thường.",
-      "en": "The first soul jumps over 1 pit (Quan pits too), then sow as usual."
-     },
-     "note": {
-      "vi": "\"Nhảy qua!\" · Cậu học trò mê nhảy mái phố cổ. Vào ván để giành lại hồn em gái bị Ma Lai bắt.",
-      "en": "\"Jump over!\" · A schoolboy who leaps across Old Quarter rooftops. He plays to win back the sister the Flying Head took."
-     },
-     "art": "assets/art/tu.webp",
-     "fig": "assets/fig/tu.webp",
-     "fig_x": "assets/fig/tu_x.webp",
-     "quote": {
-      "vi": "Nhảy qua!",
-      "en": "Jump over!"
-     }
-    },
-    {
-     "id": "vy",
-     "side": "h",
-     "price": 50000,
-     "name": {
-      "vi": "Vy",
-      "en": "Vy"
-     },
-     "spell": {
-      "vi": "THÊM LƯỢT",
-      "en": "EXTRA TURN"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Rải xong lượt này, bạn đi thêm 1 lượt nữa. Lượt thêm không dùng phép.",
-      "en": "After this turn you play one more turn. No spell in the extra turn."
-     },
-     "note": {
-      "vi": "\"Thêm hơi nữa!\" · Cô gái bơi hồ Gươm, nín thở lâu hơn ai hết.",
-      "en": "\"One more breath!\" · A Hoàn Kiếm Lake swimmer who holds her breath longer than anyone."
-     },
-     "art": "assets/art/vy.webp",
-     "fig": "assets/fig/vy.webp",
-     "fig_x": "assets/fig/vy_x.webp",
-     "quote": {
-      "vi": "Thêm hơi nữa!",
-      "en": "One more breath!"
-     }
-    },
-    {
-     "id": "co_lan",
-     "side": "h",
-     "price": 50000,
-     "name": {
-      "vi": "Cô Lan",
-      "en": "Auntie Lan"
-     },
-     "spell": {
-      "vi": "GÁNH ĐÔI",
-      "en": "CARRY TWO"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Bốc ô bạn chọn và cả ô của bạn ngay kế bên theo chiều rải, rồi rải tiếp từ ô kế bên.",
-      "en": "Pick up the pit you chose and your own pit right next to it in the sowing direction, then keep sowing from that pit."
-     },
-     "note": {
-      "vi": "\"Gánh cả đôi!\" · Cô bán hàng rong, hai vai hai thúng. Quyết lấy lại phần cơm cúng của cả phố.",
-      "en": "\"Both baskets!\" · A street vendor with a basket on each end of her pole. She wants the street's offerings back."
-     },
-     "art": "assets/art/co_lan.webp",
-     "fig": "assets/fig/co_lan.webp",
-     "fig_x": "assets/fig/co_lan_x.webp",
-     "quote": {
-      "vi": "Gánh cả đôi!",
-      "en": "Both baskets!"
-     }
-    },
-    {
-     "id": "hung",
-     "side": "h",
-     "price": 50000,
-     "name": {
-      "vi": "Chú Hùng",
-      "en": "Uncle Hùng"
-     },
-     "spell": {
-      "vi": "DỪNG TAY",
-      "en": "STOP"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Khi phải bốc ô để rải tiếp, bạn được dừng lại và ăn luôn ô đó.",
-      "en": "When you would pick up a pit to keep sowing, you may stop and capture that pit."
-     },
-     "note": {
-      "vi": "\"Dừng lại!\" · Cảnh sát giao thông về hưu. Chỉ giơ tay là cả ngã tư đứng lại.",
-      "en": "\"Stop right there!\" · A retired traffic officer. One raised hand and the whole crossroads stops."
-     },
-     "art": "assets/art/hung.webp",
-     "fig": "assets/fig/hung.webp",
-     "fig_x": "assets/fig/hung_x.webp",
-     "quote": {
-      "vi": "Dừng lại!",
-      "en": "Stop right there!"
-     }
-    },
-    {
-     "id": "ma_tranh",
-     "side": "g",
-     "price": 50000,
-     "name": {
-      "vi": "Ma Trành",
-      "en": "Tiger Thrall"
-     },
-     "spell": {
-      "vi": "ĐỔI CHIỀU",
-      "en": "REVERSE"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Lúc bốc ô để rải tiếp, bạn được quay ngược chiều rải 1 lần.",
-      "en": "When you pick up a pit to keep sowing, you may sow back the other way, once."
-     },
-     "note": {
-      "vi": "\"Ai gọi đấy?\" · Gọi tên người từ sau lưng, dụ họ quay đầu đi lạc.",
-      "en": "\"Who's calling?\" · Calls your name from behind and lures you the wrong way."
-     },
-     "art": "assets/art/ma_tranh.webp",
-     "fig": "assets/fig/ma_tranh.webp",
-     "fig_x": "assets/fig/ma_tranh_x.webp",
-     "quote": {
-      "vi": "Ai gọi đấy?",
-      "en": "Who's calling?"
-     }
-    },
-    {
-     "id": "co_ao_trang",
-     "side": "g",
-     "price": 50000,
-     "name": {
-      "vi": "Cô Áo Trắng",
-      "en": "Lady in White"
-     },
-     "spell": {
-      "vi": "KÉO HỒN",
-      "en": "PULL A SOUL"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Trước khi bốc, chuyển 1 hồn từ một ô dân của đối thủ vào ô bạn sắp bốc.",
-      "en": "Before you pick up, move 1 soul from one of your opponent's small pits into the pit you are about to pick up."
-     },
-     "note": {
-      "vi": "\"Cho đi nhờ một đoạn...\" · Cô gái áo trắng xin đi nhờ, rồi kéo người theo mình.",
-      "en": "\"Give me a ride...\" · The girl in white who asks for a ride, then takes you with her."
-     },
-     "art": "assets/art/co_ao_trang.webp",
-     "fig": "assets/fig/co_ao_trang.webp",
-     "fig_x": "assets/fig/co_ao_trang_x.webp",
-     "quote": {
-      "vi": "Cho đi nhờ một đoạn...",
-      "en": "Give me a ride..."
-     }
-    },
-    {
-     "id": "ma_lai",
-     "side": "g",
-     "price": 50000,
-     "name": {
-      "vi": "Ma Lai",
-      "en": "Flying Head"
-     },
-     "spell": {
-      "vi": "BAY SANG",
-      "en": "FLY OVER"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Hồn đầu tiên nhảy qua 1 ô (kể cả ô quan), rồi rải tiếp như thường.",
-      "en": "The first soul jumps over 1 pit (Quan pits too), then sow as usual."
-     },
-     "note": {
-      "vi": "\"Bay đi!\" · Cái đầu bay đêm đêm lượn qua mái nhà tìm bữa.",
-      "en": "\"Fly!\" · A floating head that glides over the rooftops at night, looking for a meal."
-     },
-     "art": "assets/art/ma_lai.webp",
-     "fig": "assets/fig/ma_lai.webp",
-     "fig_x": "assets/fig/ma_lai_x.webp",
-     "quote": {
-      "vi": "Bay đi!",
-      "en": "Fly!"
-     }
-    },
-    {
-     "id": "ma_da",
-     "side": "g",
-     "price": 50000,
-     "name": {
-      "vi": "Ma Da",
-      "en": "Water Wraith"
-     },
-     "spell": {
-      "vi": "THÊM LƯỢT",
-      "en": "EXTRA TURN"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Rải xong lượt này, bạn đi thêm 1 lượt nữa. Lượt thêm không dùng phép.",
-      "en": "After this turn you play one more turn. No spell in the extra turn."
-     },
-     "note": {
-      "vi": "\"Xuống thêm lần nữa!\" · Ma dưới hồ, kéo chân người xuống thêm lần nữa.",
-      "en": "\"Down once more!\" · The lake wraith that pulls swimmers down one more time."
-     },
-     "art": "assets/art/ma_da.webp",
-     "fig": "assets/fig/ma_da.webp",
-     "fig_x": "assets/fig/ma_da_x.webp",
-     "quote": {
-      "vi": "Xuống thêm lần nữa!",
-      "en": "Down once more!"
-     }
-    },
-    {
-     "id": "ma_xo",
-     "side": "g",
-     "price": 50000,
-     "name": {
-      "vi": "Ma Xó",
-      "en": "Corner Spirit"
-     },
-     "spell": {
-      "vi": "GÁNH ĐÔI",
-      "en": "CARRY TWO"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Bốc ô bạn chọn và cả ô của bạn ngay kế bên theo chiều rải, rồi rải tiếp từ ô kế bên.",
-      "en": "Pick up the pit you chose and your own pit right next to it in the sowing direction, then keep sowing from that pit."
-     },
-     "note": {
-      "vi": "\"Hai tay hai bát!\" · Hồn ma góc bếp, ăn vụng bằng cả hai tay.",
-      "en": "\"Two hands, two bowls!\" · The kitchen-corner spirit that steals food with both hands."
-     },
-     "art": "assets/art/ma_xo.webp",
-     "fig": "assets/fig/ma_xo.webp",
-     "fig_x": "assets/fig/ma_xo_x.webp",
-     "quote": {
-      "vi": "Hai tay hai bát!",
-      "en": "Two hands, two bowls!"
-     }
-    },
-    {
-     "id": "quy_nhap_trang",
-     "side": "g",
-     "price": 50000,
-     "name": {
-      "vi": "Quỷ Nhập Tràng",
-      "en": "Risen Corpse"
-     },
-     "spell": {
-      "vi": "DỪNG TAY",
-      "en": "STOP"
-     },
-     "kind": {
-      "vi": "Phép · dùng 1 lần mỗi ván",
-      "en": "Spell · once per game"
-     },
-     "text": {
-      "vi": "Khi phải bốc ô để rải tiếp, bạn được dừng lại và ăn luôn ô đó.",
-      "en": "When you would pick up a pit to keep sowing, you may stop and capture that pit."
-     },
-     "note": {
-      "vi": "\"Đứng im!\" · Cái xác đứng sững giữa đường, không ai đẩy nổi.",
-      "en": "\"Freeze!\" · A corpse frozen in the road that nobody can move."
-     },
-     "art": "assets/art/quy_nhap_trang.webp",
-     "fig": "assets/fig/quy_nhap_trang.webp",
-     "fig_x": "assets/fig/quy_nhap_trang_x.webp",
-     "quote": {
-      "vi": "Đứng im!",
-      "en": "Freeze!"
-     }
-    },
-    {
-     "id": "bach_ma",
-     "side": "q",
-     "price": 50000,
-     "name": {
-      "vi": "Bạch Mã",
-      "en": "Bạch Mã"
-     },
-     "spell": {
-      "vi": "QUAN NON",
-      "en": "YOUNG QUAN"
-     },
-     "kind": {
-      "vi": "Thần canh ô quan · giữ luật",
-      "en": "Quan guardian · keeps the rule"
-     },
-     "text": {
-      "vi": "Ô quan bên cạnh ta chưa đủ 10 hồn trắng thì không ai ăn được.",
-      "en": "Nobody captures the Quan pit beside me until it holds 10 white souls."
-     },
-     "note": {
-      "vi": "Bạch Mã canh ô quan phe Người.",
-      "en": "Guards the Humans' Quan pit."
-     },
-     "art": "assets/art/bach_ma.webp",
-     "fig": "assets/fig/bach_ma.webp",
-     "fig_x": "assets/fig/bach_ma_x.webp"
-    },
-    {
-     "id": "cao_bien",
-     "side": "q",
-     "price": 50000,
-     "name": {
-      "vi": "Cao Biền",
-      "en": "Cao Biền"
-     },
-     "spell": {
-      "vi": "QUAN NON",
-      "en": "YOUNG QUAN"
-     },
-     "kind": {
-      "vi": "Thần canh ô quan · giữ luật",
-      "en": "Quan guardian · keeps the rule"
-     },
-     "text": {
-      "vi": "Ô quan bên cạnh ta chưa đủ 10 hồn trắng thì không ai ăn được.",
-      "en": "Nobody captures the Quan pit beside me until it holds 10 white souls."
-     },
-     "note": {
-      "vi": "Cao Biền canh ô quan phe Ma.",
-      "en": "Guards the Ghosts' Quan pit."
-     },
-     "art": "assets/art/cao_bien.webp",
-     "fig": "assets/fig/cao_bien.webp",
-     "fig_x": "assets/fig/cao_bien_x.webp"
+      "name": {
+        "vi": "Mecha League",
+        "en": "Mecha League"
+      }
     }
-   ],
-   "bundles": [
-    {
-     "id": "pack-humans",
-     "price": 270000,
-     "items": [
-      "minh",
-      "hanh",
-      "tu",
-      "vy",
-      "co_lan",
-      "hung"
-     ],
-     "name": {
-      "vi": "Trọn phe Người (6 tượng)",
-      "en": "All Humans (6 figures)"
-     },
-     "img": "assets/media/lineup_hum.webp"
-    },
-    {
-     "id": "pack-ghosts",
-     "price": 270000,
-     "items": [
-      "ma_tranh",
-      "co_ao_trang",
-      "ma_lai",
-      "ma_da",
-      "ma_xo",
-      "quy_nhap_trang"
-     ],
-     "name": {
-      "vi": "Trọn phe Ma (6 tượng)",
-      "en": "All Ghosts (6 figures)"
-     },
-     "img": "assets/media/lineup_gho.webp"
-    },
-    {
-     "id": "pack-guardians",
-     "price": 90000,
-     "items": [
-      "bach_ma",
-      "cao_bien"
-     ],
-     "name": {
-      "vi": "Cặp thần canh Quan",
-      "en": "Guardian pair"
-     },
-     "img": null
-    }
-   ],
-   "duo_price": 90000,
-   "card": {
-    "page": "o-an-quan-ma.html",
-    "try": "choi-thu/",
-    "img": "assets/media/poster_sm.webp",
-    "old": 890000,
-    "badge": {
-     "vi": "Bán chạy",
-     "en": "Bestseller"
-    },
-    "tone": "night",
-    "tag": {
-     "vi": "Chiến thuật đối kháng: rải hồn, dùng phép, giành ô Quan trước khi gà gáy. 14 tượng clicker, 2 phe Người và Ma.",
-     "en": "Head-to-head strategy: sow souls, cast spells, win the Quan pits before the rooster crows. 14 clicker figures, Humans vs Ghosts."
-    },
-    "chips": {
-     "vi": [
-      "2 người",
-      "Từ 10 tuổi",
-      "15–25 phút",
-      "14 tượng"
-     ],
-     "en": [
-      "2 players",
-      "Ages 10+",
-      "15–25 min",
-      "14 figures"
-     ]
-    }
-   }
-  },
-  {
-   "id": "bau-cua-tach",
-   "status": "preorder",
-   "name": {
-    "vi": "Bầu Cua Tách!",
-    "en": "Bau Cua Tak!"
-   },
-   "sub": {
-    "vi": "Đua xúc xắc dân gian",
-    "en": "A folk dice race"
-   },
-   "box": {
-    "id": "bct-box",
-    "price": 690000,
-    "name": {
-     "vi": "Bầu Cua Tách! · Bộ hộp đầy đủ",
-     "en": "Bau Cua Tak! · Full boxed set"
-    },
-    "img": {
-     "vi": [
-      "assets/bct/box_mockup.webp?v=4",
-      "assets/bct/board.webp?v=4",
-      "assets/bct/box_lid.webp?v=4",
-      "assets/bct/parts.webp?v=4",
-      "assets/bct/cards.webp?v=4",
-      "assets/bct/box_bottom.webp?v=4"
-     ],
-     "en": [
-      "assets/bct/box_mockup.webp?v=4",
-      "assets/bct/board.webp?v=4",
-      "assets/bct/box_lid.webp?v=4",
-      "assets/bct/parts.webp?v=4",
-      "assets/bct/cards.webp?v=4",
-      "assets/bct/box_bottom.webp?v=4"
-     ]
-    }
-   },
-   "figures": [
-    {
-     "id": "bct_bau",
-     "side": "a",
-     "price": 60000,
-     "name": {
-      "vi": "Bầu",
-      "en": "Gourd"
-     },
-     "spell": {
-      "vi": "CLICKER",
-      "en": "CLICKER"
-     },
-     "kind": {
-      "vi": "Làn xanh lá",
-      "en": "Green lane"
-     },
-     "text": {
-      "vi": "Lăn tròn, cười tươi. Bầu có tấm đế phẳng chắc chân, bấm là kêu \"tách\".",
-      "en": "Rolls along with a grin. A flat sturdy footing, and it clicks when pressed."
-     },
-     "note": {
-      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
-      "en": "Cherry MX key-switch base · it clicks"
-     },
-     "art": "assets/bct/card_bau.webp?v=4",
-     "fig": "assets/bct/fig_bau.webp",
-     "fig_x": "assets/bct/x_bau.webp"
-    },
-    {
-     "id": "bct_cua",
-     "side": "a",
-     "price": 60000,
-     "name": {
-      "vi": "Cua",
-      "en": "Crab"
-     },
-     "spell": {
-      "vi": "CLICKER",
-      "en": "CLICKER"
-     },
-     "kind": {
-      "vi": "Làn đỏ",
-      "en": "Red lane"
-     },
-     "text": {
-      "vi": "Bò ngang, giơ hai càng to. Thân đỏ in liền, mặt pixel cắm chốt.",
-      "en": "Scuttles sideways with two big claws. Solid red body, pixel face on pins."
-     },
-     "note": {
-      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
-      "en": "Cherry MX key-switch base · it clicks"
-     },
-     "art": "assets/bct/card_cua.webp?v=4",
-     "fig": "assets/bct/fig_cua.webp",
-     "fig_x": "assets/bct/x_cua.webp"
-    },
-    {
-     "id": "bct_tom",
-     "side": "a",
-     "price": 60000,
-     "name": {
-      "vi": "Tôm",
-      "en": "Shrimp"
-     },
-     "spell": {
-      "vi": "CLICKER",
-      "en": "CLICKER"
-     },
-     "kind": {
-      "vi": "Làn vàng",
-      "en": "Yellow lane"
-     },
-     "text": {
-      "vi": "Búng càng cong mình, râu dày ôm sát đầu cho chắc tay.",
-      "en": "Curled and ready to flick, with thick antennae hugging its head."
-     },
-     "note": {
-      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
-      "en": "Cherry MX key-switch base · it clicks"
-     },
-     "art": "assets/bct/card_tom.webp?v=4",
-     "fig": "assets/bct/fig_tom.webp",
-     "fig_x": "assets/bct/x_tom.webp"
-    },
-    {
-     "id": "bct_ca",
-     "side": "a",
-     "price": 60000,
-     "name": {
-      "vi": "Cá",
-      "en": "Fish"
-     },
-     "spell": {
-      "vi": "CLICKER",
-      "en": "CLICKER"
-     },
-     "kind": {
-      "vi": "Làn xanh dương",
-      "en": "Blue lane"
-     },
-     "text": {
-      "vi": "Quẫy đuôi trên bọt sóng trắng, hai mặt pixel hai bên.",
-      "en": "Leaps over a white splash, with a pixel face on each side."
-     },
-     "note": {
-      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
-      "en": "Cherry MX key-switch base · it clicks"
-     },
-     "art": "assets/bct/card_ca.webp?v=4",
-     "fig": "assets/bct/fig_ca.webp",
-     "fig_x": "assets/bct/x_ca.webp"
-    },
-    {
-     "id": "bct_ga",
-     "side": "a",
-     "price": 60000,
-     "name": {
-      "vi": "Gà",
-      "en": "Rooster"
-     },
-     "spell": {
-      "vi": "CLICKER",
-      "en": "CLICKER"
-     },
-     "kind": {
-      "vi": "Làn trắng",
-      "en": "White lane"
-     },
-     "text": {
-      "vi": "Mào đỏ, chân vàng liền tấm bàn chân, gáy sáng gọi trận.",
-      "en": "Red comb, yellow legs on one foot plate, crows to start the race."
-     },
-     "note": {
-      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
-      "en": "Cherry MX key-switch base · it clicks"
-     },
-     "art": "assets/bct/card_ga.webp?v=4",
-     "fig": "assets/bct/fig_ga.webp",
-     "fig_x": "assets/bct/x_ga.webp"
-    },
-    {
-     "id": "bct_nai",
-     "side": "a",
-     "price": 60000,
-     "name": {
-      "vi": "Nai",
-      "en": "Deer"
-     },
-     "spell": {
-      "vi": "CLICKER",
-      "en": "CLICKER"
-     },
-     "kind": {
-      "vi": "Làn đen",
-      "en": "Black lane"
-     },
-     "text": {
-      "vi": "Gạc vàng, bốn chân 3×3 khối liền tấm móng, đứng vững.",
-      "en": "Yellow antlers, four chunky legs on a hoof plate, stands firm."
-     },
-     "note": {
-      "vi": "Đế phím cơ Cherry MX · bấm kêu \"tách\"",
-      "en": "Cherry MX key-switch base · it clicks"
-     },
-     "art": "assets/bct/card_nai.webp?v=4",
-     "fig": "assets/bct/fig_nai.webp",
-     "fig_x": "assets/bct/x_nai.webp"
-    }
-   ],
-   "bundles": [
-    {
-     "id": "bct-pack6",
-     "price": 330000,
-     "items": [
-      "bct_bau",
-      "bct_cua",
-      "bct_tom",
-      "bct_ca",
-      "bct_ga",
-      "bct_nai"
-     ],
-     "name": {
-      "vi": "Trọn bộ 6 tượng clicker",
-      "en": "All 6 clicker figures"
-     },
-     "img": "assets/bct/lineup.webp"
-    }
-   ],
-   "card": {
-    "page": "bau-cua-tach.html",
-    "try": "choi-bau-cua.html",
-    "img": "assets/bct/hero.webp",
-    "old": null,
-    "badge": {
-     "vi": "Mới",
-     "en": "New"
-    },
-    "tone": "day",
-    "tag": {
-     "vi": "Đua xúc xắc cho cả nhà, luật 3 bước: lắc bát, ra đôi là đập Mõ, bấm \"tách\" đẩy con vật bí mật của bạn về Đình.",
-     "en": "A family dice race in 3 steps: shake the bowl, slap the Mõ on a pair, click your secret animal home to the temple."
-    },
-    "chips": {
-     "vi": [
-      "2–6 người",
-      "Từ 8 tuổi",
-      "10–15 phút",
-      "6 tượng"
-     ],
-     "en": [
-      "2–6 players",
-      "Ages 8+",
-      "10–15 min",
-      "6 figures"
-     ]
-    }
-   }
-  },
-  {
-   "id": "dai-chien-lanh-tho",
-   "status": "preorder",
-   "name": {
-    "vi": "Đại Chiến Lãnh Thổ",
-    "en": "Pixel Territory Wars"
-   },
-   "sub": {
-    "vi": "Boardgame chiến thuật đối kháng",
-    "en": "A versus strategy boardgame"
-   },
-   "box": {
-    "id": "dclt-box",
-    "price": 350000,
-    "name": {
-     "vi": "Đại Chiến Lãnh Thổ · Bộ hộp đầy đủ",
-     "en": "Pixel Territory Wars · Full boxed set"
-    },
-    "img": {
-     "vi": [
-      "assets/dclt/box.webp",
-      "assets/dclt/board_vi.webp",
-      "assets/dclt/components.webp",
-      "assets/dclt/hero.webp",
-      "assets/dclt/lid.webp",
-      "assets/dclt/bottom.webp"
-     ],
-     "en": [
-      "assets/dclt/box.webp",
-      "assets/dclt/board_en.webp",
-      "assets/dclt/components.webp",
-      "assets/dclt/hero.webp",
-      "assets/dclt/lid.webp",
-      "assets/dclt/bottom.webp"
-     ]
-    }
-   },
-   "figures": [],
-   "bundles": [],
-   "card": {
-    "page": "dai-chien-lanh-tho.html",
-    "try": "choi-dai-chien.html",
-    "img": "assets/dclt/box.webp",
-    "old": null,
-    "badge": {
-     "vi": "Mới ra mắt",
-     "en": "Just launched"
-    },
-    "tone": "day",
-    "tag": {
-     "vi": "4 phe pixel tranh Quần đảo Pixel: mua đất, cắm cờ, xây doanh trại, cầm tướng bấm “TÁCH!” để thách đấu. Mỗi phe 1 tướng clicker + xe tăng, máy bay, pháo.",
-     "en": "4 pixel armies fight for the Pixel Islands: buy land, plant flags, build barracks, press your general, “CLICK!”, to challenge. Each army: a clicker general + tank, plane, cannon."
-    },
-    "chips": {
-     "vi": [
-      "2–4 người",
-      "Từ 7 tuổi",
-      "30–75 phút",
-      "4 tướng + 12 vũ khí"
-     ],
-     "en": [
-      "2–4 players",
-      "Ages 7+",
-      "30–75 min",
-      "4 generals + 12 weapons"
-     ]
-    }
-   }
-  }
- ],
- "upcoming": [
-  {
-   "name": {
-    "vi": "Kaiju Clash Hạ Long",
-    "en": "Kaiju Clash Hạ Long"
-   }
-  },
-  {
-   "name": {
-    "vi": "Mecha League",
-    "en": "Mecha League"
-   }
-  }
- ]
+  ]
 }

@@ -1,4 +1,4 @@
-/* Ô Ăn Quan Ma – play page UI, luật v12 "Ô ăn quan dân gian + chọn 3 trong 6 nhân vật". Engine in engine.js, strings in i18n.js. */
+/* Ô Ăn Quan Ma – play page UI, luật v13 (10/12/2026): quan 10 viên, 6 phép mới, luật Lật kèo. Engine in engine.js, strings in i18n.js. */
 (() => {
 'use strict';
 const E = window.OAQ, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -14,7 +14,7 @@ const FIG = id => `../assets/fig/${id}.webp`;
 
 const cfg = { side: 'H', lv: 'normal', team: E.FIRST_TEAM.H.slice() };
 const SK_IDS = (P, sks) => sks.map(k => E.FIGS[P].find(f => f[1] === k)[0]);
-const TEAM_PRESET = { first: null, strong: ['bay_sang', 'them_luot', 'dung_tay'], clever: ['doi_chieu', 'ganh_doi', 'keo_hon'] };
+const TEAM_PRESET = { first: null, strong: ['bay_sang', 'them_luot', 'chan_duong'], clever: ['doi_chieu', 'doi_ganh', 'keo_hon'] };
 function randTeam(P) { const ids = E.FIGS[P].map(f => f[0]); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } return ids.slice(0, 3); }
 function presetTeam(P, k) { return k === 'rnd' ? randTeam(P) : TEAM_PRESET[k] ? SK_IDS(P, TEAM_PRESET[k]) : E.FIRST_TEAM[P].slice(); }
 let G = null, lastMsg = null;
@@ -135,8 +135,8 @@ function drawPits(view, extra) {
     if (gd) h += `<svg class="g" viewBox="0 0 20 24" style="left:33%;top:2%"><use href="#gdrop"/></svg>`;
     for (let i = 0; i < Math.min(n, P.length - 1); i++) h += `<svg viewBox="0 0 20 24" style="left:${P[i][0]}%;top:${P[i][1]}%"><use href="#drop"/></svg>`;
     el.querySelector('.souls').innerHTML = h;
-    el.querySelector('.n').textContent = n + (gd ? ' + ★' : '');
-    el.classList.toggle('young', E.isQuan(k) && n < E.CFG.QUAN_MIN);
+    el.querySelector('.n').textContent = E.isQuan(k) ? (n + gd < E.CFG.QUAN_MIN ? `${n + gd}/${E.CFG.QUAN_MIN}` : `${n + gd} ✓`) : n;
+    el.classList.toggle('young', E.isQuan(k) && n + gd < E.CFG.QUAN_MIN);
     el.setAttribute('aria-label', `${k}: ${n}${gd ? ' + gold' : ''}`);
     el.querySelectorAll('.hand,.dirs').forEach(x => x.remove());
     if (extra.hand && extra.hand.pit === k && extra.hand.n > 0) el.insertAdjacentHTML('beforeend', `<span class="hand">✋ ${extra.hand.n}</span>`);
@@ -171,31 +171,32 @@ function renderBars(view) {
 }
 function renderAll() {
   if (!G) return;
-  drawPits(); renderFigs(); renderBars(); markInteractive(); applyHL();
+  drawPits(G.phase === 'move' && G.view ? G.view : null); renderFigs(); renderBars(); markInteractive(); applyHL();
 }
 
 /* ---------- human input ---------- */
 function allowedPits() {
   if (G.phase !== 'move') return [];
-  let p = E.startable(G.s, G.me);
-  if (G.armed && G.armedSk === 'keo_hon' && !G.pull) p = E.OWN[G.ai].filter(k => G.s.c[k] > 0);
+  let p = E.startable(G.view || G.s, G.me);
+  if (G.armedSk === 'keo_hon') p = E.OWN[G.ai].filter(k => G.s.c[k] > 0);
+  if (G.armedSk === 'doi_ganh' && G.sw.length < 2) p = E.OWN[G.me].filter(k => !G.sw.includes(k));
   if (G.tut) { const x = TUT[G.tut.i].expect; p = x && x.pit ? p.filter(k => k === x.pit) : []; if (x && x.arm && !G.armed) p = []; }
   return p;
 }
 function castable() {
   if (G.phase !== 'move' || (G.opts && G.opts.noSpell)) return [];
-  const oppHas = E.OWN[G.ai].some(k => G.s.c[k] > 0);
-  let f = E.spells(G.s, G.me).filter(x => x.sk !== 'keo_hon' || oppHas).map(x => x.id);
+  const legal = new Set(E.legalMoves(G.s, G.me).filter(m => m.sk).map(m => m.fid));
+  let f = E.spells(G.s, G.me).filter(x => legal.has(x.id)).map(x => x.id);
   if (G.tut) { const x = TUT[G.tut.i].expect; f = x && x.arm ? f.filter(id => id === x.arm) : []; }
   return f;
 }
 function markInteractive() {
   const ok = allowedPits();
-  $$('.pit').forEach(el => { el.classList.toggle('can', ok.includes(el.dataset.pit) && G.sel !== el.dataset.pit); el.classList.toggle('sel', G.sel === el.dataset.pit); el.classList.toggle('pullsel', G.pull === el.dataset.pit); });
+  $$('.pit').forEach(el => { el.classList.toggle('can', ok.includes(el.dataset.pit) && G.sel !== el.dataset.pit); el.classList.toggle('sel', G.sel === el.dataset.pit); el.classList.toggle('pullsel', (G.sw || []).includes(el.dataset.pit)); });
   const cf = castable();
   $$('#rowMe .fig[data-fid]').forEach(el => { const id = el.dataset.fid; el.classList.toggle('can', cf.includes(id) && G.armed !== id); el.classList.toggle('armed', G.armed === id); });
   if (G.phase === 'move' && G.sel) {
-    const el = $(`.pit[data-pit="${G.sel}"]`), R = dirRight();
+    const el = $(`.pit[data-pit="${G.sel}"]`), R = E.OWN[G.me].includes(G.sel) ? dirRight() : -dirRight();
     const okd = d => !G.tut || !(TUT[G.tut.i].expect || {}).dir || TUT[G.tut.i].expect.dir === d;
     el.insertAdjacentHTML('beforeend', `<div class="dirs"><button data-d="${-R}" ${okd(-R) ? '' : 'disabled'} aria-label="←">◀</button><button data-d="${R}" ${okd(R) ? '' : 'disabled'} aria-label="→">▶</button></div>`);
     el.querySelectorAll('.dirs button').forEach(b => b.onclick = ev => { ev.stopPropagation(); onDir(+b.dataset.d); });
@@ -212,35 +213,43 @@ function promptMove() {
   if (G.phase !== 'move') return;
   if (G.armed) {
     const f = G.s.fig[G.me].find(x => x.id === G.armed);
-    const how = f.sk === 'keo_hon' ? T(G.pull ? 'pull_then' : 'pull_pick') : f.sk === 'ganh_doi' ? T('carry_hint') : T('how_sow');
+    const how = f.sk === 'keo_hon' ? T('pull_pick') : f.sk === 'doi_ganh' ? T(G.sw.length < 2 ? 'swap_pick' : 'swap_then') : T('how_sow_' + f.sk) || T('how_sow');
     setMsg('armed', { f: nm(f.id), sp: T('sp')[f.sk], how });
-    acts(`<button class="chip" id="aCancel">${T('cancel')}</button>`); $('#aCancel').onclick = () => { G.armed = G.armedSk = G.pull = null; G.sel = null; renderAll(); promptMove(); };
+    acts(`<button class="chip" id="aCancel">${T('cancel')}</button>`); $('#aCancel').onclick = () => { disarm(); renderAll(); promptMove(); };
     $('#acts').insertAdjacentHTML('beforeend', spellCard(f.id));
   } else { setMsg(G.opts && G.opts.noSpell ? 'extra' : G.sel ? 'choose_dir' : 'your_turn'); acts(''); }
 }
+function disarm() { Object.assign(G, { armed: null, armedSk: null, sw: [], view: null, sel: null }); }
 function humanMove(opts) {
-  return new Promise(res => { Object.assign(G, { phase: 'move', opts: opts || {}, armed: null, armedSk: null, pull: null, sel: null, resolve: res }); renderAll(); promptMove(); });
+  return new Promise(res => { Object.assign(G, { phase: 'move', opts: opts || {}, resolve: res }); disarm(); renderAll(); promptMove(); });
 }
 function onPit(k) {
   if (!G || G.phase !== 'move') return;
   if (!allowedPits().includes(k)) return;
-  if (G.armedSk === 'keo_hon' && !G.pull) { G.pull = k; sfx.drop(); renderAll(); promptMove(); return; }
+  if (G.armedSk === 'doi_ganh' && G.sw.length < 2) {
+    G.sw.push(k); sfx.drop();
+    if (G.sw.length === 2) {
+      const [A, B] = G.sw;
+      if (G.s.c[A] === G.s.c[B]) { toast(T('swap_same'), 1); G.sw = []; }
+      else { G.view = E.clone(G.s); G.view.c[A] = G.s.c[B]; G.view.c[B] = G.s.c[A]; toast(fmt(T('ev_swap'), { a: pitNo(A), b: pitNo(B) })); }
+    }
+    renderAll(); promptMove(); return;
+  }
   G.sel = G.sel === k ? null : k; renderAll(); promptMove();
 }
 function onDir(d) {
   const m = { pit: G.sel, dir: d };
   if (G.armed) {
     const f = G.s.fig[G.me].find(x => x.id === G.armed); m.sk = f.sk; m.fid = f.id;
-    if (f.sk === 'keo_hon') m.from = G.pull;
-    if (f.sk === 'ganh_doi' && !E.legalMoves(G.s, G.me).some(x => x.sk === 'ganh_doi' && x.pit === m.pit && x.dir === d)) { toast(T('no_pair'), 1); return; }
+    if (f.sk === 'doi_ganh') m.sw = G.sw.slice();
   }
   finishMove(m);
 }
-function finishMove(m) { const r = G.resolve; G.phase = null; G.sel = null; G.armed = G.armedSk = G.pull = null; G.resolve = null; acts(''); setMsg(null); renderAll(); r(m); }
+function finishMove(m) { const r = G.resolve; G.phase = null; disarm(); G.resolve = null; acts(''); setMsg(null); renderAll(); r(m); }
 function onFig(side, id) {
   if (!G) return;
   if (G.phase === 'move' && side === G.me && castable().includes(id)) {
-    G.armed = G.armed === id ? null : id; G.sel = null; G.pull = null; G.armedSk = G.armed ? G.s.fig[G.me].find(x => x.id === id).sk : null; if (G.armed) sfx.click();
+    const was = G.armed; disarm(); if (was !== id) { G.armed = id; G.armedSk = G.s.fig[G.me].find(x => x.id === id).sk; sfx.click(); }
     renderAll(); promptMove();
     if (G.tut && TUT[G.tut.i].expect && TUT[G.tut.i].expect.arm === id) tutNext();
     return;
@@ -284,9 +293,9 @@ async function animate(evs, P, g) {
     drawPits(e, { hand, hot: ['pick', 'drop', 'fly', 'carry'].includes(e.t) ? e.pit : null }); renderBars(e);
     switch (e.t) {
       case 'cast': { const el = $(`.fig[data-fid="${e.fid}"]`); if (el) el.classList.add('click', 'back'); sfx.click(); toast(fmt(T('ev_cast'), { f: nm(e.fid), q: T('quote')[e.fid], sp: T('sp')[e.sk] })); await sleep(900, g); break; }
-      case 'pull': { const el = $(`.pit[data-pit="${e.pit}"]`); if (el) { el.classList.remove('capfx'); void el.offsetWidth; el.classList.add('capfx'); } sfx.drop(); toast(T('ev_pull')); await sleep(600, g); break; }
-      case 'carry': sfx.drop(); toast(T('ev_carry')); await sleep(500, g); break;
-      case 'halt': sfx.click(); toast(T('ev_halt')); await sleep(450, g); break;
+      case 'swap': sfx.drop(); if (P !== g.me) toast(fmt(T('ev_swap'), { a: pitNo(e.pit), b: pitNo(e.pit2) })); await sleep(700, g); break;
+      case 'skip': await sleep(110, g); break;
+      case 'unused': { const el = $(`.fig[data-fid="${e.fid}"]`); if (el) el.classList.remove('back'); toast(fmt(T('ev_unused'), { f: nm(e.fid) })); await sleep(1100, g); break; }
       case 'pick': await sleep(340, g); break;
       case 'fly': await sleep(300, g); break;
       case 'drop': sfx.drop(); await sleep(230, g); break;
@@ -296,7 +305,7 @@ async function animate(evs, P, g) {
       case 'cap': { const el = $(`.pit[data-pit="${e.pit}"]`); el.classList.remove('capfx'); void el.offsetWidth; el.classList.add('capfx');
         if (e.goldN) { sfx.gold(); toast(fmt(T('ev_capg'), { s: sideLabel(e.side), n: e.n })); } else { sfx.cap(); toast(fmt(T('ev_cap'), { s: sideLabel(e.side), n: e.n })); }
         await sleep(700, g); break; }
-      case 'young': sfx.bad(); toast(fmt(T('ev_young'), { n: e.n, q: E.CFG.QUAN_MIN }), 1); await sleep(800, g); break;
+      case 'young': sfx.bad(); toast(fmt(T('ev_young'), { n: e.n + ((e.gold && e.gold[e.pit]) || 0), q: E.CFG.QUAN_MIN }), 1); await sleep(900, g); break;
     }
   }
 }
@@ -316,7 +325,21 @@ function newGame() {
 async function startOfTurn(g, P) {
   const s = g.s, before = s.store[P], r = E.prepare(s); renderAll();
   if (r === 'reseed') { sfx.gold(); const b = (s.debt && s.debt[P]) || 0; toast(fmt(T(b ? 'reseed_borrow' : 'reseed'), { s: sideLabel(P) })); await sleep(1400, g); }
+  if (r !== 'starve' && !g.tut && E.canRevive(G.s, P)) {
+    let fid;
+    if (P === g.me) fid = await askRevive(P); else fid = E.revive(G.s, P);
+    if (fid && P === g.me) E.revive(G.s, P, fid);
+    if (fid) { sfx.gold(); renderAll(); toast(fmt(T('ev_revive'), { s: sideLabel(P), f: nm(fid) })); await sleep(1500, g); }
+  }
   return r;
+}
+function askRevive(P) {
+  return new Promise(res => {
+    const used = G.s.fig[P].filter(f => f.st === 'back');
+    dlg.dataset.lock = 1;
+    openDlg(`<h2>${T('revive_h')}</h2><p>${T('revive_p')}</p><div class="rv"><div>${used.map(f => `<button class="acard" data-id="${f.id}"><img src="${FIG(f.id)}" alt=""><b>${nm(f.id)}</b><i>${T('sp')[f.sk]}</i></button>`).join('')}</div></div>`);
+    $$('#dlgIn [data-id]').forEach(b => b.onclick = () => { delete dlg.dataset.lock; closeDlg(); res(b.dataset.id); });
+  });
 }
 async function loop(g) {
   try {
@@ -352,7 +375,7 @@ function gameOver() {
   $('#gAgain').onclick = () => { closeDlg(); G = null; show('scrSetup'); renderSetup(); };
 }
 
-/* ---------- tutorial (v12: 12 steps, each move checked against the engine) ---------- */
+/* ---------- tutorial (v13: 13 steps, each move checked against the engine) ---------- */
 const PRESET = {
   sow:   { c: { h0: 2, h1: 3, h2: 1, h3: 0, h4: 2, R: 5, g4: 3, g3: 1, g2: 4, g1: 2, g0: 3, L: 5 } },
   relay: { c: { h0: 2, h1: 0, h2: 0, h3: 1, h4: 0, R: 5, g4: 3, g3: 1, g2: 4, g1: 2, g0: 3, L: 5 } },
@@ -372,7 +395,8 @@ const TUT = [
   { hl: ['#rowMe .spell'] },                                                         // 7 the 3 spells
   { hl: ['#rowMe .spell'] },                                                         // 8 picking teams (v12)
   { preset: 'empty', prep: true, hl: ['.pit[data-pit^="h"]', '#barMe .stat'] },     // 8 out of villagers
-  { hl: ['.pit.q', '#barMe .score'] },                                               // 9 end of game
+  { hl: ['.pit.q', '#barMe .score'] },                                               // 10 end of game
+  { hl: ['#rowMe .spell', '#barMe .score'] },                                        // 11 comeback (v13)
   { final: true }                                                                    // 10
 ];
 function presetState(p) {

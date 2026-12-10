@@ -76,18 +76,19 @@
   "sow": [
    "Bày bàn: mỗi ô dân 5 hồn trắng, mỗi ô quan 1 Hồn Quan vàng. <b>Ma đi trước</b>, <b>Người có sẵn 4 hồn bù</b> trong bát.",
    "<b>Ăn:</b> ô kế trống, ô sau có hồn » lấy hết ô đó. Lại 1 ô trống rồi 1 ô có hồn » ăn tiếp.",
-   "<b>Quan non:</b> ô quan dưới <b>10 hồn trắng</b> thì chưa ăn được, lượt dừng.",
+   "<b>Quan non:</b> ô quan phải có <b>từ 10 viên trở lên, đếm cả Hồn Quan</b>, mới ăn được. Chưa đủ thì lượt dừng.",
    "<b>Hết dân:</b> đầu lượt mà 5 ô của bạn trống » lấy 5 hồn trong bát, đặt mỗi ô 1 hồn. Không đủ thì <b>mượn đối thủ</b>, hết ván trả lại."
   ],
-  "h_cap": "Chọn 3 trong 6 nhân vật, 6 phép",
+  "h_cap": "Chọn 3 trong 6 nhân vật, 6 phép, luật Lật kèo",
   "cap": [
-   "<b>Chọn đội:</b> mỗi bên chọn kín 3 trong 6 nhân vật rồi cùng lật; đứng ở ô 2, ô 4 và khe Miếu. Ván đầu: Tú, Vy, Minh đấu Ma Lai, Ma Da, Ma Trành.",
+   "<b>Chọn đội:</b> mỗi bên chọn kín 3 trong 6 nhân vật rồi cùng lật. Ván đầu: Tú, Vy, Minh đấu Ma Lai, Ma Da, Ma Trành.",
    "<b>Bay sang</b> (Tú, Ma Lai): hồn đầu tiên nhảy qua 1 ô.",
-   "<b>Đổi chiều</b> (Minh, Ma Trành): lúc bốc ô để rải tiếp, quay ngược chiều 1 lần.",
    "<b>Thêm lượt</b> (Vy, Ma Da): rải xong được đi thêm 1 lượt.",
-   "<b>Gánh đôi</b> (Cô Lan, Ma Xó): bốc thêm ô của bạn ngay kế bên theo chiều rải.",
-   "<b>Kéo hồn</b> (Hạnh, Cô Áo Trắng): trước khi bốc, chuyển 1 hồn từ ô dân đối thủ vào ô bạn sắp bốc.",
-   "<b>Dừng tay</b> (Chú Hùng, Quỷ Nhập Tràng): khi phải bốc rải tiếp, được dừng lại và ăn luôn ô đó."
+   "<b>Đổi chiều</b> (Minh, Ma Trành): lần đầu phải bốc ô rải tiếp thì tự quay ngược chiều. Không có lần rải tiếp thì phép chưa mất.",
+   "<b>Đổi gánh</b> (Cô Lan, Ma Xó): trước khi bốc, đổi toàn bộ hồn giữa 2 ô của bạn.",
+   "<b>Kéo hồn</b> (Hạnh, Cô Áo Trắng): chỉ khi đang ít điểm hơn, bốc 1 ô dân của đối thủ (bạn chọn) rải như ô của mình.",
+   "<b>Chặn đường</b> (Chú Hùng, Quỷ Nhập Tràng): cả lượt, hồn của bạn đi qua các ô dân đối thủ mà không thả lại.",
+   "<b>Lật kèo:</b> đầu lượt mà bạn thua từ 15 điểm trở lên, dựng dậy 1 nhân vật đã dùng phép (tối đa 2 lần mỗi ván). Thua xa vẫn còn cửa, đừng bỏ cuộc!"
   ],
   "h_end": "Hết ván và tính điểm",
   "end": [
@@ -97,21 +98,21 @@
   "h_click": "Bấm \"tách\" là dùng phép",
   "click": [
    "Mỗi tượng có một phím cơ dưới đế: ấn đầu tượng là nghe \"tách\".",
-   "Muốn dùng phép: bấm tượng và hô câu thoại của nhân vật (Tú: \"Nhảy qua!\", Chú Hùng: \"Dừng lại!\"...). Tiếng tách và câu thoại chính là lời tuyên bố, không cần nói thêm gì."
+   "Muốn dùng phép: bấm tượng và hô câu thoại của nhân vật (Tú: \"Nhảy qua!\", Cô Lan: \"Đổi gánh!\", Chú Hùng: \"Dừng lại!\"...). Tiếng tách và câu thoại chính là lời tuyên bố, không cần nói thêm gì."
   ],
   "h_faq": "Hỏi nhanh",
   "faq": [
    [
     "Tôi đã biết chơi ô ăn quan. Có gì khác?",
-    "Chỉ 3 điều: ô quan phải có từ 10 hồn trắng mới ăn được, bên đi sau có 4 hồn bù, và mỗi ván chọn 3 trong 6 nhân vật, mỗi người một phép dùng 1 lần."
+    "Chỉ 4 điều: ô quan phải có từ 10 viên (đếm cả Hồn Quan) mới ăn được, bên đi sau có 4 hồn bù, mỗi ván chọn 3 trong 6 nhân vật có phép, và luật Lật kèo cho người đang thua xa."
    ],
    [
     "Ô kế tiếp là ô dân của đối thủ còn hồn, có bốc rải tiếp không?",
     "Có. Ô dân của ai cũng bốc tiếp được. Chỉ ô quan là dừng."
    ],
    [
-    "Ô quan chỉ có Hồn Quan vàng mà ít hồn trắng thì sao?",
-    "Dưới 10 hồn trắng là quan non: chưa ăn được, lượt dừng."
+    "Ô quan có Hồn Quan vàng nhưng ít hồn trắng thì sao?",
+    "Đếm tất cả các viên trong ô quan, kể cả Hồn Quan. Dưới 10 viên là quan non: chưa ăn được, lượt dừng."
    ],
    [
     "Dùng 2 phép trong 1 lượt được không?",
@@ -130,12 +131,24 @@
     "Hết ván, trước khi đếm điểm, trả lại đúng số hồn đã mượn."
    ],
    [
-    "Có đội nào mạnh hơn hẳn không?",
-    "Không. Máy đã chơi thử hàng nghìn ván: mỗi phép thắng 47–53%, các đội gợi ý chênh nhau không quá 2%."
-   ],
-   [
     "Ba nhân vật không được chọn làm gì?",
     "Ngồi khay chờ ván sau. Mỗi ván đổi đội để thử phép khác."
+   ],
+   [
+    "Kéo hồn dùng lúc nào?",
+    "Chỉ khi bạn đang ít điểm hơn đối thủ (đếm hồn đã ăn và Hồn Quan, cộng 4 hồn bù nếu bạn là phe Người). Bạn chọn 1 ô dân của đối thủ còn hồn để bốc."
+   ],
+   [
+    "Đổi chiều mà lượt đó không phải rải tiếp thì sao?",
+    "Phép chưa dùng: tượng vẫn đứng, lượt sau dùng lại được."
+   ],
+   [
+    "Lật kèo dùng thế nào?",
+    "Đầu lượt, nếu bạn thua từ 15 điểm trở lên, dựng 1 nhân vật đã nằm xuống đứng dậy: phép của người đó dùng được thêm 1 lần. Tối đa 2 lần mỗi ván."
+   ],
+   [
+    "Có đội nào mạnh hơn hẳn không?",
+    "Không. Máy đã chơi thử hàng nghìn ván: mỗi phép thắng 47–52%, bên đi trước và đi sau thắng gần ngang nhau."
    ]
   ],
   "h_modes": "Cách chơi khác",
@@ -186,13 +199,13 @@
    [
     "ma_xo",
     "Ma Xó",
-    "Gánh đôi",
+    "Đổi gánh",
     "Ma xó ở góc nhà, góc bếp, chỗ tối nhất mà không ai quét tới. Có nhà nuôi ma xó để giữ của: đồ đạc để đâu nó biết hết, ai lấy trộm là đêm đó nghe tiếng lục cục không ngủ được. Nhưng ma xó tham ăn: bát cơm cúng thiếu là nó giấu chìa khoá, giấu đôi dép, làm cả nhà đi tìm suốt buổi. Người xưa gọi kẻ biết tuốt chuyện trong nhà là \"ma xó\" cũng vì thế."
    ],
    [
     "quy_nhap_trang",
     "Quỷ Nhập Tràng",
-    "Dừng tay",
+    "Chặn đường",
     "Đám tang ngày trước, người nhà phải thức canh linh cữu suốt đêm và nhất định không để mèo đen nhảy qua. Người ta tin rằng nếu lỡ, một hồn lạ đi lang thang sẽ mượn thân người đã khuất để đứng dậy, cứng đờ, bước những bước không biết mỏi. Nó không nhận ra ai, chỉ khư khư đòi ở lại ngôi nhà ấy. Vì thế quanh linh cữu luôn có đèn sáng, có người ngồi, và cánh cửa đóng then."
    ],
    [
@@ -286,18 +299,19 @@
   "sow": [
    "Set up: 5 white souls in each small pit, 1 golden Quan soul in each Quan pit. <b>Ghosts go first</b>, <b>Humans start with 4 bonus souls</b> in their bowl.",
    "<b>Capture:</b> next pit empty, the one after has souls » take them all. Empty again then souls » capture again.",
-   "<b>Young Quan:</b> a Quan pit with fewer than <b>10 white souls</b> cannot be captured; the turn stops.",
+   "<b>Young Quan:</b> a Quan pit needs <b>10 or more pieces, counting the Quan soul</b>, to be captured. Fewer, and the turn stops.",
    "<b>Out of villagers:</b> all 5 of your pits empty at the start of your turn » put 5 souls from your bowl, 1 per pit. Short? <b>Borrow from your opponent</b>, pay back at the end."
   ],
-  "h_cap": "Pick 3 of 6 characters, 6 spells",
+  "h_cap": "Pick 3 of 6 characters, 6 spells, the Comeback rule",
   "cap": [
-   "<b>Pick teams:</b> each side secretly picks 3 of 6 characters, then both reveal; they stand at pit 2, pit 4 and the Shrine. First game: Tú, Vy, Minh against Flying Head, Water Wraith, Tiger Thrall.",
+   "<b>Pick teams:</b> each side secretly picks 3 of 6 characters, then both reveal. First game: Tú, Vy, Minh against Flying Head, Water Wraith, Tiger Thrall.",
    "<b>Fly over</b> (Tú, Flying Head): the first soul jumps over 1 pit.",
-   "<b>Reverse</b> (Minh, Tiger Thrall): at a relay pick-up, sow back the other way, once.",
    "<b>Extra turn</b> (Vy, Water Wraith): play one more turn.",
-   "<b>Carry two</b> (Auntie Lan, Corner Spirit): also take your own next pit in the sowing direction.",
-   "<b>Pull a soul</b> (Hạnh, Lady in White): before picking up, move 1 soul from an opponent's small pit into the pit you take.",
-   "<b>Stop</b> (Uncle Hùng, Risen Corpse): when you would pick up to keep sowing, stop and capture that pit."
+   "<b>Reverse</b> (Minh, Tiger Thrall): the first time you keep sowing, your souls turn back automatically. No relay, no spell used.",
+   "<b>Swap baskets</b> (Auntie Lan, Corner Spirit): before picking up, swap all the souls of 2 of your pits.",
+   "<b>Pull souls</b> (Hạnh, Lady in White): only while you have fewer points, pick up one of your opponent's small pits (your choice) and sow it as your own.",
+   "<b>Roadblock</b> (Uncle Hùng, Risen Corpse): for the whole turn, your souls pass over your opponent's small pits without dropping.",
+   "<b>Comeback:</b> at the start of your turn, 15 or more points behind? Stand 1 used character back up (at most 2 times per game). Far behind is not lost!"
   ],
   "h_end": "Game end and scoring",
   "end": [
@@ -307,21 +321,21 @@
   "h_click": "Click to cast",
   "click": [
    "Every figure has a mechanical key in its base: press the head to hear a click.",
-   "To cast a spell, click the figure and shout its line (Tú: \"Jump over!\", Uncle Hùng: \"Stop right there!\"...). The click and the line are your announcement; nothing else to say."
+   "To cast a spell, click the figure and shout its line (Tú: \"Jump over!\", Auntie Lan: \"Swap baskets!\", Uncle Hùng: \"Stop right there!\"...). The click and the line are your announcement; nothing else to say."
   ],
   "h_faq": "Quick answers",
   "faq": [
    [
     "I already know Ô ăn quan. What's different?",
-    "Just 3 things: a Quan pit needs 10 white souls to be captured, the second player gets 4 bonus souls, and each game you pick 3 of 6 characters, each with a one-shot spell."
+    "Just 4 things: a Quan pit needs 10 pieces (counting the Quan soul) to be captured, the second player gets 4 bonus souls, each game you pick 3 of 6 characters with spells, and the Comeback rule for whoever is far behind."
    ],
    [
     "The next pit is my opponent's small pit with souls. Do I keep sowing?",
     "Yes. Any small pit, either side. Only a Quan pit stops you."
    ],
    [
-    "The Quan pit has its golden soul but few white souls?",
-    "Fewer than 10 white souls is a young Quan: no capture, the turn stops."
+    "What if a Quan pit has its Quan soul but few white souls?",
+    "Count every piece in the Quan pit, Quan soul included. Fewer than 10 is a young Quan: no capture, the turn stops."
    ],
    [
     "Can I cast 2 spells in one turn?",
@@ -340,12 +354,24 @@
     "At the end, before counting, give back exactly what you borrowed."
    ],
    [
-    "Is any team much stronger?",
-    "No. The computer played thousands of games: every spell wins 47–53%, and the suggested teams are within 2% of each other."
-   ],
-   [
     "What do the 3 characters you leave out do?",
     "They wait in the tray for the next game. Switch teams each game to try other spells."
+   ],
+   [
+    "When can I use Pull souls?",
+    "Only while you have fewer points than your opponent (captured souls and Quan souls, plus the 4 bonus souls if you are the Humans). Pick any of your opponent's small pits that still has souls."
+   ],
+   [
+    "Reverse, but there is no relay that turn?",
+    "The spell is not used: the figure stays up and you can use it later."
+   ],
+   [
+    "How does Comeback work?",
+    "At the start of your turn, if you are 15 or more points behind, stand 1 laid-down character back up: their spell can be cast once more. At most 2 times per game."
+   ],
+   [
+    "Is any team much stronger?",
+    "No. The computer played thousands of games: every spell wins 47–52%, and the first and second player win about equally often."
    ]
   ],
   "h_modes": "Other ways to play",
@@ -378,7 +404,7 @@
    [
     "co_ao_trang",
     "Cô Áo Trắng",
-    "Pull a soul",
+    "Pull souls",
     "An old-quarter whisper: late at night, at the mouth of an empty alley, a girl with long hair and a white áo dài stands facing the wall. Ask if she needs help and she only asks for a ride. At the next crossroads the seat behind you is suddenly light, with nothing left but the smell of incense and a dry leaf. People say she still waits for someone who never came, and where she stands, the way is shut."
    ],
    [
@@ -396,13 +422,13 @@
    [
     "ma_xo",
     "Ma Xó",
-    "Carry two",
+    "Swap baskets",
     "The ma xó lives in the corner of the house, the darkest spot of the kitchen that no broom ever reaches. Some families keep one to guard their things: it knows where everything is, and a thief will hear rattling all night. But a ma xó is greedy: skimp on its offering bowl of rice and it hides the keys and the sandals until the whole house is searching. That is why Vietnamese call a know-it-all of family gossip a \"ma xó\"."
    ],
    [
     "quy_nhap_trang",
     "Quỷ Nhập Tràng",
-    "Stop",
+    "Roadblock",
     "At funerals of old, the family kept watch over the coffin all night and never let a black cat leap over it. If one did, people believed a wandering spirit could borrow the body of the departed to stand up, stiff, walking without tiring. It knows no one; it only insists on staying in that house. So the coffin always had a lamp lit, someone sitting beside it, and the door bolted."
    ],
    [

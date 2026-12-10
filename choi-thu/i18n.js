@@ -444,3 +444,111 @@ Object.assign(window.I18N.en, {
     'Done! Ghosts go first, Humans get 4 bonus souls. Tap to pick your team and play the computer.'
   ]
 });
+
+/* ===== v13 (10/12/2026): quan ăn được khi có từ 10 viên (đếm cả Hồn Quan), 6 phép mới, luật Lật kèo ===== */
+Object.assign(window.I18N.vi, {
+  home_sub: 'Đêm Rằm tháng Bảy, người và ma phố cổ không được đánh nhau: họ phải thi ô ăn quan, ai giành được 2 Hồn Quan thì giữ được cả phố. Luật là ô ăn quan dân gian, thêm 3 nhân vật có phép cho mỗi bên.',
+  spells_hint: 'Mỗi nhân vật có 1 phép, dùng 1 lần mỗi ván. Mỗi lượt dùng tối đa 1 phép. Ba người không chọn ngồi chờ ván sau.',
+  team_presets: { first: 'Ván đầu', strong: 'Ăn mạnh', clever: 'Khôn khéo', rnd: 'Ngẫu nhiên' },
+  sp: { bay_sang: 'Bay sang', doi_chieu: 'Đổi chiều', them_luot: 'Thêm lượt', doi_ganh: 'Đổi gánh', keo_hon: 'Kéo hồn', chan_duong: 'Chặn đường' },
+  spd: { bay_sang: 'Hồn đầu tiên nhảy qua 1 ô (kể cả ô quan), rồi rải tiếp như thường.',
+         doi_chieu: 'Lần đầu tiên phải bốc ô để rải tiếp, bạn tự động rải ngược chiều lại. Lượt đó không có lần rải tiếp nào thì phép chưa mất.',
+         them_luot: 'Rải xong lượt này, bạn đi thêm 1 lượt nữa (lượt thêm không dùng phép).',
+         doi_ganh: 'Trước khi bốc, đổi toàn bộ hồn giữa 2 ô của bạn, rồi rải như thường.',
+         keo_hon: 'Chỉ dùng khi bạn đang ít điểm hơn: bốc 1 ô dân của đối thủ (bạn chọn ô) và rải như ô của mình. Ăn được bao nhiêu là của bạn.',
+         chan_duong: 'Cả lượt này, hồn của bạn đi qua các ô dân của đối thủ mà không thả lại: chỉ thả vào ô của bạn và ô quan.' },
+  quote: { tu: 'Nhảy qua!', ma_lai: 'Bay đi!', minh: 'Quay đầu!', ma_tranh: 'Ai gọi đấy?', vy: 'Thêm hơi nữa!', ma_da: 'Xuống thêm lần nữa!',
+           co_lan: 'Đổi gánh!', ma_xo: 'Hai tay hai bát!', hanh: 'Về đây!', co_ao_trang: 'Cho đi nhờ một đoạn...', hung: 'Dừng lại!', quy_nhap_trang: 'Đứng im!' },
+  your_turn: 'Lượt của bạn. Bấm một ô sáng để rải. Muốn dùng phép thì bấm nhân vật trước.',
+  how_sow: 'Bấm ô để rải, rồi chọn chiều ◀ ▶.',
+  how_sow_bay_sang: 'Bấm ô để rải, rồi chọn chiều. Hồn đầu sẽ nhảy qua 1 ô.',
+  how_sow_doi_chieu: 'Bấm ô để rải, rồi chọn chiều. Lần đầu phải rải tiếp, hồn sẽ tự quay ngược.',
+  how_sow_them_luot: 'Bấm ô để rải, rồi chọn chiều. Rải xong bạn được đi thêm 1 lượt.',
+  how_sow_chan_duong: 'Bấm ô để rải, rồi chọn chiều. Hồn sẽ bỏ qua các ô dân của đối thủ.',
+  pull_pick: 'Bấm 1 ô dân của đối thủ để bốc, rồi chọn chiều.',
+  swap_pick: 'Bấm 2 ô của bạn để đổi hồn cho nhau.', swap_then: 'Đã đổi. Giờ bấm ô để rải, rồi chọn chiều.', swap_same: 'Hai ô có số hồn bằng nhau, đổi cũng như không. Chọn 2 ô khác.',
+  ev_swap: 'Đổi gánh: ô {a} và ô {b} đổi hồn cho nhau.',
+  ev_unused: 'Lượt này không phải rải tiếp nên {f} chưa mất phép.',
+  ev_revive: 'Lật kèo! {s} đang thua xa: {f} đứng dậy, dùng phép được lần nữa.',
+  revive_h: 'Lật kèo!', revive_p: 'Bạn đang thua từ 15 điểm trở lên. Chọn 1 nhân vật đã dùng phép để dựng dậy, dùng được thêm 1 lần nữa. (Tối đa 2 lần mỗi ván.)',
+  ev_young: 'Quan non: ô quan mới có {n} viên (cần từ {q}), chưa ăn được.',
+  rules_h: 'Luật nhanh (v13)',
+  rules_html: '<p><i>Đêm Rằm tháng Bảy, Ấn trấn yểm phố cổ nứt. Người và ma không được đánh nhau: họ thi ô ăn quan, ai giành 2 Hồn Quan thì giữ được linh hồn cả phố.</i></p><ol>' +
+    '<li><b>Chọn đội:</b> mỗi bên chọn kín 3 trong 6 nhân vật rồi cùng lật.</li>' +
+    '<li><b>Bày bàn:</b> mỗi ô dân 5 hồn trắng, mỗi ô quan 1 Hồn Quan vàng. Ma đi trước; Người có sẵn 4 hồn trong bát cho công bằng.</li>' +
+    '<li><b>Rải:</b> bốc hết 1 ô dân của bạn, chọn chiều, thả mỗi ô kế tiếp 1 hồn (kể cả ô quan).</li>' +
+    '<li><b>Nhìn ô kế tiếp:</b> còn hồn thì bốc lên rải tiếp · trống mà ô sau có hồn thì <b>ăn</b> ô đó (lại trống rồi có hồn thì ăn tiếp) · gặp ô quan hoặc 2 ô trống thì hết lượt.</li>' +
+    '<li><b>Quan non:</b> ô quan phải có <b>từ 10 viên trở lên, đếm cả Hồn Quan</b>, mới ăn được.</li>' +
+    '<li><b>Hết dân:</b> đầu lượt mà 5 ô của bạn trống, lấy 5 hồn trong bát đặt mỗi ô 1 hồn. Thiếu thì mượn đối thủ, hết ván trả.</li>' +
+    '<li><b>Phép:</b> mỗi nhân vật dùng 1 lần mỗi ván, mỗi lượt tối đa 1 phép. Bấm tượng nghe "tách", hô câu thoại rồi đặt tượng nằm xuống.</li>' +
+    '<li><b>Lật kèo:</b> đầu lượt, nếu bạn thua từ 15 điểm trở lên, dựng dậy 1 nhân vật đã dùng phép. Tối đa 2 lần mỗi ván.</li>' +
+    '<li><b>Hết ván:</b> khi cả 2 Hồn Quan đã bị ăn. Hồn trong 5 ô của ai về người đó. Hồn trắng 1 điểm, Hồn Quan 10 điểm.</li></ol>',
+  tut: [
+    'Đêm Rằm tháng Bảy, người và ma thi ô ăn quan để giành 2 Hồn Quan. Đây là bàn chơi: hàng dưới là 5 ô dân của bạn (số 1 đến 5), hai đầu là 2 ô quan. Hồn trắng 1 điểm, Hồn Quan vàng 10 điểm.',
+    'Rải: bốc hết hồn trong 1 ô của bạn, thả vào mỗi ô kế tiếp 1 hồn. Thử nhé: bấm ô 2 (3 hồn), rồi bấm ▶.',
+    'Hồn cuối rơi vào ô 5. Ô ngay sau đó là ô quan nên hết lượt. Nếu ô ngay sau còn hồn thì bạn bốc lên rải tiếp. Thử: bấm ô 1 (2 hồn), rồi ▶.',
+    'Ô 4 có hồn nên bạn bốc lên rải tiếp. Còn khi ô ngay sau TRỐNG mà ô kế nữa có hồn, bạn ĂN ô có hồn đó. Thử: bấm ô 5 (2 hồn), rồi ▶.',
+    'Bạn ăn liền 2 ô, được 5 hồn! Ô quan cũng ăn như vậy, nhưng phải có từ 10 viên trở lên (đếm cả Hồn Quan). Thử: bấm ô 5 (5 hồn), rồi ▶.',
+    'Ô quan trái mới có 7 viên: quan non, thần canh giữ lại, chưa ăn được. Bây giờ tới phép. Bấm vào Tú (trên bàn thật: bấm tượng nghe "tách" và hô "Nhảy qua!").',
+    'Phép Bay sang: hồn đầu tiên nhảy qua 1 ô. Bấm ô 3 (2 hồn), rồi ▶.',
+    'Không có phép thì lần rải này dừng ở ô quan. Nhờ Bay sang bạn ăn được 4 hồn! Tú nằm xuống: phép đã dùng. Mỗi lượt dùng tối đa 1 phép.',
+    'Mỗi bên có 6 nhân vật, mỗi người một phép: Bay sang, Đổi chiều, Thêm lượt, Đổi gánh, Kéo hồn, Chặn đường. Trước mỗi ván bạn chọn 3 người ra trận. Ván đầu nên chọn Tú, Vy, Minh.',
+    'Đầu lượt mà 5 ô của bạn đều trống là hết dân. Bấm "Xem".',
+    'Bạn lấy 5 hồn trong bát, đặt mỗi ô 1 hồn rồi chơi tiếp. Bát không đủ thì mượn đối thủ, hết ván trả lại. Ván kết thúc khi cả 2 Hồn Quan đã bị ăn; ai nhiều điểm hơn thắng.',
+    'Đừng bỏ cuộc! Đầu lượt mà bạn thua từ 15 điểm trở lên, bạn được dựng dậy 1 nhân vật đã dùng phép (Lật kèo, tối đa 2 lần mỗi ván). Kéo hồn cũng chỉ dùng được khi bạn đang thua.',
+    'Xong rồi! Ma đi trước, Người có 4 hồn bù. Bấm để chọn đội và chơi với máy.'
+  ]
+});
+Object.assign(window.I18N.en, {
+  home_sub: 'On the full moon of the seventh month, humans and ghosts of the Old Quarter may not fight: they play Ô ăn quan, and whoever wins both Quan souls keeps the street. The rules are folk Ô ăn quan, plus 3 characters with spells on each side.',
+  spells_hint: 'Each character has 1 spell, used once per game. At most 1 spell per turn. The 3 you leave out wait for the next game.',
+  team_presets: { first: 'First game', strong: 'Big captures', clever: 'Clever moves', rnd: 'Random' },
+  sp: { bay_sang: 'Fly over', doi_chieu: 'Reverse', them_luot: 'Extra turn', doi_ganh: 'Swap baskets', keo_hon: 'Pull souls', chan_duong: 'Roadblock' },
+  spd: { bay_sang: 'The first soul jumps over 1 pit (Quan pits too), then sow as usual.',
+         doi_chieu: 'The first time you pick up a pit to keep sowing, you automatically sow back the other way. If that turn has no relay, the spell is not used up.',
+         them_luot: 'After this turn you play one more turn (no spell in the extra turn).',
+         doi_ganh: 'Before you pick up, swap all the souls of 2 of your pits, then sow as usual.',
+         keo_hon: 'Only while you have fewer points: pick up one of your opponent\'s small pits (your choice) and sow it as your own. Whatever you capture is yours.',
+         chan_duong: 'For this whole turn your souls pass over your opponent\'s small pits without dropping: you drop only in your own pits and the Quan pits.' },
+  quote: { tu: 'Jump over!', ma_lai: 'Fly!', minh: 'Turn back!', ma_tranh: 'Who\'s calling?', vy: 'One more breath!', ma_da: 'Down once more!',
+           co_lan: 'Swap baskets!', ma_xo: 'Two hands, two bowls!', hanh: 'Come back here!', co_ao_trang: 'Give me a ride...', hung: 'Stop right there!', quy_nhap_trang: 'Freeze!' },
+  your_turn: 'Your turn. Tap a bright pit to sow. To cast a spell, tap a character first.',
+  how_sow: 'Tap a pit to sow, then pick a direction ◀ ▶.',
+  how_sow_bay_sang: 'Tap a pit, then a direction. The first soul jumps over 1 pit.',
+  how_sow_doi_chieu: 'Tap a pit, then a direction. At the first relay, your souls turn back.',
+  how_sow_them_luot: 'Tap a pit, then a direction. Afterwards you play one more turn.',
+  how_sow_chan_duong: 'Tap a pit, then a direction. Your souls skip your opponent\'s small pits.',
+  pull_pick: 'Tap one of your opponent\'s small pits to pick up, then a direction.',
+  swap_pick: 'Tap 2 of your pits to swap their souls.', swap_then: 'Swapped. Now tap a pit to sow, then a direction.', swap_same: 'Those 2 pits hold the same number of souls; swapping changes nothing. Pick 2 others.',
+  ev_swap: 'Swap baskets: pit {a} and pit {b} swap souls.',
+  ev_unused: 'No relay this turn, so {f} keeps the spell.',
+  ev_revive: 'Comeback! {s} is far behind: {f} stands back up and can cast again.',
+  revive_h: 'Comeback!', revive_p: 'You are 15 or more points behind. Pick 1 character who has used their spell: they stand back up and can cast once more. (At most 2 times per game.)',
+  ev_young: 'Young Quan: the Quan pit has only {n} pieces (needs {q}), no capture.',
+  rules_h: 'Quick rules (v13)',
+  rules_html: '<p><i>On the full moon of the seventh month, the seal over the Old Quarter cracks. Humans and ghosts may not fight: they play Ô ăn quan, and whoever wins both Quan souls keeps the souls of the whole street.</i></p><ol>' +
+    '<li><b>Pick teams:</b> each side secretly picks 3 of its 6 characters, then both reveal.</li>' +
+    '<li><b>Set up:</b> 5 white souls in each small pit, 1 golden Quan soul in each Quan pit. Ghosts go first; Humans start with 4 souls in their bowl to keep it fair.</li>' +
+    '<li><b>Sow:</b> take all the souls from one of your small pits, pick a direction, drop 1 in each next pit (Quan pits too).</li>' +
+    '<li><b>Look at the next pit:</b> souls » pick them up and keep sowing · empty, then souls » <b>capture</b> that pit (empty then souls again » capture again) · a Quan pit or 2 empty pits » turn over.</li>' +
+    '<li><b>Young Quan:</b> a Quan pit needs <b>10 or more pieces, counting the Quan soul</b>, to be captured.</li>' +
+    '<li><b>Out of villagers:</b> all 5 of your pits empty at the start of your turn: 5 souls from your bowl, 1 per pit. Short? Borrow from your opponent, pay back at the end.</li>' +
+    '<li><b>Spells:</b> each character casts once per game, at most 1 spell per turn. Click the figure, shout its line, then lay it down.</li>' +
+    '<li><b>Comeback:</b> at the start of your turn, if you are 15 or more points behind, stand 1 used character back up. At most 2 times per game.</li>' +
+    '<li><b>Game over:</b> when both Quan souls are captured. Souls in your 5 pits are yours. White soul 1 point, Quan soul 10.</li></ol>',
+  tut: [
+    'On the full moon of the seventh month, humans and ghosts play Ô ăn quan for the 2 Quan souls. This is the board: the bottom row is your 5 small pits (1 to 5), with a Quan pit at each end. White souls score 1, golden Quan souls 10.',
+    'Sowing: take all the souls from one of your pits and drop 1 in each next pit. Try it: tap pit 2 (3 souls), then ▶.',
+    'The last soul landed in pit 5. The very next pit is a Quan pit, so your turn is over. If the next pit had souls, you would pick them up and keep sowing. Try: tap pit 1 (2 souls), then ▶.',
+    'Pit 4 had souls, so you kept sowing. When the next pit is EMPTY and the one after has souls, you CAPTURE the pit with souls. Try: tap pit 5 (2 souls), then ▶.',
+    'Two pits in a row: 5 souls! Quan pits are captured the same way, but only with 10 or more pieces (counting the Quan soul). Try: tap pit 5 (5 souls), then ▶.',
+    'The left Quan pit has only 7 pieces: a young Quan, its guardian keeps it safe. Now the spells. Tap Tú (on the real board: click the figure and shout "Jump over!").',
+    'Fly over: the first soul jumps over 1 pit. Tap pit 3 (2 souls), then ▶.',
+    'Without the spell this sowing would stop at the Quan pit. With Fly over you captured 4 souls! Tú lies down: spell used. At most 1 spell per turn.',
+    'Each side has 6 characters, each with a spell: Fly over, Reverse, Extra turn, Swap baskets, Pull souls, Roadblock. Before each game you pick 3. For your first game, pick Tú, Vy and Minh.',
+    'At the start of your turn all 5 of your pits are empty: out of villagers. Tap "Watch".',
+    'You put 5 souls from your bowl, 1 per pit, and play on. Short of souls? Borrow from your opponent and pay back at the end. The game ends when both Quan souls are captured; more points wins.',
+    'Never give up! At the start of your turn, if you are 15 or more points behind, stand 1 used character back up (Comeback, at most 2 times per game). Pull souls also works only while you are behind.',
+    'Done! Ghosts go first, Humans get 4 bonus souls. Tap to pick your team and play the computer.'
+  ]
+});

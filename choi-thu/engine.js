@@ -1,4 +1,7 @@
-/* Ô Ăn Quan Ma — rules engine, LUẬT v12 "Ô ăn quan dân gian + chọn 3 trong 6 nhân vật" (08/12/2026).
+/* Ô Ăn Quan Ma — rules engine, LUẬT v13 (10/12/2026): quan ăn được khi có từ 10 viên (đếm cả Hồn Quan); 6 phép: Bay sang, Đổi chiều (tự quay ở lần rải tiếp đầu),
+   Thêm lượt, Đổi gánh, Kéo hồn (khi đang thua: bốc 1 ô dân đối thủ), Chặn đường; luật Lật kèo (thua từ 15 điểm: dựng lại 1 nhân vật, tối đa 2 lần/ván).
+   v12 notes below kept for history.
+   LUẬT v12 "Ô ăn quan dân gian + chọn 3 trong 6 nhân vật" (08/12/2026).
    v12: every side has 6 characters, each with a one-turn spell; before the game each player picks 3 (pit 2, pit 4, Shrine),
    the other 3 wait in the tray. New spells: Pull a soul (keo_hon) and Stop (dung_tay); Carry two (ganh_doi) back from v10.
    Folk Ô ăn quan: sow, keep sowing from the next pit, empty-then-souls = capture (chain), Quan pit or 2 empty pits = stop.
@@ -17,16 +20,16 @@
   const OWN = { H: ['h0', 'h1', 'h2', 'h3', 'h4'], G: ['g0', 'g1', 'g2', 'g3', 'g4'] };
   const LEFT = { H: OWN.H, G: OWN.G.slice().reverse() };          // pit 1..5 from each player's own left
   const OPP = { H: 'G', G: 'H' };
-  const CFG = { QUAN_MIN: 10, EXTRA: 'always', RESEED: 'borrow', KOMI: 4, FIRST: 'G', END: 'gold', NOISE: 0.3, STOP: 'take' };   // chosen by 1,000-game runs (08/12/2026)
+  const CFG = { QUAN_MIN: 10, EXTRA: 'always', RESEED: 'borrow', KOMI: 4, FIRST: 'G', END: 'gold', NOISE: 0.3, QCOUNT: 'all', PULL_BEHIND: true, REVIVE: 15, RV_MAX: 2 };   // chosen by 1,000-game runs (08/12/2026)
   const LAP_CAP = 40;
   // all 6 figures stand on the board; 3 of them carry the spells (slot = pit number - 1 from the owner's left, 5 = Shrine)
   const FIGS = {
-    H: [['tu', 'bay_sang'], ['minh', 'doi_chieu'], ['vy', 'them_luot'], ['co_lan', 'ganh_doi'], ['hanh', 'keo_hon'], ['hung', 'dung_tay']],
-    G: [['ma_lai', 'bay_sang'], ['ma_tranh', 'doi_chieu'], ['ma_da', 'them_luot'], ['ma_xo', 'ganh_doi'], ['co_ao_trang', 'keo_hon'], ['quy_nhap_trang', 'dung_tay']]
+    H: [['tu', 'bay_sang'], ['minh', 'doi_chieu'], ['vy', 'them_luot'], ['co_lan', 'doi_ganh'], ['hanh', 'keo_hon'], ['hung', 'chan_duong']],
+    G: [['ma_lai', 'bay_sang'], ['ma_tranh', 'doi_chieu'], ['ma_da', 'them_luot'], ['ma_xo', 'doi_ganh'], ['co_ao_trang', 'keo_hon'], ['quy_nhap_trang', 'chan_duong']]
   };
   const RIVAL = { tu: 'ma_lai', minh: 'ma_tranh', vy: 'ma_da', co_lan: 'ma_xo', hanh: 'co_ao_trang', hung: 'quy_nhap_trang' };
   Object.keys(RIVAL).forEach(k => RIVAL[RIVAL[k]] = k);
-  const SPELLS = ['bay_sang', 'doi_chieu', 'them_luot', 'ganh_doi', 'keo_hon', 'dung_tay'];
+  const SPELLS = ['bay_sang', 'doi_chieu', 'them_luot', 'doi_ganh', 'keo_hon', 'chan_duong'];
   const FIRST_TEAM = { H: ['tu', 'vy', 'minh'], G: ['ma_lai', 'ma_da', 'ma_tranh'] };
   const TEAM_SLOTS = [1, 3, 5];                                                      // pit 2, pit 4, Shrine (pit index from the owner's left)
   const isQuan = k => k === 'L' || k === 'R';
@@ -35,7 +38,7 @@
     team = team || FIRST_TEAM;
     const s = { c: {}, gold: { L: 1, R: 1 }, store: { H: 0, G: 0 }, sgold: { H: 0, G: 0 }, fig: { H: [], G: [] }, turn: CFG.FIRST, turns: 0, end: null, extra: null };
     s.store[CFG.FIRST === 'G' ? 'H' : 'G'] = CFG.KOMI;
-    RING.forEach(k => s.c[k] = isQuan(k) ? 0 : 5);
+    RING.forEach(k => s.c[k] = isQuan(k) ? (CFG.QSTART || 0) : (CFG.DAN || 5));
     for (const P of 'HG') {
       const pick = team[P];
       s.fig[P] = FIGS[P].map(([id, sk]) => {
@@ -68,18 +71,29 @@
   /* Carry two: the next pit in the sowing direction must be one of your own small pits with souls */
   function pair(P, pit, dir) { const k = RING[nxt(IDX[pit], dir)]; return OWN[P].includes(k) ? k : null; }
   function startable(s, P) { return OWN[P].filter(k => s.c[k] > 0); }
+  /* Pull (v13): only while you have fewer points than your opponent */
+  function behind(s, P) { const sc = score(s, false); return sc[P].total < sc[OPP[P]].total; }
   function legalMoves(s, P, opts) {
     opts = opts || {}; const mv = [];
     const fs = opts.noSpell ? [] : spells(s, P);
-    for (const pit of startable(s, P)) for (const dir of [1, -1]) {
+    const own = startable(s, P);
+    for (const pit of own) for (const dir of [1, -1]) {
       mv.push({ pit, dir });
       for (const f of fs) {
-        if ((f.sk === 'doi_chieu' || f.sk === 'dung_tay') && opts.ai) { for (let r = 1; r <= (f.sk === 'dung_tay' ? 6 : 3); r++) mv.push({ pit, dir, sk: f.sk, fid: f.id, relay: r }); continue; }
-        if (f.sk === 'ganh_doi') { const p2 = pair(P, pit, dir); if (p2) mv.push({ pit, dir, sk: f.sk, fid: f.id }); continue; }
-        if (f.sk === 'keo_hon') { for (const from of OWN[OPP[P]]) if (s.c[from] > 0) mv.push({ pit, dir, sk: f.sk, fid: f.id, from }); continue; }
+        if (f.sk === 'keo_hon') continue;
+        if (f.sk === 'doi_ganh') {
+          for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++) { const A = OWN[P][a], B = OWN[P][b];
+            if (s.c[A] === s.c[B]) continue;
+            const after = pit === A ? s.c[B] : pit === B ? s.c[A] : s.c[pit]; if (after > 0) mv.push({ pit, dir, sk: f.sk, fid: f.id, sw: [A, B] }); }
+          continue;
+        }
         mv.push({ pit, dir, sk: f.sk, fid: f.id });
       }
     }
+    if (CFG.CATCHUP && !opts.noSpell) { const sc = score(s, false); if (sc[OPP[P]].total - sc[P].total >= CFG.CATCHUP && (!CFG.CU_MAX || ((s.cu || {})[P] || 0) < CFG.CU_MAX)) for (const pit of OWN[OPP[P]]) if (s.c[pit] > 0) for (const dir of [1, -1]) mv.push({ pit, dir, catchup: true }); }
+    for (const f of fs) if (f.sk === 'keo_hon' && (!CFG.PULL_BEHIND || behind(s, P)))
+      for (const pit of OWN[OPP[P]]) if (s.c[pit] > 0) for (const dir of [1, -1]) mv.push({ pit, dir, sk: f.sk, fid: f.id });
+    if (!own.length) for (const f of fs) if (f.sk === 'doi_ganh') {}
     return mv;
   }
 
@@ -90,7 +104,9 @@
     const ask = (kind, info) => ctx.decide ? ctx.decide(P, kind, info, s) : false;
     const f = m.fid ? s.fig[P].find(x => x.id === m.fid) : null;
     if (f) { f.st = 'back'; rec('cast', { side: P, fid: f.id, sk: f.sk }); }
+    if (m.catchup) { s.cu = s.cu || { H: 0, G: 0 }; s.cu[P]++; rec('catchup', { side: P }); }
     const res = sow(s, P, m, rec, ask);
+    if (f && f.sk === 'doi_chieu' && !res.reversed) { f.st = 'front'; rec('unused', { side: P, fid: f.id }); }   // no relay: the spell was not used
     if (m.sk === 'them_luot' && (CFG.EXTRA === 'always' || res.cap === 0)) s.extra = P;
     if (CFG.END === 'quan' && !s.gold.L && !s.gold.R && !s.c.L && !s.c.R) s.end = 'quan';
     else if (CFG.END === 'gold' && !s.gold.L && !s.gold.R) s.end = 'quan';
@@ -99,7 +115,7 @@
     return res;
   }
   function capture(s, P, k, rec) {
-    if (isQuan(k) && s.c[k] < CFG.QUAN_MIN) { rec('young', { pit: k, n: s.c[k] }); return 'young'; }
+    if (isQuan(k) && (CFG.QCOUNT === 'all' ? s.c[k] + (s.gold[k] || 0) : s.c[k]) < CFG.QUAN_MIN) { rec('young', { pit: k, n: s.c[k] }); return 'young'; }
     const n = s.c[k]; s.store[P] += n; s.c[k] = 0;
     let gold = 0;
     if (isQuan(k) && s.gold[k]) { gold = s.gold[k]; s.sgold[P] += gold; s.gold[k] = 0; }
@@ -107,32 +123,20 @@
     return true;
   }
   function sow(s, P, m, rec, ask) {
+    if (m.sk === 'doi_ganh' && m.sw) { const [A, B] = m.sw; const t = s.c[A]; s.c[A] = s.c[B]; s.c[B] = t; rec('swap', { pit: A, pit2: B }); }
     let d = m.dir, i = IDX[m.pit], hand = s.c[m.pit]; s.c[m.pit] = 0;
     rec('pick', { pit: m.pit, hand });
-    if (m.sk === 'keo_hon' && m.from && s.c[m.from] > 0) { s.c[m.from] -= 1; hand += 1; rec('pull', { pit: m.from, hand }); }
-    if (m.sk === 'ganh_doi') { const p2 = pair(P, m.pit, d); if (p2) { i = IDX[p2]; hand += s.c[p2]; s.c[p2] = 0; rec('carry', { pit: p2, hand }); } }
+    const skipOpp = m.sk === 'chan_duong', oppPits = OWN[OPP[P]];
     if (m.sk === 'bay_sang') { i = nxt(i, d); rec('fly', { pit: RING[i], hand }); }
     let laps = 0, cap = 0, reversed = false;
     for (;;) {
-      while (hand > 0) { i = nxt(i, d); s.c[RING[i]] += 1; hand--; rec('drop', { pit: RING[i], hand }); }
+      while (hand > 0) { i = nxt(i, d); if (skipOpp && oppPits.includes(RING[i])) { rec('skip', { pit: RING[i], hand }); continue; } s.c[RING[i]] += 1; hand--; rec('drop', { pit: RING[i], hand }); }
       const n1 = nxt(i, d), k1 = RING[n1];
       if (isQuan(k1)) { rec('stopq', { pit: k1 }); break; }
       if (s.c[k1] > 0) {
         if (++laps > LAP_CAP) break;
-        if (m.sk === 'dung_tay') {
-          const stop = m.relay !== undefined ? laps === m.relay : ask('stop', { pit: k1, n: s.c[k1] });
-          if (stop) {
-            rec('halt', { pit: k1 });
-            if (CFG.STOP === 'take' && !isQuan(k1)) { const n = s.c[k1]; s.c[k1] = 0; s.store[P] += n; cap++; rec('cap', { pit: k1, n, goldN: 0, side: P }); }
-            else if (CFG.STOP === 'one' && !isQuan(k1)) { s.c[k1] -= 1; s.store[P] += 1; rec('cap', { pit: k1, n: 1, goldN: 0, side: P }); }
-            break;
-          }
-        }
         hand = s.c[k1]; s.c[k1] = 0; i = n1; rec('pick', { pit: k1, hand });
-        if (m.sk === 'doi_chieu' && !reversed) {
-          const yes = m.relay !== undefined ? laps === m.relay : ask('reverse', { pit: k1, hand });
-          if (yes) { d = -d; reversed = true; rec('rev', { pit: k1 }); }
-        }
+        if (m.sk === 'doi_chieu' && !reversed) { d = -d; reversed = true; rec('rev', { pit: k1 }); }   // v13: automatic at the first relay
         continue;
       }
       let e1 = n1;                                                     // empty pit: capture chain
@@ -147,7 +151,7 @@
       }
       break;
     }
-    return { cap };
+    return { cap, reversed };
   }
   function score(s, collect) {
     const t = collect ? clone(s) : s;
@@ -168,8 +172,20 @@
     if (s.extra) { s.extra = null; }           // same player again
     else s.turn = OPP[s.turn];
     s.turns++; prepare(s);
+    if (CFG.REVIVE_AUTO !== false) { const P = s.turn; if (canRevive(s, P)) revive(s, P); }
   }
 
+  /* ---- Comeback (v13): at the start of your turn, 15+ points behind: stand one used character back up, at most 2 times a game ---- */
+  function canRevive(s, P) {
+    if (!CFG.REVIVE || s.end) return false; const sc = score(s, false); const rv = (s.rv || {})[P] || 0;
+    return sc[OPP[P]].total - sc[P].total >= CFG.REVIVE && rv < (CFG.RV_MAX || 1) && s.fig[P].some(f => f.st === 'back');
+  }
+  function revive(s, P, fid) {
+    const used = s.fig[P].filter(f => f.st === 'back'); if (!used.length) return null;
+    const pref = ['keo_hon', 'them_luot', 'bay_sang', 'chan_duong', 'doi_ganh', 'doi_chieu'];
+    const f = (fid && used.find(x => x.id === fid)) || used.sort((a, b) => pref.indexOf(a.sk) - pref.indexOf(b.sk))[0];
+    f.st = 'front'; s.rv = s.rv || { H: 0, G: 0 }; s.rv[P]++; return f.id;
+  }
   /* ---- AI: 2-ply ---- */
   const val = (s, P) => { const sc = score(s, false); return sc[P].total - sc[OPP[P]].total + 0.12 * (OWN[P].reduce((a, k) => a + s.c[k], 0) - OWN[OPP[P]].reduce((a, k) => a + s.c[k], 0)); };
   function best1(s, P, opts) { let bv = -1e9, bm = null; for (const m of legalMoves(s, P, opts)) { const t = clone(s); apply(t, P, m, {}); const v = val(t, P); if (v > bv) { bv = v; bm = m; } } return [bm, bv]; }
@@ -195,6 +211,6 @@
     return bm;
   }
 
-  const API = { RING, OWN, LEFT, OPP, FIGS, RIVAL, SPELLS, FIRST_TEAM, CFG, isQuan, newGame, clone, prepare, legalMoves, startable, spells, apply, score, finish, nextTurn, aiMove };
+  const API = { canRevive, revive, behind, RING, OWN, LEFT, OPP, FIGS, RIVAL, SPELLS, FIRST_TEAM, CFG, isQuan, newGame, clone, prepare, legalMoves, startable, spells, apply, score, finish, nextTurn, aiMove };
   if (typeof module !== 'undefined') module.exports = API; else root.OAQ = API;
 })(this);
