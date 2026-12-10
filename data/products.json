@@ -833,19 +833,23 @@
         "img": {
           "vi": [
             "assets/dclt/box.webp",
-            "assets/dclt/board_vi.webp",
             "assets/dclt/components.webp",
+            "assets/dclt/board_pieces.webp",
+            "assets/dclt/board_vi.webp",
+            "assets/dclt/cards.webp",
             "assets/dclt/hero.webp",
             "assets/dclt/lid.webp",
-            "assets/dclt/bottom.webp"
+            "assets/dclt/packing.webp"
           ],
           "en": [
             "assets/dclt/box.webp",
-            "assets/dclt/board_en.webp",
             "assets/dclt/components.webp",
+            "assets/dclt/board_pieces.webp",
+            "assets/dclt/board_en.webp",
+            "assets/dclt/cards.webp",
             "assets/dclt/hero.webp",
             "assets/dclt/lid.webp",
-            "assets/dclt/bottom.webp"
+            "assets/dclt/packing.webp"
           ]
         }
       },

@@ -6,7 +6,7 @@
       "30–75 phút",
       "4 tướng clicker",
       "12 vũ khí pixel",
-      "Bàn chơi A3"
+      "Bàn fomex 48×36 ghép 4 mảnh"
     ],
     "story_h": "Bốn phe đổ bộ Quần đảo Pixel",
     "story": [
@@ -16,8 +16,8 @@
     ],
     "goal": "Đi quanh bàn bằng xúc xắc, <b>mua lãnh thổ</b>, xây <b>doanh trại</b> và <b>thách đấu</b> để chiếm đất. Sau 12 vòng (Lính mới) hoặc 16 vòng (Tướng), ai nhiều <b>SAO</b> nhất thắng.",
     "setup": [
-      "Mở bàn chơi A3, đặt 2 hộp thẻ vào giữa bàn và ngôi sao đếm vòng ở ô 1.",
-      "Mỗi người chọn 1 phe: tướng, 3 vũ khí, 8 cờ, thẻ phe. Tướng đứng ở <b>CĂN CỨ</b>.",
+      "Ghép 4 mảnh bàn fomex (núm đuôi én khớp vào nhau), đặt 2 hộp thẻ vào ô giữa bàn và ngôi sao đếm vòng ở ô 1.",
+      "Mỗi người chọn 1 phe: tướng, 3 vũ khí, 8 cờ, bảng phe. Tướng xếp hàng bên ngoài bàn, cạnh <b>CĂN CỨ</b>.",
       "Máy bay và pháo đặt ở ô <b>SẴN SÀNG</b>. Xe tăng chờ lãnh thổ đầu tiên.",
       "Nhận xu khởi đầu theo thứ tự đi: <b>63 · 62 · 61 · 60</b>. Chơi 2 người: mỗi người điều khiển 2 phe."
     ],
@@ -42,7 +42,8 @@
     "end": [
       "Mỗi lãnh thổ: số sao in trên ô (1–3 sao).",
       "Mỗi doanh trại +1 sao · mỗi huy chương NHIỆM VỤ +2 sao · cứ 20 xu +1 sao.",
-      "Đi qua <b>CĂN CỨ</b>: nhận 15 xu, dựng lại vũ khí, xây thêm doanh trại."
+      "Đi qua <b>CĂN CỨ</b>: nhận 15 xu, dựng lại vũ khí, xây thêm doanh trại.",
+      "Một phe có đủ <b>8 lãnh thổ</b> (hết cờ) thì không mua hay thách đấu thêm. Thách đấu hòa: chủ đất giữ đất."
     ],
     "click_h": "Tiếng “TÁCH!” là tiếng trống trận",
     "click": [
@@ -62,7 +63,7 @@
       ],
       [
         "GIA ĐÌNH",
-        "Người lớn chơi cùng người chơi nhỏ tuổi theo luật Lính mới. Người chơi nhỏ tuổi nhận thêm 10 xu và +1 mỗi lần thách đấu."
+        "Người lớn chơi cùng người chơi nhỏ tuổi theo luật Lính mới. Người chơi nhỏ tuổi nhận thêm 20 xu và +2 mỗi lần thách đấu."
       ]
     ],
     "armies_h": "4 phe, mỗi phe 1 tướng + 3 vũ khí",
@@ -98,11 +99,11 @@
         "Hô “Bắn pháo!”: +2 khi thách đấu"
       ]
     ],
-    "material": "Tướng, vũ khí, cờ, doanh trại in 3D FDM nhựa PLA 6 màu, mặt tướng in AMS nhiều màu. Bàn chơi in giấy bìa A3. Hộp kraft trắng dán sticker 6 mặt.",
+    "material": "Tướng, vũ khí, cờ, doanh trại và khay in 3D FDM nhựa PLA 6 màu, mặt tướng in AMS nhiều màu. Bàn chơi in UV trên fomex 5 mm, ghép 4 mảnh. Hộp kraft gấp 30×21×7,5 cm dán sticker 6 mặt.",
     "box": [
       [
         "1",
-        "Bàn chơi khổ A3: 28 ô, 16 lãnh thổ tranh pixel, bảng phí in sẵn"
+        "Bàn fomex 48×36 cm ghép 4 mảnh: 28 ô, 16 lãnh thổ tranh pixel, giá, giá xây và phí in sẵn"
       ],
       [
         "4",
@@ -122,19 +123,23 @@
       ],
       [
         "32",
-        "Thẻ TIẾP TẾ và NHIỆM VỤ trong 2 hộp thẻ in 3D có khe rút"
+        "Thẻ TIẾP TẾ và NHIỆM VỤ (16 + 16)"
       ],
       [
         "4",
-        "Thẻ phe có ô SẴN SÀNG / ĐÃ DÙNG"
+        "Bảng phe A5 có ô SẴN SÀNG / ĐÃ DÙNG"
       ],
       [
-        "2",
-        "Xúc xắc · xu pixel · sao đếm vòng"
+        "130",
+        "Xu pixel (50×1, 40×5, 40×10) · 2 xúc xắc · sao đếm vòng"
       ],
       [
         "1",
         "Sách luật song ngữ + tờ luật nhanh + tờ ghi điểm"
+      ],
+      [
+        "1",
+        "Khay in 3D 2 nửa: mỗi chi tiết có ngăn riêng"
       ]
     ],
     "launch": "Mở bán · 350.000đ/bộ · cọc 30% qua QR",
@@ -173,7 +178,7 @@
       "30–75 min",
       "4 clicker generals",
       "12 pixel weapons",
-      "A3 board"
+      "48×36 cm 4-piece fomex board"
     ],
     "story_h": "Four armies land on the Pixel Islands",
     "story": [
@@ -183,8 +188,8 @@
     ],
     "goal": "Roll around the board, <b>buy territories</b>, build <b>barracks</b> and <b>challenge</b> to capture land. After 12 rounds (Recruit) or 16 rounds (General), the most <b>STARS</b> wins.",
     "setup": [
-      "Open the A3 board, put the 2 card boxes in the middle and the round star on space 1.",
-      "Each player picks an army: general, 3 weapons, 8 flags, army card. Generals start on <b>HQ</b>.",
+      "Join the 4 fomex board pieces (the dovetail knobs click together), put the 2 card boxes on their spots and the round star on space 1.",
+      "Each player picks an army: general, 3 weapons, 8 flags, army board. Generals line up outside the board next to <b>HQ</b>.",
       "Plane and cannon go on <b>READY</b>. The tank waits for your first territory.",
       "Starting coins in turn order: <b>63 · 62 · 61 · 60</b>. With 2 players, each runs 2 armies."
     ],
@@ -209,7 +214,8 @@
     "end": [
       "Each territory: the stars printed on it (1–3).",
       "Each barracks +1 star · each MISSION medal +2 stars · every 20 coins +1 star.",
-      "Passing <b>HQ</b>: take 15 coins, ready your weapons, build another barracks."
+      "Passing <b>HQ</b>: take 15 coins, ready your weapons, build another barracks.",
+      "An army with <b>8 lands</b> (all flags out) can't buy or challenge. A tied challenge: the owner keeps the land."
     ],
     "click_h": "The “CLICK!” is your battle drum",
     "click": [
@@ -229,7 +235,7 @@
       ],
       [
         "FAMILY",
-        "Adults with younger players on Recruit rules. Younger players get 10 extra coins and +1 on every challenge."
+        "Adults play with younger players on Recruit rules. Younger players get 20 extra coins and +2 on every challenge."
       ]
     ],
     "armies_h": "4 armies, each with 1 general + 3 weapons",
@@ -265,11 +271,11 @@
         "Call “Fire!”: +2 on a challenge"
       ]
     ],
-    "material": "Generals, weapons, flags and barracks are FDM 3D-printed in 6 colours of PLA, with multi-colour AMS faces. A3 card board. White kraft box with stickers on all 6 sides.",
+    "material": "Generals, weapons, flags, barracks and tray are FDM 3D-printed in 6 colours of PLA, with multi-colour AMS faces. UV-printed 5 mm fomex board in 4 pieces. 30×21×7.5 cm folding kraft box with stickers on all 6 sides.",
     "box": [
       [
         "1",
-        "A3 game board: 28 spaces, 16 pixel-art territories, tolls printed on each"
+        "48×36 cm fomex board in 4 pieces: 28 spaces, 16 pixel-art territories, prices, build costs and tolls printed on"
       ],
       [
         "4",
@@ -289,19 +295,23 @@
       ],
       [
         "32",
-        "SUPPLY and MISSION cards in 2 printed card boxes with finger notches"
+        "SUPPLY and MISSION cards (16 + 16)"
       ],
       [
         "4",
-        "Army cards with READY / USED spaces"
+        "A5 army boards with READY / USED spots"
       ],
       [
-        "2",
-        "Dice · pixel coins · round star"
+        "130",
+        "Pixel coins (50×1, 40×5, 40×10) · 2 dice · round star"
       ],
       [
         "1",
         "Bilingual rulebook + quick rules + score sheet"
+      ],
+      [
+        "1",
+        "2-part 3D-printed tray: a pocket for every piece"
       ]
     ],
     "launch": "Now on sale · 350,000₫ per set · 30% QR deposit",

@@ -129,3 +129,15 @@ html.dclt .modes .m0 b::before,html.dclt .modes .m1 b::before,html.dclt .modes .
 html.dclt .modes .m0 b::before{background-image:url(../assets/dclt/el/star.webp)}
 html.dclt .modes .m1 b::before{background-image:url(../assets/dclt/el/medal.webp)}
 html.dclt .modes .m2 b::before{background-image:url(../assets/dclt/el/coin.webp)}
+
+/* v5: territory strip, 4-piece board, QR codes */
+html.dclt .tstrip{display:flex;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+html.dclt .tstrip img{width:calc(12.5% - 9px);min-width:64px;aspect-ratio:160/104;object-fit:cover;border:3px solid var(--ink);border-radius:6px;image-rendering:pixelated;box-shadow:4px 4px 0 var(--ink)}
+html.dclt .tstrip img:nth-child(odd){transform:rotate(-2deg)} html.dclt .tstrip img:nth-child(even){transform:rotate(2deg)}
+html.dclt .pieces{position:relative;margin:22px 0 0}
+html.dclt .pieces>img:first-child{width:100%;border-radius:8px}
+html.dclt .pieces .el.ex{position:absolute;right:-2%;top:-6%;width:18%;pointer-events:none}
+html.dclt .qrs{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
+html.dclt .qrs figure{margin:0;background:#fff;border:3px solid var(--ink);border-radius:8px;padding:8px;text-align:center;box-shadow:4px 4px 0 var(--ink);width:120px}
+html.dclt .qrs img{width:100%;height:auto;image-rendering:pixelated}
+html.dclt .qrs figcaption{font-weight:800;font-size:.8rem;line-height:1.2;color:var(--ink)}
