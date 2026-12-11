@@ -103,3 +103,10 @@ html.bct .qrc{display:flex;gap:12px;align-items:center;background:#fff;border:3p
 html.bct .qrc img{width:104px;height:104px;image-rendering:pixelated;border-radius:6px}
 html.bct .qrc span{display:grid;line-height:1.25}html.bct .qrc b{font-size:18px}html.bct .qrc small{color:#1e4fa0;font-weight:700}html.bct .qrc em{font-style:normal;color:#1877f2;font-weight:800;font-size:14px}
 html.bct .fbi{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;background:#1877f2;color:#fff;font-style:normal;font-weight:800;font-family:"Baloo 2",sans-serif;line-height:1;vertical-align:-.15em;margin-right:.2em}
+
+/* village courtyard behind the hero text */
+html.bct .hero-in.village{position:relative;isolation:isolate;max-width:none;padding-bottom:clamp(40px,6vw,90px)}
+html.bct .hero-in.village::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(../assets/bct/bg_village.webp) 50% 100%/max(100%,1180px) auto no-repeat;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.45) 28%,#000 55%);mask:linear-gradient(transparent,rgba(0,0,0,.45) 28%,#000 55%)}
+@media(min-width:1921px){html.bct .hero-in.village::before{background-size:1920px auto}}
+html.bct .hero-in.village .folk,html.bct .hero-in.village .tag2{text-shadow:0 0 12px #fbefd2,0 0 4px #fbefd2}
+@media(max-width:700px){html.bct .hero-in.village::before{background-size:240% auto;opacity:.5;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}}

@@ -141,3 +141,12 @@ html.dclt .qrs{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
 html.dclt .qrs figure{margin:0;background:#fff;border:3px solid var(--ink);border-radius:8px;padding:8px;text-align:center;box-shadow:4px 4px 0 var(--ink);width:120px}
 html.dclt .qrs img{width:100%;height:auto;image-rendering:pixelated}
 html.dclt .qrs figcaption{font-weight:800;font-size:.8rem;line-height:1.2;color:var(--ink)}
+
+/* island band */
+html.dclt .isles{position:relative;isolation:isolate;overflow:hidden;background:#bfe5fd;aspect-ratio:1672/941;max-height:900px;min-height:480px;display:grid;justify-items:center;align-content:start;padding:clamp(40px,7vw,110px) 16px 0;text-align:center}
+html.dclt .isles .ibg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-1}
+html.dclt .isles .iin{max-width:540px;display:grid;justify-items:center;gap:6px}
+html.dclt .isles h2{margin:0;font-size:clamp(28px,3.6vw,46px)}
+html.dclt .isles p{margin:0 0 8px;font-weight:700;color:var(--ink);font-size:clamp(16px,1.6vw,20px)}
+html.dclt .isles .btn.line{background:#fff}
+@media(max-width:700px){html.dclt .isles{aspect-ratio:auto;min-height:560px}html.dclt .isles .ibg{object-position:50% 100%}}
