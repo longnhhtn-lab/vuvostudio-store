@@ -38,7 +38,7 @@
     {
      "id": "minh",
      "side": "h",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Minh",
       "en": "Minh"
@@ -70,7 +70,7 @@
     {
      "id": "hanh",
      "side": "h",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Hạnh",
       "en": "Hạnh"
@@ -102,7 +102,7 @@
     {
      "id": "tu",
      "side": "h",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Tú",
       "en": "Tú"
@@ -134,7 +134,7 @@
     {
      "id": "vy",
      "side": "h",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Vy",
       "en": "Vy"
@@ -166,7 +166,7 @@
     {
      "id": "co_lan",
      "side": "h",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Cô Lan",
       "en": "Auntie Lan"
@@ -198,7 +198,7 @@
     {
      "id": "hung",
      "side": "h",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Chú Hùng",
       "en": "Uncle Hùng"
@@ -230,7 +230,7 @@
     {
      "id": "ma_tranh",
      "side": "g",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Ma Trành",
       "en": "Tiger Thrall"
@@ -262,7 +262,7 @@
     {
      "id": "co_ao_trang",
      "side": "g",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Cô Áo Trắng",
       "en": "Lady in White"
@@ -294,7 +294,7 @@
     {
      "id": "ma_lai",
      "side": "g",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Ma Lai",
       "en": "Flying Head"
@@ -326,7 +326,7 @@
     {
      "id": "ma_da",
      "side": "g",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Ma Da",
       "en": "Water Wraith"
@@ -358,7 +358,7 @@
     {
      "id": "ma_xo",
      "side": "g",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Ma Xó",
       "en": "Corner Spirit"
@@ -390,7 +390,7 @@
     {
      "id": "quy_nhap_trang",
      "side": "g",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Quỷ Nhập Tràng",
       "en": "Risen Corpse"
@@ -422,7 +422,7 @@
     {
      "id": "bach_ma",
      "side": "q",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Bạch Mã",
       "en": "Bạch Mã"
@@ -450,7 +450,7 @@
     {
      "id": "cao_bien",
      "side": "q",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Cao Biền",
       "en": "Cao Biền"
@@ -570,7 +570,7 @@
    },
    "box": {
     "id": "lbc-box",
-    "price": 369000,
+    "price": 379000,
     "name": {
      "vi": "Lắc Bầu Cua Click! Bộ hộp đầy đủ",
      "en": "Lắc Bầu Cua Click! Full boxed set"
@@ -596,7 +596,7 @@
     {
      "id": "lbc_bau",
      "side": "a",
-     "price": 60000,
+     "price": 45000,
      "name": {
       "vi": "Bầu",
       "en": "Gourd"
@@ -624,7 +624,7 @@
     {
      "id": "lbc_cua",
      "side": "a",
-     "price": 60000,
+     "price": 45000,
      "name": {
       "vi": "Cua",
       "en": "Crab"
@@ -652,7 +652,7 @@
     {
      "id": "lbc_tom",
      "side": "a",
-     "price": 60000,
+     "price": 45000,
      "name": {
       "vi": "Tôm",
       "en": "Shrimp"
@@ -680,7 +680,7 @@
     {
      "id": "lbc_ca",
      "side": "a",
-     "price": 60000,
+     "price": 45000,
      "name": {
       "vi": "Cá",
       "en": "Fish"
@@ -708,7 +708,7 @@
     {
      "id": "lbc_ga",
      "side": "a",
-     "price": 60000,
+     "price": 45000,
      "name": {
       "vi": "Gà",
       "en": "Rooster"
@@ -736,7 +736,7 @@
     {
      "id": "lbc_nai",
      "side": "a",
-     "price": 60000,
+     "price": 45000,
      "name": {
       "vi": "Nai",
       "en": "Deer"
@@ -799,7 +799,7 @@
    },
    "box": {
     "id": "vnt-box",
-    "price": 369000,
+    "price": 379000,
     "name": {
      "vi": "Về Nhà Thôi! Bộ hộp đầy đủ",
      "en": "Let’s Go Home! Full boxed set"
@@ -825,7 +825,7 @@
     {
      "id": "vnt_do",
      "side": "a",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Đỏ Vội",
       "en": "Rushy Red"
@@ -852,7 +852,7 @@
     {
      "id": "vnt_la",
      "side": "a",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Lá Ham Ăn",
       "en": "Munchy Leaf"
@@ -879,7 +879,7 @@
     {
      "id": "vnt_lam",
      "side": "a",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Lam Mơ Mộng",
       "en": "Dreamy Blue"
@@ -906,7 +906,7 @@
     {
      "id": "vnt_bong",
      "side": "a",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Bông Nhút Nhát",
       "en": "Shy Cotton"
@@ -933,7 +933,7 @@
     {
      "id": "vnt_mun",
      "side": "a",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Mun Ngầu",
       "en": "Cool Ebony"
@@ -960,7 +960,7 @@
     {
      "id": "vnt_vang",
      "side": "a",
-     "price": 50000,
+     "price": 45000,
      "name": {
       "vi": "Vàng Điệu",
       "en": "Sassy Sunny"
