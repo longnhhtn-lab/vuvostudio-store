@@ -66,10 +66,17 @@ function sendZalo_(text) {
   if (!p.getProperty('ZALO_TOKEN') || !ids.length) return;
   ids.forEach(id => { try { zaloApi_('sendMessage', { chat_id: id, text: text.slice(0, 1950) }); } catch (x) { console.error(String(x)); } });
 }
-/** Chạy 1 lần, NGAY SAU KHI nhắn 1 tin cho bot: lưu lại người nhận và gửi tin chào. */
+/** Chạy 1 lần rồi nhắn cho bot 1 tin: chờ tối đa khoảng 4 phút, lưu lại người nhận và gửi tin chào. */
 function noiZalo() {
-  const up = [].concat(zaloApi_('getUpdates', { timeout: 20 }) || []), id = up.map(u => u && u.message && u.message.chat && u.message.chat.id).filter(Boolean).pop();
-  if (!id) throw new Error('Chưa thấy tin nhắn. Nhắn cho bot 1 tin mới rồi chạy lại noiZalo.');
+  let id = null; const het = Date.now() + 240000;
+  while (!id && Date.now() < het) {
+    let up = [];
+    try { up = [].concat(zaloApi_('getUpdates', { timeout: '20' }) || []); }
+    catch (x) { if (!/timeout/i.test(String(x))) throw x; }          // chưa có tin nào: chờ tiếp
+    id = up.map(u => u && u.message && u.message.chat && u.message.chat.id).filter(Boolean).pop();
+    if (!id) Utilities.sleep(500);
+  }
+  if (!id) throw new Error('Chưa thấy tin nhắn. Chạy lại noiZalo rồi nhắn cho bot 1 tin.');
   const p = PropertiesService.getScriptProperties(), old = (p.getProperty('ZALO_CHAT_ID') || '').split(',').filter(String);
   if (old.indexOf(String(id)) < 0) p.setProperty('ZALO_CHAT_ID', old.concat(String(id)).join(','));
   zaloApi_('sendMessage', { chat_id: String(id), text: 'Đã nối web VuVo Studio với Zalo. Từ giờ mỗi đơn đặt trên web sẽ báo về đây.' });
