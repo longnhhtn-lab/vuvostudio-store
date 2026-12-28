@@ -31,7 +31,7 @@
 .pf>img{display:block;height:calc(var(--h)*var(--u,1.9px));width:auto;max-width:none;transform-origin:50% 100%;filter:drop-shadow(0 10px 7px rgba(30,10,20,.45));transition:transform .16s cubic-bezier(.3,1.8,.5,1)}
 .pf:hover>img{transform:translateY(-5px)}
 .pf.dn>img{transform:scale(1.08,.86);transition-duration:.04s}
-.pf i{position:absolute;left:50%;bottom:86%;width:clamp(90px,10vw,150px);height:clamp(66px,7.4vw,110px);margin-left:calc(clamp(90px,10vw,150px)/-2);background:url(../assets/lbcc/tach.webp) 50%/contain no-repeat;opacity:0;pointer-events:none;z-index:3}
+.pf i{position:absolute;left:50%;bottom:86%;width:clamp(90px,10vw,150px);height:clamp(66px,7.4vw,110px);margin-left:calc(clamp(90px,10vw,150px)/-2);background:url(../assets/lbcc/click.webp) 50%/contain no-repeat;opacity:0;pointer-events:none;z-index:3}
 .pf.pop i{animation:bang .5s ease-out}
 @keyframes bang{0%{opacity:1;transform:scale(.4) rotate(-10deg)}35%{opacity:1;transform:scale(1.12) rotate(4deg)}75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
 .figrow{--u:clamp(1.25px,.225vw,3.9px)}.scene.vn .figrow{--u:clamp(1.1px,.15vw,2.6px)}

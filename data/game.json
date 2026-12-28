@@ -2,7 +2,7 @@
  "vi": {
   "title": "Ô ĂN QUAN MA",
   "sub": "Lời nguyền phố cổ",
-  "edition": "Bản Pixel in 3D · tượng bấm \"tách\"",
+  "edition": "Bản Pixel in 3D · tượng bấm \"click\"",
   "meta": [
    "2 người (hoặc 4)",
    "Từ 10 tuổi",
@@ -25,7 +25,7 @@
    ],
    [
     "14",
-    "Tượng pixel bấm \"tách\": 6 Người + Bạch Mã, 6 Ma + Cao Biền (mỗi nhân vật một phép, mỗi ván chọn 3; hai thần canh giữ luật quan non)"
+    "Tượng pixel bấm \"click\": 6 Người + Bạch Mã, 6 Ma + Cao Biền (mỗi nhân vật một phép, mỗi ván chọn 3; hai thần canh giữ luật quan non)"
    ],
    [
     "54",
@@ -56,12 +56,12 @@
     "Cuốn sách: Luật chơi và tập truyện \"Đêm Xá Tội\""
    ]
   ],
-  "box_note": "Bàn chơi, tượng, khay và hộp in 3D bằng nhựa PETG cao cấp. Mỗi đế tượng giấu một phím cơ: ấn đầu tượng xuống là nghe \"tách\" (bấm và hô câu thoại là dùng phép). Hộp có 4 tầng: bàn cờ, khay phụ kiện, khay tượng, và sách luật + tập truyện đặt trên cùng.",
+  "box_note": "Bàn chơi, tượng, khay và hộp in 3D bằng nhựa PETG cao cấp. Mỗi đế tượng giấu một phím cơ: ấn đầu tượng xuống là nghe \"click\" (bấm và hô câu thoại là dùng phép). Hộp có 4 tầng: bàn cờ, khay phụ kiện, khay tượng, và sách luật + tập truyện đặt trên cùng.",
   "h_turn": "Một lượt",
   "turn": [
    [
     "1 · Phép (tuỳ chọn)",
-    "Bấm tượng nghe \"tách\", hô câu thoại của nhân vật, rồi đặt tượng nằm xuống. Mỗi nhân vật dùng phép <b>1 lần mỗi ván</b>, mỗi lượt tối đa 1 phép."
+    "Bấm tượng nghe \"click\", hô câu thoại của nhân vật, rồi đặt tượng nằm xuống. Mỗi nhân vật dùng phép <b>1 lần mỗi ván</b>, mỗi lượt tối đa 1 phép."
    ],
    [
     "2 · Rải",
@@ -96,10 +96,10 @@
    "Ván kết thúc khi <b>cả 2 Hồn Quan vàng đã bị ăn</b>: \"hết quan, tàn dân, thu quân, kéo về\".",
    "Mỗi người lấy hồn trong 5 ô của mình (hồn trong ô quan không tính), trả hồn đã mượn, rồi đếm điểm. Đấu nghiêm túc thì chơi 2 ván, đổi bên đi trước, cộng điểm."
   ],
-  "h_click": "Bấm \"tách\" là dùng phép",
+  "h_click": "Bấm \"click\" là dùng phép",
   "click": [
-   "Mỗi tượng có một phím cơ dưới đế: ấn đầu tượng là nghe \"tách\".",
-   "Muốn dùng phép: bấm tượng và hô câu thoại của nhân vật (Tú: \"Nhảy qua!\", Cô Lan: \"Đổi gánh!\", Chú Hùng: \"Dừng lại!\"...). Tiếng tách và câu thoại chính là lời tuyên bố, không cần nói thêm gì."
+   "Mỗi tượng có một phím cơ dưới đế: ấn đầu tượng là nghe \"click\".",
+   "Muốn dùng phép: bấm tượng và hô câu thoại của nhân vật (Tú: \"Nhảy qua!\", Cô Lan: \"Đổi gánh!\", Chú Hùng: \"Dừng lại!\"...). Tiếng click và câu thoại chính là lời tuyên bố, không cần nói thêm gì."
   ],
   "h_faq": "Hỏi nhanh",
   "faq": [
@@ -121,7 +121,7 @@
    ],
    [
     "Dùng 2 phép trong 1 lượt được không?",
-    "Không. Mỗi lượt tối đa 1 phép, và phải bấm \"tách\", hô câu thoại trước khi bốc."
+    "Không. Mỗi lượt tối đa 1 phép, và phải bấm \"click\", hô câu thoại trước khi bốc."
    ],
    [
     "Lượt Thêm lượt có được dùng phép không?",

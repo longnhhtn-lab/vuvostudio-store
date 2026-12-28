@@ -614,7 +614,7 @@
       "en": "The biggest of the gang, rolling along with a grin."
      },
      "note": {
-      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là tách.",
+      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là click vui tay.",
       "en": "A Cherry MX switch hidden inside: press the head and it clicks."
      },
      "art": "assets/lbcc/cards/c00.webp",
@@ -642,7 +642,7 @@
       "en": "Claws up, always ready to celebrate."
      },
      "note": {
-      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là tách.",
+      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là click vui tay.",
       "en": "A Cherry MX switch hidden inside: press the head and it clicks."
      },
      "art": "assets/lbcc/cards/c01.webp",
@@ -670,7 +670,7 @@
       "en": "Antennae up, one flick and it leads."
      },
      "note": {
-      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là tách.",
+      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là click vui tay.",
       "en": "A Cherry MX switch hidden inside: press the head and it clicks."
      },
      "art": "assets/lbcc/cards/c02.webp",
@@ -698,7 +698,7 @@
       "en": "Small but quick, one swish turns every head."
      },
      "note": {
-      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là tách.",
+      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là click vui tay.",
       "en": "A Cherry MX switch hidden inside: press the head and it clicks."
      },
      "art": "assets/lbcc/cards/c03.webp",
@@ -726,7 +726,7 @@
       "en": "First up, loudest crow, wants to be first home."
      },
      "note": {
-      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là tách.",
+      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là click vui tay.",
       "en": "A Cherry MX switch hidden inside: press the head and it clicks."
      },
      "art": "assets/lbcc/cards/c04.webp",
@@ -754,7 +754,7 @@
       "en": "White antlers and lucky wherever it goes."
      },
      "note": {
-      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là tách.",
+      "vi": "Phím cơ Cherry MX giấu trong thân, bấm đầu là click vui tay.",
       "en": "A Cherry MX switch hidden inside: press the head and it clicks."
      },
      "art": "assets/lbcc/cards/c05.webp",
@@ -843,7 +843,7 @@
       "en": "Runs first, asks for directions later."
      },
      "note": {
-      "vi": "Phím cơ thật bên trong, bấm đầu dê là tách.",
+      "vi": "Phím cơ thật bên trong, bấm đầu dê là click vui tay.",
       "en": "A real key switch inside: press the head and it clicks."
      },
      "art": "assets/vnt/art_do.webp",
@@ -870,7 +870,7 @@
       "en": "Heading home because dinner smells ready."
      },
      "note": {
-      "vi": "Phím cơ thật bên trong, bấm đầu dê là tách.",
+      "vi": "Phím cơ thật bên trong, bấm đầu dê là click vui tay.",
       "en": "A real key switch inside: press the head and it clicks."
      },
      "art": "assets/vnt/art_la.webp",
@@ -897,7 +897,7 @@
       "en": "Hops while cloud-watching."
      },
      "note": {
-      "vi": "Phím cơ thật bên trong, bấm đầu dê là tách.",
+      "vi": "Phím cơ thật bên trong, bấm đầu dê là click vui tay.",
       "en": "A real key switch inside: press the head and it clicks."
      },
      "art": "assets/vnt/art_lam.webp",
@@ -924,7 +924,7 @@
       "en": "Hears the Wolf and the legs start running."
      },
      "note": {
-      "vi": "Phím cơ thật bên trong, bấm đầu dê là tách.",
+      "vi": "Phím cơ thật bên trong, bấm đầu dê là click vui tay.",
       "en": "A real key switch inside: press the head and it clicks."
      },
      "art": "assets/vnt/art_bong.webp",
@@ -951,7 +951,7 @@
       "en": "Keeps the shades on, even at sunset."
      },
      "note": {
-      "vi": "Phím cơ thật bên trong, bấm đầu dê là tách.",
+      "vi": "Phím cơ thật bên trong, bấm đầu dê là click vui tay.",
       "en": "A real key switch inside: press the head and it clicks."
      },
      "art": "assets/vnt/art_mun.webp",
@@ -978,7 +978,7 @@
       "en": "First or last, as long as it looks good."
      },
      "note": {
-      "vi": "Phím cơ thật bên trong, bấm đầu dê là tách.",
+      "vi": "Phím cơ thật bên trong, bấm đầu dê là click vui tay.",
       "en": "A real key switch inside: press the head and it clicks."
      },
      "art": "assets/vnt/art_vang.webp",
@@ -1063,7 +1063,7 @@
     },
     "tone": "day",
     "tag": {
-     "vi": "4 phe pixel tranh Quần đảo Pixel: mua đất, cắm cờ, xây doanh trại, cầm tướng bấm “TÁCH!” để thách đấu. Mỗi phe 1 tướng clicker + xe tăng, máy bay, pháo.",
+     "vi": "4 phe pixel tranh Quần đảo Pixel: mua đất, cắm cờ, xây doanh trại, cầm tướng bấm “CLICK!” để thách đấu. Mỗi phe 1 tướng clicker + xe tăng, máy bay, pháo.",
      "en": "4 pixel armies fight for the Pixel Islands: buy land, plant flags, build barracks, press your general, “CLICK!”, to challenge. Each army: a clicker general + tank, plane, cannon."
     },
     "chips": {

@@ -20,18 +20,18 @@ vi: {
   pass: '{s} không có ô nào rải được, mất lượt.',
   extra: 'Thêm lượt! Lần rải vừa rồi không ăn được gì (và không bị chặn), bạn rải thêm 1 lần (không dùng phép).',
   ai_extra: 'Máy được thêm lượt.',
-  react_giu: '{opp} sắp ăn ô của bạn ({n} hồn). Bấm “tách” {f} (Giữ Nhà) để huỷ lần ăn và kết thúc lượt của họ?',
-  react_gd: '{opp} sắp ăn ô Quan {f} đang canh ({n} hồn trắng{g}). Bấm “tách” {f} để huỷ? Mỗi thần chỉ chặn được 1 lần mỗi ván.',
-  with_gold: ' + Hồn Quan vàng', yes_click: 'Tách! Huỷ lần ăn', no_keep: 'Để dành',
+  react_giu: '{opp} sắp ăn ô của bạn ({n} hồn). Bấm “click” {f} (Giữ Nhà) để huỷ lần ăn và kết thúc lượt của họ?',
+  react_gd: '{opp} sắp ăn ô Quan {f} đang canh ({n} hồn trắng{g}). Bấm “click” {f} để huỷ? Mỗi thần chỉ chặn được 1 lần mỗi ván.',
+  with_gold: ' + Hồn Quan vàng', yes_click: 'Click! Huỷ lần ăn', no_keep: 'Để dành',
   ev_cast: '{f}: {sp}!', ev_cap: '{s} ăn {n} hồn', ev_capg: '{s} ăn ô Quan: {n} hồn + Hồn Quan vàng!',
-  ev_stun: '{f} bị choáng, quay lưng.', ev_figcap: '{f} bị bắt! (+3)', ev_block: '{f} tách! Lần ăn bị huỷ.',
+  ev_stun: '{f} bị choáng, quay lưng.', ev_figcap: '{f} bị bắt! (+3)', ev_block: '{f} click! Lần ăn bị huỷ.',
   ev_young: 'Quan non (dưới 4 hồn trắng): chưa ăn được.', ev_rescue: '{f} được cứu về!', ev_gdcap: 'Thần {f} bị bắt làm chiến lợi phẩm! (+3)',
   ev_stopq: 'Gặp ô Quan, dừng.', ev_seal: 'Dán bùa lên một ô.',
   end_quan: 'Cả hai ô Quan đã trống.', end_dawn: 'Gà gáy! Trời sáng.', end_starve: '{s} không đủ 5 hồn để rải lại.', end_figs: '{s} mất cả 6 tượng.',
   win: 'Bạn thắng!', lose: 'Máy thắng', draw: 'Hoà: cùng thắng!',
   sc_white: 'Hồn trắng', sc_gold: 'Hồn Quan ×10', sc_figs: 'Tượng bắt ×3', sc_total: 'Tổng',
   buy_cta: 'Xem bộ thật (tạm dừng order đến 01/2027)', again: 'Chơi lại',
-  buy_note: 'Bộ thật có 14 tượng pixel in 3D, mỗi tượng có phím cơ bấm kêu “tách”.',
+  buy_note: 'Bộ thật có 14 tượng pixel in 3D, mỗi tượng có phím cơ bấm kêu “click”.',
   sp: { doi_chieu: 'Đổi chiều', tran_o: 'Trấn ô', bay_sang: 'Bay sang', them_luot: 'Thêm lượt', ganh_doi: 'Gánh đôi', giu_nha: 'Giữ Nhà', guardian: 'Thần canh Quan' },
   spd: {
     doi_chieu: 'Đang rải nắm đầu tiên, bạn được quay đầu 1 lần ở ô bất kỳ. Các nắm sau đi theo chiều mới.',
@@ -58,7 +58,7 @@ vi: {
     'Đến lượt bạn: bốc hết hồn ở 1 ô, thả mỗi ô 1 hồn. Thử nhé: bấm ô sáng (ô thứ 4, 2 hồn), rồi bấm mũi tên ▶.',
     'Hồn cuối rơi vào ô Quan. Ô kế trống, ô sau có hồn » bạn ĂN. Lại trống + có hồn » ĂN DÂY. Hai tượng Ma canh các ô đó bị choáng: lần sau ăn trúng ô của chúng là bắt được (+3).',
     'Nhớ quy tắc nhìn ô kế tiếp: có hồn » bốc rải tiếp · ô Quan » dừng · trống » ăn ô sau nó. Ô Quan dưới 4 hồn trắng là Quan non, chưa ăn được.',
-    'Giờ đến phép. Mỗi lượt được dùng 1 phép: bấm tượng “tách”, rồi tượng quay lưng. Thử: bấm Tú (phép Bay sang).',
+    'Giờ đến phép. Mỗi lượt được dùng 1 phép: bấm tượng “click”, rồi tượng quay lưng. Thử: bấm Tú (phép Bay sang).',
     'Bay sang: hồn đầu tiên bay qua ô liền kề. Bấm ô Tú đang canh (ô sáng) rồi bấm ▶.',
     'Không có phép thì lượt này dừng ở ô Quan. Nhờ Bay sang, bạn ăn được 4 hồn và làm choáng một tượng Ma!',
     'Chú Hùng (Giữ Nhà) và thần Bạch Mã là phép phản ứng: dùng trong lượt đối thủ để huỷ một lần ăn. Khi cần, game sẽ hỏi bạn.',
@@ -160,7 +160,7 @@ Object.assign(window.I18N.vi, {
     'Đến lượt bạn: bốc hết hồn ở 1 ô, thả mỗi ô 1 hồn. Thử nhé: bấm ô sáng (ô thứ 4, 2 hồn), rồi bấm mũi tên ▶.',
     'Hồn cuối rơi vào ô quan. Ô kế trống, ô sau có hồn » bạn ĂN. Lại trống + có hồn » ĂN TIẾP. Hai tượng Ma gác các ô đó còn Tỉnh nên không sao. Tượng đã quay lưng thì sẽ bị bắt (+3).',
     'Nhớ quy tắc nhìn ô kế tiếp: có hồn » bốc rải tiếp · ô quan » dừng · trống rồi có hồn » ăn. Ô quan dưới 4 hồn trắng là quan non, chưa ăn được.',
-    'Giờ đến phép. Mỗi lượt được dùng 1 phép: bấm tượng “tách”, dùng xong tượng quay lưng tới hết ván. Thử: bấm Tú (phép Bay sang).',
+    'Giờ đến phép. Mỗi lượt được dùng 1 phép: bấm tượng “click”, dùng xong tượng quay lưng tới hết ván. Thử: bấm Tú (phép Bay sang).',
     'Bay sang: hồn đầu tiên bay qua 1 ô. Bấm ô sáng thứ 3 rồi bấm ▶.',
     'Không có phép thì lượt này dừng ở ô quan. Nhờ Bay sang, bạn ăn được 4 hồn! Nhưng Tú giờ đã quay lưng: ô 3 của bạn mà bị ăn thì mất Tú.',
     'Bạch Mã và Cao Biền đứng cạnh hai ô quan: lần đầu có người ăn được ô quan, thần tự chặn. Chú Hùng có phép Giữ Nhà: lượt tới đối thủ không ăn được ô nào của bạn.',
@@ -351,7 +351,7 @@ Object.assign(window.I18N.en, {
   ]
 });
 
-/* ===== v12 (08/12/2026): "Chọn 3 trong 6 nhân vật" — mỗi nhân vật một phép, tiếng tách là lời tuyên bố ===== */
+/* ===== v12 (08/12/2026): "Chọn 3 trong 6 nhân vật" — mỗi nhân vật một phép, tiếng click là lời tuyên bố ===== */
 Object.assign(window.I18N.vi, {
   home_sub: 'Ô ăn quan dân gian. Mỗi ván chọn 3 trong 6 nhân vật, mỗi người một phép. Biết chơi ô ăn quan là chơi được ngay.',
   side_H_d: 'Sáu người phố cổ. Đi sau, có sẵn 4 hồn bù trong bát.', side_G_d: 'Sáu hồn ma cũ. Đi trước.',
@@ -382,14 +382,14 @@ Object.assign(window.I18N.vi, {
   ask_stop: 'Dừng tay: ô kế có {n} hồn. Dừng lại và ăn luôn ô này?', stop_yes: 'Dừng tay, ăn!', stop_no: 'Rải tiếp',
   ev_pull: 'Kéo 1 hồn sang!', ev_carry: 'Gánh cả ô kế bên!', ev_halt: 'Dừng tay!',
   rules_h: 'Luật nhanh (v12)',
-  rules_html: '<ol><li><b>Chọn đội:</b> mỗi bên chọn kín 3 trong 6 nhân vật rồi cùng lật. Ba người ra trận đứng ở ô 2, ô 4 và khe Miếu.</li><li><b>Bày bàn:</b> mỗi ô dân 5 hồn trắng, mỗi ô quan 1 Hồn Quan vàng. Ma đi trước; Người có sẵn 4 hồn bù trong bát.</li><li><b>Rải:</b> bốc hết 1 ô của bạn, chọn chiều, thả mỗi ô 1 hồn (kể cả ô quan).</li><li><b>Nhìn ô kế tiếp:</b> còn hồn » bốc rải tiếp · trống rồi có hồn » <b>ăn</b> ô đó (lại trống rồi có hồn thì ăn tiếp) · ô quan hoặc 2 ô trống » hết lượt.</li><li><b>Quan non:</b> ô quan dưới 10 hồn trắng thì chưa ăn được (thần canh giữ).</li><li><b>Hết dân:</b> đầu lượt mà 5 ô của bạn trống: lấy 5 hồn trong bát đặt mỗi ô 1 hồn. Không đủ thì mượn đối thủ, hết ván trả lại.</li><li><b>Hết ván:</b> khi cả 2 Hồn Quan vàng đã bị ăn. Hồn trong 5 ô của ai về người đó; hồn trong ô quan không tính.</li><li><b>Điểm:</b> hồn trắng 1, Hồn Quan vàng 10.</li><li><b>Phép:</b> mỗi nhân vật dùng phép 1 lần mỗi ván, mỗi lượt tối đa 1 phép. Bấm tượng nghe "tách" và hô câu thoại trước khi bốc, rồi đặt tượng nằm xuống.</li></ol>',
+  rules_html: '<ol><li><b>Chọn đội:</b> mỗi bên chọn kín 3 trong 6 nhân vật rồi cùng lật. Ba người ra trận đứng ở ô 2, ô 4 và khe Miếu.</li><li><b>Bày bàn:</b> mỗi ô dân 5 hồn trắng, mỗi ô quan 1 Hồn Quan vàng. Ma đi trước; Người có sẵn 4 hồn bù trong bát.</li><li><b>Rải:</b> bốc hết 1 ô của bạn, chọn chiều, thả mỗi ô 1 hồn (kể cả ô quan).</li><li><b>Nhìn ô kế tiếp:</b> còn hồn » bốc rải tiếp · trống rồi có hồn » <b>ăn</b> ô đó (lại trống rồi có hồn thì ăn tiếp) · ô quan hoặc 2 ô trống » hết lượt.</li><li><b>Quan non:</b> ô quan dưới 10 hồn trắng thì chưa ăn được (thần canh giữ).</li><li><b>Hết dân:</b> đầu lượt mà 5 ô của bạn trống: lấy 5 hồn trong bát đặt mỗi ô 1 hồn. Không đủ thì mượn đối thủ, hết ván trả lại.</li><li><b>Hết ván:</b> khi cả 2 Hồn Quan vàng đã bị ăn. Hồn trong 5 ô của ai về người đó; hồn trong ô quan không tính.</li><li><b>Điểm:</b> hồn trắng 1, Hồn Quan vàng 10.</li><li><b>Phép:</b> mỗi nhân vật dùng phép 1 lần mỗi ván, mỗi lượt tối đa 1 phép. Bấm tượng nghe "click" và hô câu thoại trước khi bốc, rồi đặt tượng nằm xuống.</li></ol>',
   tut: [
     'Đây là bàn ô ăn quan quen thuộc: 10 ô dân và 2 ô quan. Hàng dưới là 5 ô của bạn, đánh số 1 đến 5 từ trái sang. Hồn trắng 1 điểm, Hồn Quan vàng 10 điểm.',
     'Rải: bốc hết 1 ô của bạn, thả mỗi ô kế tiếp 1 hồn. Thử: bấm ô 2 (3 hồn), rồi bấm ▶.',
     'Hồn cuối rơi vào ô 5, ô kế là ô quan nên dừng. Nếu ô kế còn hồn thì bốc lên rải tiếp. Thử: bấm ô 1 (2 hồn), rồi ▶.',
     'Ô 4 còn hồn nên bạn rải tiếp. Còn nếu ô kế TRỐNG và ô sau có hồn: bạn ĂN ô đó. Thử: bấm ô 5 (2 hồn), rồi ▶.',
     'Ăn 2 ô liền (5 hồn)! Ô quan cũng ăn được như vậy, nhưng phải có từ 10 hồn trắng. Thử: bấm ô 5 (5 hồn), rồi ▶.',
-    'Ô quan trái mới có 6 hồn trắng: quan non, thần canh giữ, chưa ăn được. Giờ tới phép: bấm Tú. Trên bàn thật, bấm tượng nghe "tách" và hô "Nhảy qua!".',
+    'Ô quan trái mới có 6 hồn trắng: quan non, thần canh giữ, chưa ăn được. Giờ tới phép: bấm Tú. Trên bàn thật, bấm tượng nghe "click" và hô "Nhảy qua!".',
     'Bay sang: hồn đầu tiên nhảy qua 1 ô. Bấm ô 3 (2 hồn), rồi ▶.',
     'Không có phép thì lần rải này dừng ở ô quan. Nhờ Bay sang bạn ăn 4 hồn! Tú nằm xuống: phép đã dùng. Mỗi lượt tối đa 1 phép.',
     'Chọn đội: mỗi bên có 6 nhân vật, mỗi người một phép. Trước mỗi ván bạn chọn 3 người ra trận (ô 2, ô 4, khe Miếu), 3 người còn lại chờ ván sau. Ván đầu nên chọn Tú, Vy, Minh.',
@@ -480,7 +480,7 @@ Object.assign(window.I18N.vi, {
     '<li><b>Nhìn ô kế tiếp:</b> còn hồn thì bốc lên rải tiếp · trống mà ô sau có hồn thì <b>ăn</b> ô đó (lại trống rồi có hồn thì ăn tiếp) · gặp ô quan hoặc 2 ô trống thì hết lượt.</li>' +
     '<li><b>Quan non:</b> ô quan phải có <b>từ 10 viên trở lên, đếm cả Hồn Quan</b>, mới ăn được.</li>' +
     '<li><b>Hết dân:</b> đầu lượt mà 5 ô của bạn trống, lấy 5 hồn trong bát đặt mỗi ô 1 hồn. Thiếu thì mượn đối thủ, hết ván trả.</li>' +
-    '<li><b>Phép:</b> mỗi nhân vật dùng 1 lần mỗi ván, mỗi lượt tối đa 1 phép. Bấm tượng nghe "tách", hô câu thoại rồi đặt tượng nằm xuống.</li>' +
+    '<li><b>Phép:</b> mỗi nhân vật dùng 1 lần mỗi ván, mỗi lượt tối đa 1 phép. Bấm tượng nghe "click", hô câu thoại rồi đặt tượng nằm xuống.</li>' +
     '<li><b>Lật kèo:</b> đầu lượt, nếu bạn thua từ 15 điểm trở lên, dựng dậy 1 nhân vật đã dùng phép. Tối đa 2 lần mỗi ván.</li>' +
     '<li><b>Hết ván:</b> khi cả 2 Hồn Quan đã bị ăn. Hồn trong 5 ô của ai về người đó. Hồn trắng 1 điểm, Hồn Quan 10 điểm.</li></ol>',
   tut: [
@@ -489,7 +489,7 @@ Object.assign(window.I18N.vi, {
     'Hồn cuối rơi vào ô 5. Ô ngay sau đó là ô quan nên hết lượt. Nếu ô ngay sau còn hồn thì bạn bốc lên rải tiếp. Thử: bấm ô 1 (2 hồn), rồi ▶.',
     'Ô 4 có hồn nên bạn bốc lên rải tiếp. Còn khi ô ngay sau TRỐNG mà ô kế nữa có hồn, bạn ĂN ô có hồn đó. Thử: bấm ô 5 (2 hồn), rồi ▶.',
     'Bạn ăn liền 2 ô, được 5 hồn! Ô quan cũng ăn như vậy, nhưng phải có từ 10 viên trở lên (đếm cả Hồn Quan). Thử: bấm ô 5 (5 hồn), rồi ▶.',
-    'Ô quan trái mới có 7 viên: quan non, thần canh giữ lại, chưa ăn được. Bây giờ tới phép. Bấm vào Tú (trên bàn thật: bấm tượng nghe "tách" và hô "Nhảy qua!").',
+    'Ô quan trái mới có 7 viên: quan non, thần canh giữ lại, chưa ăn được. Bây giờ tới phép. Bấm vào Tú (trên bàn thật: bấm tượng nghe "click" và hô "Nhảy qua!").',
     'Phép Bay sang: hồn đầu tiên nhảy qua 1 ô. Bấm ô 3 (2 hồn), rồi ▶.',
     'Không có phép thì lần rải này dừng ở ô quan. Nhờ Bay sang bạn ăn được 4 hồn! Tú nằm xuống: phép đã dùng. Mỗi lượt dùng tối đa 1 phép.',
     'Mỗi bên có 6 nhân vật, mỗi người một phép: Bay sang, Đổi chiều, Thêm lượt, Đổi gánh, Kéo hồn, Chặn đường. Trước mỗi ván bạn chọn 3 người ra trận. Ván đầu nên chọn Tú, Vy, Minh.',
@@ -565,7 +565,7 @@ Object.assign(window.I18N.en, {
       .replace('rồi đặt tượng nằm xuống.</li>', 'rồi đặt tượng nằm xuống. <b>Lượt có dùng phép (kể cả lượt được thêm) không được ăn ô quan.</b></li>')
       .replace('Hồn trắng 1 điểm, Hồn Quan 10 điểm.</li></ol>', 'Hồn trắng 1 điểm, Hồn Quan 10 điểm.</li><li><b>Đấu nghiêm túc:</b> chơi 2 ván, đổi bên đi trước, cộng điểm.</li></ol>'),
     tut: vi.tut.map((t, i) => i === 4 ? 'Bạn ăn liền 2 ô, được 5 hồn! Ô quan cũng ăn như vậy, nhưng phải có từ 5 viên trở lên (đếm cả Hồn Quan). Thử: bấm ô 5 (5 hồn), rồi ▶.'
-      : i === 5 ? 'Ô quan trái mới có 3 viên: quan non, thần canh giữ lại, chưa ăn được. Bây giờ tới phép. Bấm vào Tú (trên bàn thật: bấm tượng nghe "tách" và hô "Nhảy qua!").'
+      : i === 5 ? 'Ô quan trái mới có 3 viên: quan non, thần canh giữ lại, chưa ăn được. Bây giờ tới phép. Bấm vào Tú (trên bàn thật: bấm tượng nghe "click" và hô "Nhảy qua!").'
       : i === 7 ? 'Không có phép thì lần rải này dừng ở ô quan. Nhờ Bay sang bạn ăn được 4 hồn! Tú nằm xuống: phép đã dùng. Nhớ: mỗi lượt tối đa 1 phép, và lượt có dùng phép không được ăn ô quan.' : t)
   });
   Object.assign(en, {

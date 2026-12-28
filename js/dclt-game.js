@@ -11,17 +11,17 @@ const IMG = (n, c = 'ei') => `<img class="${c}" src="${EL}${n}.webp" alt="">`;
 const ICON = { base: '🏰', hosp: '⛺', air: '✈️', mine: IMG('coin', 'ic2'), TT: '📦', NV: IMG('medal', 'ic2') };
 
 const T = {
-  vi: { back: '‹ Đại Chiến Lãnh Thổ', h: 'Chơi thử', intro: 'Người chơi chỉ huy 1 phe, đấu với 1–3 tướng máy theo luật Lính mới. Mua đất, cắm cờ, xây doanh trại, bấm tướng “TÁCH!” để chiếm đất. Hết vòng cuối, nhiều SAO nhất thắng!',
+  vi: { back: '‹ Đại Chiến Lãnh Thổ', h: 'Chơi thử', intro: 'Người chơi chỉ huy 1 phe, đấu với 1–3 tướng máy theo luật Lính mới. Mua đất, cắm cờ, xây doanh trại, bấm tướng “CLICK!” để chiếm đất. Hết vòng cuối, nhiều SAO nhất thắng!',
     pick: 'Người chơi chọn phe', bots: 'Số tướng máy', lvl: 'Độ khó', easy: 'Lính mới (dễ)', hard: 'Khó', len: 'Độ dài', short: 'Ván nhanh · 8 vòng', full: 'Đủ luật · 12 vòng', start: 'VÀO TRẬN!',
     credit: 'Thiết kế và sản xuất bởi VuVo Studio', buy: 'Xem bộ hộp (tạm dừng order đến 01/2027)',
-    how: ['<b>Đổ xúc xắc</b> (phím Space) và đi. Hoặc dùng <b>máy bay</b>: chọn đi 1–9 ô.', '<b>Đất trống:</b> mua và cắm cờ. Đất đầu tiên có thêm <b>xe tăng</b> giữ đất (+2 phòng thủ).', '<b>Đất đối thủ:</b> trả phí, hoặc trả 3 xu, bấm <b>TÁCH!</b> để thách đấu. <b>Pháo</b> +2 cho người thách đấu; xe tăng +2 và mỗi doanh trại +1 cho chủ đất.', 'Qua <b>CĂN CỨ</b>: +15 xu, dựng lại vũ khí, xây doanh trại. <b>MỎ VÀNG</b> +10 xu. <b>SÂN BAY</b> dựng lại máy bay.', '<b>SAO</b> = sao đất + 1/doanh trại + 2/huy chương + 1 cho mỗi 20 xu.'],
+    how: ['<b>Đổ xúc xắc</b> (phím Space) và đi. Hoặc dùng <b>máy bay</b>: chọn đi 1–9 ô.', '<b>Đất trống:</b> mua và cắm cờ. Đất đầu tiên có thêm <b>xe tăng</b> giữ đất (+2 phòng thủ).', '<b>Đất đối thủ:</b> trả phí, hoặc trả 3 xu, bấm <b>CLICK!</b> để thách đấu. <b>Pháo</b> +2 cho người thách đấu; xe tăng +2 và mỗi doanh trại +1 cho chủ đất.', 'Qua <b>CĂN CỨ</b>: +15 xu, dựng lại vũ khí, xây doanh trại. <b>MỎ VÀNG</b> +10 xu. <b>SÂN BAY</b> dựng lại máy bay.', '<b>SAO</b> = sao đất + 1/doanh trại + 2/huy chương + 1 cho mỗi 20 xu.'],
     round: 'Vòng', of: '/', you: 'NGƯỜI CHƠI', coins: 'xu', stars: 'sao',
     yourTurn: 'Lượt của người chơi! Đổ xúc xắc hay dùng máy bay?', roll: '🎲 Đổ xúc xắc', plane: '✈ Máy bay', planeAsk: 'Máy bay cất cánh! Chọn số ô muốn đi:', cancel: 'Thôi',
     buyQ: (n, p) => `<b>${n}</b> còn trống. Mua với giá <b>${p} xu</b>?`, buyB: p => `Mua · ${p} xu`, skip: 'Bỏ qua', noMoney: 'Không đủ xu để mua.', full8: 'Người chơi đã cắm hết 8 cờ.',
     ownQ: (n, c) => `Đất của mình: <b>${n}</b>. Xây doanh trại giá <b>${c} xu</b>? (+1 sao, phí +2, thủ +1)`, buildB: c => `Xây · ${c} xu`,
     rivalQ: (n, o, t) => `<b>${n}</b> là đất của <b>${o}</b>. Phí: <b>${t} xu</b>. Trả phí hay THÁCH ĐẤU (3 xu)?`, pay: t => `Trả phí · ${t} xu`, chal: 'THÁCH ĐẤU · 3 xu',
     protQ: (n, o, t) => `<b>${n}</b> vừa bị <b>${o}</b> chiếm, cờ đang nằm (được bảo vệ). Trả phí ${t} xu.`, ok: 'OK',
-    pressT: 'Cầm tướng lên và bấm: TÁCH!', tach: 'TÁCH!', cannonQ: 'Bắn pháo trước khi đổ? (+2)', fire: '💥 Bắn pháo! +2', noFire: 'Không dùng pháo',
+    pressT: 'Cầm tướng lên và bấm: CLICK!', tach: 'CLICK!', cannonQ: 'Bắn pháo trước khi đổ? (+2)', fire: '💥 Bắn pháo! +2', noFire: 'Không dùng pháo',
     duelH: 'THÁCH ĐẤU!', atk: 'Thách đấu', def: 'Chủ đất', rollD: '🎲 Đổ xúc xắc!', won: 'CHIẾM ĐẤT!', held: 'THỦ VỮNG!', tie: 'Hoà là chủ đất giữ đất.',
     capT: (a, n, o, c) => `${a} chiếm <b>${n}</b> của ${o}, đền bù ${c} xu.`, failT: (a, n, t) => `${a} thua trận ở <b>${n}</b>, trả phí ${t} xu.`,
     paid: (a, t, o) => `${a} trả ${t} xu phí cho ${o}.`, bought: (a, n, p) => `${a} mua <b>${n}</b> (${p} xu).`, built: (a, n) => `${a} xây doanh trại ở <b>${n}</b>.`,

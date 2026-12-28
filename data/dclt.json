@@ -11,7 +11,7 @@
     "story_h": "Bốn phe đổ bộ Quần đảo Pixel",
     "story": [
       "Bốn đạo quân pixel cùng đổ bộ lên Quần đảo Pixel: <b>Hỏa Long</b> (đỏ), <b>Sóng Bạc</b> (xanh dương), <b>Sấm Sét</b> (vàng) và <b>Rừng Xanh</b> (xanh lá).",
-      "Mỗi vị tướng mang theo 3 vũ khí: <b>xe tăng</b> giữ đất, <b>máy bay</b> chọn đường đi, <b>pháo</b> trợ chiến khi thách đấu. Mua đất, cắm cờ, xây doanh trại, rồi cầm tướng lên bấm <b>“TÁCH!”</b> để giành đất của đối thủ.",
+      "Mỗi vị tướng mang theo 3 vũ khí: <b>xe tăng</b> giữ đất, <b>máy bay</b> chọn đường đi, <b>pháo</b> trợ chiến khi thách đấu. Mua đất, cắm cờ, xây doanh trại, rồi cầm tướng lên bấm <b>“CLICK!”</b> để giành đất của đối thủ.",
       "Hết trận, phe nào nhiều <b>SAO</b> nhất sẽ thắng. Không ai bị loại giữa chừng: cả nhà chơi tới vòng cuối."
     ],
     "goal": "Đi quanh bàn bằng xúc xắc, <b>mua lãnh thổ</b>, xây <b>doanh trại</b> và <b>thách đấu</b> để chiếm đất. Sau 12 vòng (Lính mới) hoặc 16 vòng (Tướng), ai nhiều <b>SAO</b> nhất thắng.",
@@ -32,7 +32,7 @@
       ],
       [
         "Dừng ở đất đối thủ",
-        "Trả phí, hoặc trả 3 xu để <b>THÁCH ĐẤU</b>: cầm tướng lên, bấm “TÁCH!”, hai bên cùng đổ xúc xắc."
+        "Trả phí, hoặc trả 3 xu để <b>THÁCH ĐẤU</b>: cầm tướng lên, bấm “CLICK!”, hai bên cùng đổ xúc xắc."
       ],
       [
         "Thắng là chiếm đất",
@@ -45,11 +45,11 @@
       "Đi qua <b>CĂN CỨ</b>: nhận 15 xu, dựng lại vũ khí, xây thêm doanh trại.",
       "Một phe có đủ <b>8 lãnh thổ</b> (hết cờ) thì không mua hay thách đấu thêm. Thách đấu hòa: chủ đất giữ đất."
     ],
-    "click_h": "Tiếng “TÁCH!” là tiếng trống trận",
+    "click_h": "Tiếng “CLICK!” là tiếng trống trận",
     "click": [
-      "Mỗi vị tướng đứng trên đế giấu <b>phím cơ Cherry MX</b>: ấn xuống là nghe “tách”.",
-      "Thách đấu: cầm tướng lên bấm “TÁCH!”, chủ đất bấm lại để nhận trận.",
-      "Chế độ Tướng: người cầm trịch đấu giá bấm “tách – tách – tách”, hết 3 tiếng là chốt giá."
+      "Mỗi vị tướng đứng trên đế giấu <b>phím cơ Cherry MX</b>: ấn xuống là nghe “click”.",
+      "Thách đấu: cầm tướng lên bấm “CLICK!”, chủ đất bấm lại để nhận trận.",
+      "Chế độ Tướng: người cầm trịch đấu giá bấm “click – click – click”, hết 3 tiếng là chốt giá."
     ],
     "modes_h": "Hai chế độ, một hộp",
     "modes": [
@@ -107,7 +107,7 @@
       ],
       [
         "4",
-        "Tướng pixel trên đế clicker phím cơ Cherry MX, bấm kêu “TÁCH!”"
+        "Tướng pixel trên đế clicker phím cơ Cherry MX, bấm kêu “CLICK!”"
       ],
       [
         "12",

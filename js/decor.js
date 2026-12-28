@@ -1,4 +1,4 @@
-/* Homepage decoration: reveal on scroll, light parallax, the "tách" demo. */
+/* Homepage decoration: reveal on scroll, light parallax, the "click" demo. */
 (() => {
   const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 

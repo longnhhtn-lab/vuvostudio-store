@@ -87,7 +87,7 @@ s=open('index.html').read(); body=s[s.index('<section class="band pat" id="games
 body=body.replace('assets/bct/x_ga.webp','assets/lbcc/x_cua.webp').replace('assets/bct/fig_ga.webp','assets/lbcc/fig_cua.webp')
 body=re.sub(r'<button type="button" data-zoom="assets/bct/parts.webp".*?</button>','',body)
 li=lambda im,k:f'<li><img src="{im}" alt="" loading="lazy"><span><b data-i="{k}"></b><br><span data-i="{k}t"></span></span></li>'
-top=f'''<section class="scene lb"><div class="in"><h1 data-i="hH">Bấm là tách, chơi là cười.</h1><p class="say" data-i="hP"></p><div class="acts2"><a class="btn lac" href="#moi" data-i="ctaNew">Xem hai bộ mới</a><a class="btn pap" href="#figures" data-i="ctaFig">Mua tượng lẻ</a></div></div>{figs(["bau","do","cua","la","ga","lam","nai","soi"],("ga","nai","la"))}</section>
+top=f'''<section class="scene lb"><div class="in"><h1 data-i="hH">Bấm là click vui tay!</h1><p class="say" data-i="hP"></p><div class="acts2"><a class="btn lac" href="#moi" data-i="ctaNew">Xem hai bộ mới</a><a class="btn pap" href="#figures" data-i="ctaFig">Mua tượng lẻ</a></div></div>{figs(["bau","do","cua","la","ga","lam","nai","soi"],("ga","nai","la"))}</section>
 <ul class="trust">
     <li><b data-i="t1">Phím cơ thật</b><span data-i="t1t"></span></li><li><b data-i="t2">In 3D tại Hà Nội</b><span data-i="t2t"></span></li><li><b data-i="t3">Song ngữ Việt–Anh</b><span data-i="t3t"></span></li><li><b data-i="t4">Cọc 30%, ship COD</b><span data-i="t4t"></span></li>
 </ul>
@@ -101,7 +101,7 @@ top=f'''<section class="scene lb"><div class="in"><h1 data-i="hH">Bấm là tác
 foot=s[s.index('<footer class="foot">'):s.index('</footer>')+9].replace('bau-cua-tach.html">Bầu Cua Tách!</a>','lac-bau-cua-click.html">Lắc Bầu Cua Click!</a> · <a href="ve-nha-thoi.html">Về Nhà Thôi!</a>')
 OLD="<script>(function(){var h=location.hash.slice(1);if(['story','real','play','guide','try','box','legends'].indexOf(h)>-1)location.replace('o-an-quan-ma.html#'+h)})()</script>\n"
 CL=[dict(id='tvc',vi='Lắc Bầu Cua Click!',en='Lắc Bầu Cua Click!',src='assets/lbcc/video/tvc.mp4',tall='assets/lbcc/video/tvc_doc.mp4'),dict(id='cach',vi='Cách chơi 28 giây',en='Rules in 28 s',src='assets/lbcc/video/cach_choi.mp4')]
-W('index.html',head('VuVo Studio | Boardgame dân gian Việt in 3D, bấm là tách','Lắc Bầu Cua Click!, Về Nhà Thôi!, Ô Ăn Quan Ma, Đại Chiến Lãnh Thổ: boardgame dân gian Việt in 3D tại Hà Nội, tượng clicker phím cơ. Chơi thử miễn phí trên trình duyệt.','assets/lbcc/box_front.webp','home',OLD)+f'''<link rel="stylesheet" href="css/home.css?v=20261208b">
+W('index.html',head('VuVo Studio | Boardgame dân gian Việt in 3D, bấm là click vui tay','Lắc Bầu Cua Click!, Về Nhà Thôi!, Ô Ăn Quan Ma, Đại Chiến Lãnh Thổ: boardgame dân gian Việt in 3D tại Hà Nội, tượng clicker phím cơ. Chơi thử miễn phí trên trình duyệt.','assets/lbcc/box_front.webp','home',OLD)+f'''<link rel="stylesheet" href="css/home.css?v=20261208b">
 <link rel="stylesheet" href="css/decor.css?v=20261211a">
 <link rel="stylesheet" href="css/fest.css?v={V}">
 <link rel="preload" as="image" href="assets/lbcc/bg_front.webp" fetchpriority="high">
