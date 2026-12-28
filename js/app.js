@@ -48,26 +48,26 @@ const UI = {
 
 const UIH = {
   vi: { nTryO: 'Chơi thử Ô Ăn Quan Ma', nGames: 'Bộ game', nFig: 'Tượng lẻ', nWhy: 'Vì sao VuVo', nBuy: 'Mua ở đâu', nFaq: 'Hỏi đáp',
-    hH: 'Bấm là tách, chơi là cười.', hP: 'Boardgame dân gian Việt, in 3D tại Hà Nội. Mỗi con vật giấu một phím cơ thật. Bấm thử mấy bạn dưới sân đình xem!', ctaNew: 'Xem hai bộ mới', lbP: 'Tấm chiếu bầu cua của bà sống dậy. Bí mật cổ vũ một con vật rồi đưa nó về Đình trước cả làng.', lb1: 'Lắc', lb1t: 'Mở bát, ra con nào thì quân con đó tiến 1 ô.', lb2: 'Click', lb2t: 'Bấm tượng để cho một quân tiến hoặc lùi.', lb3: 'Ra đôi!', lb3t: 'Cả bàn lao vào click đúng con đó. Nhanh tay thì được đi.', vnP: 'Chạy đi dê ơi, Sói tới rồi! Mỗi người một chú dê, ai về nhà đầu tiên là Con Cưng, cả bàn phải làm theo thẻ.', vn1: 'Lắc', vn1t: 'Hai xúc xắc. Ra mặt 6 thì Sói tiến 1 bước.', vn2: 'Nhảy', vn2t: 'Chọn 1 viên, tới ô trống gần nhất cùng hình.', vn3: 'Click!', vn3t: 'Bấm đầu từng chú dê bạn vừa nhảy qua.', more: 'Luật và video', tryNow: 'Chơi thử',
+    hH: 'Bấm là tách, chơi là cười.', hP: 'Boardgame dân gian Việt, in 3D tại Hà Nội. Mỗi con vật giấu một phím cơ thật. Bấm thử mấy bạn dưới sân đình xem!', ctaNew: 'Xem hai bộ mới', lbP: 'Tấm chiếu bầu cua của bà sống dậy. Bí mật cổ vũ một con vật rồi đưa nó về Đình trước cả làng.', lb1: 'Lắc', lb1t: 'Mở bát, ra con nào thì quân con đó tiến 1 ô.', lb2: 'Click', lb2t: 'Bấm tượng để cho một quân tiến hoặc lùi.', lb3: 'Ra đôi!', lb3t: 'Cả bàn lao vào click đúng con đó. Nhanh tay thì được đi.', vnP: 'Chạy đi dê ơi, Sói tới rồi! Mỗi người một chú dê, ai về nhà đầu tiên là Con Cưng, cả bàn phải làm theo thẻ.', vn1: 'Lắc', vn1t: 'Hai xúc xắc. Ra mặt 6 thì Sói tiến 1 bước.', vn2: 'Nhảy', vn2t: 'Chọn 1 viên, tới ô trống gần nhất cùng hình.', vn3: 'Click!', vn3t: 'Bấm đầu từng chú dê bạn vừa nhảy qua.', more: 'Luật và video', tryNow: 'Chơi thử', tvc: 'Xem TVC 60 giây',
     ctaGames: 'Xem các bộ game', ctaFig: 'Mua tượng lẻ',
     t1: 'Phím cơ thật', t1t: 'Mỗi tượng giấu một phím Cherry MX.', t2: 'In 3D tại Hà Nội', t2t: 'Nhựa nhiều màu, không sơn tay.', t3: 'Song ngữ Việt–Anh', t3t: 'Luật, thẻ, video đều có 2 thứ tiếng.', t4: 'Cọc 30%, ship COD', t4t: 'Freeship cho đơn từ 500.000đ.',
     stH: 'Chưa biết chọn bộ nào?', stP: 'Mời người chơi ngồi xuống thử trước. Cả ba bộ đều chơi miễn phí ngay trên trình duyệt.', tachTry: 'Bấm vào Cua, nghe “tách”', tachParts: 'Xem bản vẽ cấu tạo',
-    gamesH: 'Thích đấu trí? Còn hai bộ nữa', gamesP: 'Một bộ rải hồn đêm phố cổ, một bộ giành đất cắm cờ. Bộ nào cũng chơi thử được trên trình duyệt.', gMore: 'Xem chi tiết', gTry: 'Chơi thử', gBuy: 'Đặt cọc', from: 'Bộ hộp',
+    gamesH: 'Hai bộ đấu trí, hẹn tháng 01/2027', gamesP: 'Ô Ăn Quan Ma và Đại Chiến Lãnh Thổ đang tạm dừng nhận đơn. Trong lúc chờ, bạn vẫn chơi thử được trên trình duyệt.', gMore: 'Xem chi tiết', gTry: 'Chơi thử', gBuy: 'Đặt cọc', from: 'Bộ hộp',
     figH: 'Tượng clicker mua lẻ', figP: 'Sưu tầm nhân vật bạn thích, trưng bàn làm việc, hoặc thay tượng trong bộ. Bấm vào tượng để xem chi tiết.', figAll: 'Xem cả bộ',
     whyH: 'Bên trong là phím bàn phím cơ', why: [['In 3D bằng nhựa có màu sẵn', 'Màu nằm trong nhựa, không sơn tay nên không bong.'], ['Phím Cherry MX nằm giữa đầu và thân', 'Đúng loại phím cơ của bàn phím máy tính.'], ['Bấm đầu là nghe tách', 'Phím nảy lại ngay, bấm mãi không chán.']],
     realH: 'Ảnh thật tại Soular Coffee', realP: 'Ghé quán ở Hà Nội để chơi thử và mua trực tiếp.',
-    fH: 'Hỏi nhanh', faq: [['Cọc bao nhiêu, trả phần còn lại khi nào?', 'Cọc 30% qua QR ngân hàng. Phần còn lại trả khi nhận hàng (COD).'], ['Bao lâu thì nhận được hàng?', 'Hà Nội: khoảng 3 ngày sau khi cọc. Toàn quốc: trong vòng 7 ngày.'], ['Trẻ em chơi được không?', 'Lắc Bầu Cua Click! và Về Nhà Thôi! từ 6 tuổi, Đại Chiến Lãnh Thổ từ 7 tuổi, Ô Ăn Quan Ma từ 10 tuổi. Hộp có chi tiết nhỏ, không dành cho trẻ dưới 3 tuổi.'], ['Tượng có bền không?', 'Bấm bằng đầu ngón tay, đừng đập bằng cả bàn tay vì sừng, râu và càng nhô lên. Tượng hỏng có thể mua lẻ để thay.'], ['Mua làm quà được không?', 'Được. Hộp đã trang trí kín các mặt, nhắn Zalo nếu muốn ghi thiệp tặng.']],
+    fH: 'Hỏi nhanh', faq: [['Bộ nào đang nhận đơn?', 'Lắc Bầu Cua Click! và Về Nhà Thôi!, 369.000đ mỗi bộ. Ô Ăn Quan Ma và Đại Chiến Lãnh Thổ tạm dừng order đến tháng 01/2027.'], ['Cọc bao nhiêu, trả phần còn lại khi nào?', 'Cọc 30% qua QR ngân hàng. Phần còn lại trả khi nhận hàng (COD).'], ['Bao lâu thì nhận được hàng?', 'Hà Nội: khoảng 3 ngày sau khi cọc. Toàn quốc: trong vòng 7 ngày.'], ['Trẻ em chơi được không?', 'Lắc Bầu Cua Click! và Về Nhà Thôi! từ 6 tuổi, Đại Chiến Lãnh Thổ từ 7 tuổi, Ô Ăn Quan Ma từ 10 tuổi. Hộp có chi tiết nhỏ, không dành cho trẻ dưới 3 tuổi.'], ['Tượng có bền không?', 'Bấm bằng đầu ngón tay, đừng đập bằng cả bàn tay vì sừng, râu và càng nhô lên. Tượng hỏng có thể mua lẻ để thay.'], ['Mua làm quà được không?', 'Được. Hộp đã trang trí kín các mặt, nhắn Zalo nếu muốn ghi thiệp tặng.']],
     credit: 'Thiết kế và sản xuất bởi VuVo Studio · Tượng in 3D FDM tại Việt Nam' },
   en: { nTryO: 'Play Ô Ăn Quan Ma online', nGames: 'Games', nFig: 'Figures', nWhy: 'Why VuVo', nBuy: 'Where to buy', nFaq: 'FAQ',
-    hH: 'Press, click, laugh out loud.', hP: 'Vietnamese folk boardgames, 3D-printed in Hà Nội. Every animal hides a real key switch. Go on, press the gang in the courtyard!', ctaNew: 'See the two new sets', lbP: 'Grandma’s Bầu Cua mat wakes up. Secretly cheer for one animal and get it to the Temple first.', lb1: 'Shake', lb1t: 'Lift the bowl: each animal shown moves 1 space.', lb2: 'Click', lb2t: 'Press a figure to move any pawn forward or back.', lb3: 'A pair!', lb3t: 'Everyone dives in to click it. The fastest gets the move.', vnP: 'Run, goats, the Wolf is coming! One goat each. First one home is Mom’s Favorite, and the whole table obeys the card.', vn1: 'Roll', vn1t: 'Two dice. A 6 moves the Wolf 1 step.', vn2: 'Hop', vn2t: 'Pick 1 die, hop to the nearest free match.', vn3: 'Click!', vn3t: 'Press every goat you just jumped over.', more: 'Rules and video', tryNow: 'Play online',
+    hH: 'Press, click, laugh out loud.', hP: 'Vietnamese folk boardgames, 3D-printed in Hà Nội. Every animal hides a real key switch. Go on, press the gang in the courtyard!', ctaNew: 'See the two new sets', lbP: 'Grandma’s Bầu Cua mat wakes up. Secretly cheer for one animal and get it to the Temple first.', lb1: 'Shake', lb1t: 'Lift the bowl: each animal shown moves 1 space.', lb2: 'Click', lb2t: 'Press a figure to move any pawn forward or back.', lb3: 'A pair!', lb3t: 'Everyone dives in to click it. The fastest gets the move.', vnP: 'Run, goats, the Wolf is coming! One goat each. First one home is Mom’s Favorite, and the whole table obeys the card.', vn1: 'Roll', vn1t: 'Two dice. A 6 moves the Wolf 1 step.', vn2: 'Hop', vn2t: 'Pick 1 die, hop to the nearest free match.', vn3: 'Click!', vn3t: 'Press every goat you just jumped over.', more: 'Rules and video', tryNow: 'Play online', tvc: 'Watch the 60 s film',
     ctaGames: 'See the games', ctaFig: 'Shop single figures',
     t1: 'Real key switches', t1t: 'A Cherry MX switch in every figure.', t2: 'Printed in Hà Nội', t2t: 'Multi-colour filament, no hand paint.', t3: 'Vietnamese + English', t3t: 'Rules, cards and videos in both.', t4: '30% deposit, COD', t4t: 'Free shipping from 500,000₫.',
     stH: 'Not sure which one?', stP: 'Take a seat and try first. All three games are free to play in your browser.', tachTry: 'Press the crab, hear the click', tachParts: 'See the assembly drawing',
-    gamesH: 'Want a battle of wits? Two more sets', gamesP: 'Sow souls in the Old Quarter at night, or claim land and plant flags. Both are free to play in your browser.', gMore: 'Details', gTry: 'Play online', gBuy: 'Reserve', from: 'Boxed set',
+    gamesH: 'Two strategy sets, back in January 2027', gamesP: 'Ô Ăn Quan Ma and Pixel Territory Wars are not taking orders right now. While you wait, both are free to play in your browser.', gMore: 'Details', gTry: 'Play online', gBuy: 'Reserve', from: 'Boxed set',
     figH: 'Single clicker figures', figP: 'Collect your favourites, keep one on your desk, or replace a figure in your set. Tap a figure for details.', figAll: 'See the full set',
     whyH: 'There’s a keyboard switch inside', why: [['3D-printed in coloured plastic', 'The colour is in the plastic, so no paint to chip.'], ['A Cherry MX switch between head and body', 'The same switch used in mechanical keyboards.'], ['Press the head to click', 'It springs right back, and it’s hard to stop.']],
     realH: 'Real photos at Soular Coffee', realP: 'Visit the café in Hà Nội to try a game and buy in person.',
-    fH: 'FAQ', faq: [['How much is the deposit?', '30% by bank QR. Pay the rest on delivery (COD).'], ['How soon will it arrive?', 'Hà Nội: about 3 days after the deposit. Elsewhere in Vietnam: within 7 days.'], ['Can children play?', 'Lắc Bầu Cua Click! and Let’s Go Home! are for ages 6+, Pixel Territory Wars 7+, Ô Ăn Quan Ma 10+. Small parts: not for children under 3.'], ['Are the figures sturdy?', 'Press with a fingertip rather than slapping: horns, antennae and claws stick out. Single figures are sold as spares.'], ['Can I buy it as a gift?', 'Yes. The box is decorated on every side; message us on Zalo for a gift note.']],
+    fH: 'FAQ', faq: [['Which sets can I order now?', 'Lắc Bầu Cua Click! and Let’s Go Home!, 369,000₫ each. Ô Ăn Quan Ma and Pixel Territory Wars are paused until January 2027.'], ['How much is the deposit?', '30% by bank QR. Pay the rest on delivery (COD).'], ['How soon will it arrive?', 'Hà Nội: about 3 days after the deposit. Elsewhere in Vietnam: within 7 days.'], ['Can children play?', 'Lắc Bầu Cua Click! and Let’s Go Home! are for ages 6+, Pixel Territory Wars 7+, Ô Ăn Quan Ma 10+. Small parts: not for children under 3.'], ['Are the figures sturdy?', 'Press with a fingertip rather than slapping: horns, antennae and claws stick out. Single figures are sold as spares.'], ['Can I buy it as a gift?', 'Yes. The box is decorated on every side; message us on Zalo for a gift note.']],
     credit: 'Designed and made by VuVo Studio · FDM 3D-printed in Vietnam' }
 };
 const UIB = {
@@ -84,11 +84,11 @@ const UIB = {
 };
 const UID = {
   vi: { nHome: '‹ Tất cả bộ game', nStory: 'Câu chuyện', nPlay: 'Cách chơi', nArmy: '4 phe', nTry: 'Chơi thử', ctaTry: 'Chơi thử miễn phí', tryH: 'Chơi thử ngay trên web', tryP: 'Chọn 1 phe, đấu với 1–3 tướng máy: đổ xúc xắc, mua đất, cắm cờ, bấm nút TÁCH! để thách đấu. Có âm thanh, chạy trên cả điện thoại.', tryBtn: 'Vào trận!', nGuide: 'Luật PDF', nBox: 'Bộ hộp', nBuy: 'Mua ở đâu', nFaq: 'Hỏi đáp',
-    islH: 'Quần đảo đang chờ chủ', islP: 'Bốn phe, một quần đảo. Phe nào cắm nhiều cờ nhất?', ctaBox: 'Đặt cọc 350k', ctaTrailer: 'Xem TVC 30 giây', ctaTut: 'Video dạy chơi 90 giây', playH: 'Luật chơi trong 1 phút', setupH: 'Chuẩn bị', endH: 'Tính SAO cuối trận', tutH: 'Video dạy chơi 90 giây', tutP: 'Xem một lượt chơi từ đầu tới cuối: đi, mua đất, xây doanh trại, thách đấu và tính sao.',
+    islH: 'Quần đảo đang chờ chủ', islP: 'Bốn phe, một quần đảo. Phe nào cắm nhiều cờ nhất?', ctaBox: 'Đặt cọc bộ hộp', ctaTrailer: 'Xem TVC 30 giây', ctaTut: 'Video dạy chơi 90 giây', playH: 'Luật chơi trong 1 phút', setupH: 'Chuẩn bị', endH: 'Tính SAO cuối trận', tutH: 'Video dạy chơi 90 giây', tutP: 'Xem một lượt chơi từ đầu tới cuối: đi, mua đất, xây doanh trại, thách đấu và tính sao.',
     gdH: 'Sách luật song ngữ', gdP: 'Sách luật A5 đầy đủ (Lính mới, Tướng 12+, Gia đình, hỏi đáp) và tờ luật nhanh kèm bảng ghi điểm. Quét QR in trong sách để chơi thử và xem video.', qr1: 'Chơi thử online', qr2: 'Video dạy chơi', gdBtn: 'Tải sách luật PDF', gdBtn2: 'English rulebook (PDF)', gdBtn3: 'Luật nhanh + ghi điểm (PDF)',
     otherH: 'Các bộ game khác', addBox: 'Đặt cọc ngay', folk: 'Boardgame chiến thuật đối kháng: đi vòng quanh bàn, mua đất, cắm cờ và bấm tướng “TÁCH!” để thách đấu. Người chơi từ 7 tuổi chơi được, người lớn vẫn phải tính.', boardH: 'Bàn fomex 48×36 cm ghép 4 mảnh', boardP: 'In UV trên fomex 5 mm, cắt 4 mảnh ghép mộng đuôi én, vừa hộp 30×21 cm. 16 lãnh thổ tranh pixel, giá, giá xây và phí in sẵn; bãi đỗ xe tăng, đường đếm vòng và chỗ đặt hộp thẻ ngay trên bàn.', boxH2: 'Hộp kraft dán sticker 6 mặt' },
   en: { nHome: '‹ All games', nStory: 'Story', nPlay: 'How to play', nArmy: '4 armies', nTry: 'Play online', ctaTry: 'Play free online', tryH: 'Play it now in your browser', tryP: 'Pick an army and face 1–3 computer generals: roll, buy land, plant flags and hit the CLICK! button to challenge. With sound, and it works on phones.', tryBtn: 'To battle!', nGuide: 'Rules PDF', nBox: 'Boxed set', nBuy: 'Where to buy', nFaq: 'FAQ',
-    islH: 'The islands await a ruler', islP: 'Four armies, one archipelago. Who will plant the most flags?', ctaBox: 'Reserve for 350k', ctaTrailer: 'Watch the 30s TVC', ctaTut: '90s how-to-play video', playH: 'The rules in 1 minute', setupH: 'Setup', endH: 'Count your STARS', tutH: '90-second how-to-play video', tutP: 'Watch a round from start to finish: move, buy land, build barracks, challenge and count stars.',
+    islH: 'The islands await a ruler', islP: 'Four armies, one archipelago. Who will plant the most flags?', ctaBox: 'Reserve the boxed set', ctaTrailer: 'Watch the 30s TVC', ctaTut: '90s how-to-play video', playH: 'The rules in 1 minute', setupH: 'Setup', endH: 'Count your STARS', tutH: '90-second how-to-play video', tutP: 'Watch a round from start to finish: move, buy land, build barracks, challenge and count stars.',
     gdH: 'Bilingual rulebook', gdP: 'The full A5 rulebook (Recruit, General 12+, Family, FAQ) and a quick-rules sheet with a score sheet. Scan the QR codes in the book to play online and watch the video.', qr1: 'Play online', qr2: 'How-to video', gdBtn: 'Download the rulebook PDF', gdBtn2: 'Vietnamese rulebook (PDF)', gdBtn3: 'Quick rules + score sheet (PDF)',
     otherH: 'Our other games', addBox: 'Reserve now', folk: 'A versus strategy boardgame: go round the board, buy land, plant flags and press your general, “CLICK!”, to challenge. Easy for players aged 7+, still a puzzle for adults.', boardH: 'A 48×36 cm fomex board in 4 pieces', boardP: 'UV-printed on 5 mm fomex and cut into 4 dovetail pieces that fit the 30×21 cm box. 16 pixel-art territories with prices, build costs and tolls printed on; tank parks, a round track and card-box spots are on the board.', boxH2: 'Kraft box with stickers on all 6 sides' }
 };
@@ -97,7 +97,12 @@ let D, G, COL, FIG = {}, filter = 'all', cart = store.get('vv_cart', {}), slide 
 const PAGE = window.PAGE || 'o-an-quan-ma';
 const NEW = !!window.PAGE_DATA;   // game pages rendered by js/fest.js
 const OV = NEW ? window.PAGE_UI : PAGE === 'bau-cua-tach' ? UIB : PAGE === 'dai-chien-lanh-tho' ? UID : PAGE === 'home' ? UIH : null;
-const t = k => (OV && OV[L] && OV[L][k] !== undefined ? OV[L][k] : UI[L][k]);
+const t = k => (OV && OV[L] && OV[L][k] !== undefined ? OV[L][k] : k === 'pz' ? pTxt({ resume: '01/2027' }) : UI[L][k]);
+/* A collection with status 'paused' in data/products.json stays visible but takes no orders. Set it back to 'preorder' to reopen. */
+const PTX = { vi: { full: m => `Tạm dừng order đến tháng ${m}`, short: 'Tạm dừng', ask: 'Hỏi qua Zalo', note: 'Bộ này đang tạm dừng nhận đơn. Bạn vẫn xem luật và chơi thử được.' }, en: { full: m => { const [a, b] = m.split('/'); return `Orders paused until ${new Date(+b, a - 1, 1).toLocaleString('en-US', { month: 'long' })} ${b}` }, short: 'Paused', ask: 'Ask on Zalo', note: 'We are not taking orders for this set right now. You can still read the rules and play online.' } };
+const isP = c => c?.status === 'paused', pTxt = c => PTX[L].full(c.resume || ''), colOf = id => D.collections.find(c => c.box.id === id || c.figures.some(f => f.id === id) || (c.bundles || []).some(b => b.id === id) || (id.startsWith('duo-') && c.duo_price));
+const addBtn = id => isP(colOf(id)) ? `<button class="add" disabled>${esc(PTX[L].short)}</button>` : `<button class="add${cart[id] ? ' ok' : ''}" data-add="${id}">${esc(cart[id] ? t('added') : t('add'))}</button>`;
+const zaloA = cls => `<a class="btn ${cls}" href="https://zalo.me/${String(C.zalo || '').replace(/\D/g, '')}" target="_blank" rel="noopener">${esc(PTX[L].ask)}</a>`;
 let B = null, X = null, BOX = {}, BUN = {}, OAQM = null;
 const vnd = n => new Intl.NumberFormat(L === 'vi' ? 'vi-VN' : 'en-US').format(Math.round(n)) + ' ₫';
 const rate = () => C.depositRate || 0.3;
@@ -159,6 +164,15 @@ function renderCommon() {
   if ($('#bPromo')) $('#bPromo').textContent = pr;
   document.querySelectorAll('.promoTxt').forEach(e => e.textContent = pr);
   renderTabs(); renderGrid(); renderBundles(); renderBox(); renderCartCount();
+  if (isP(COL)) {
+    document.body.classList.add('paused'); const x = pTxt(COL);
+    document.querySelectorAll('[data-i=ctaBox]').forEach(e => { e.textContent = x; e.classList.add('off') });
+    $('#bAdd').disabled = true; $('#bAdd').textContent = PTX[L].short; $('#bDep').textContent = PTX[L].note; $('#bShip').textContent = '';
+    if ($('#depNote')) $('#depNote').textContent = '';
+    let bar = $('#pbar'); if (!bar) { bar = document.createElement('p'); bar.id = 'pbar'; document.querySelector('main').prepend(bar) }
+    const o = D.collections.filter(c => c.card?.feature);
+    bar.innerHTML = `<b>${esc(x)}</b> <span>${L === 'vi' ? 'Đang nhận đơn' : 'Open for orders'}: ${o.map(c => `<a href="${c.card.page}">${esc(c.name[L])}</a>`).join(', ')}</span>`;
+  }
 }
 function renderShared() {
   const c = [C.zalo && `Zalo ${C.zalo}`, C.email, C.facebook && `<a href="${esc(C.facebook)}">Facebook</a>`].filter(Boolean);
@@ -222,7 +236,7 @@ function renderGrid() {
       <button class="art" data-open="${f.id}" aria-label="${esc(f.name[L])}"><img src="${f.art}" alt="" loading="lazy"><img class="fig" src="${f.fig}" alt="" loading="lazy">
         <span class="side ${f.side}">${esc((t('side') || {})[f.side] || '')}</span><span class="nm">${esc(f.name[L])}</span></button>
       <div class="info"><div class="spell"><b>${esc(f.spell[L])}</b> · ${esc(f.kind[L])}</div>
-        <div class="row"><span class="pr">${vnd(f.price)}</span><button class="add${cart[f.id] ? ' ok' : ''}" data-add="${f.id}">${esc(cart[f.id] ? t('added') : t('add'))}</button></div></div>
+        <div class="row"><span class="pr">${vnd(f.price)}</span>${addBtn(f.id)}</div></div>
     </article>`).join('');
 }
 function renderBundles() {
@@ -232,9 +246,9 @@ function renderBundles() {
   $('#bundles').innerHTML = COL.bundles.map(b => `
     <div class="bundle"><div class="pics">${b.img ? `<img class="wide" src="${b.img}" alt="" loading="lazy">` : b.items.map(i => `<img src="${FIG[i].fig}" alt="" loading="lazy">`).join('')}</div>
       <div><h4>${esc(b.name[L])}</h4><p>${b.items.map(i => esc(FIG[i].name[L])).join(', ')}</p></div>
-      <div class="row"><div><div class="pr">${vnd(b.price)}</div><div class="save">${esc(t('saveV'))} ${vnd(sum(b.items) - b.price)}</div></div><button class="add${cart[b.id] ? ' ok' : ''}" data-add="${b.id}">${esc(cart[b.id] ? t('added') : t('add'))}</button></div></div>`).join('') + `
+      <div class="row"><div><div class="pr">${vnd(b.price)}</div><div class="save">${esc(t('saveV'))} ${vnd(sum(b.items) - b.price)}</div></div>${addBtn(b.id)}</div></div>`).join('') + `
     ${COL.duo_price ? `<div class="bundle"><div><h4>${esc(t('duo'))} · ${vnd(COL.duo_price)}</h4><p>${esc(t('duoT'))}. ${esc(t('saveV'))} ${vnd(2 * COL.figures[0].price - COL.duo_price)}.</p></div>
-      <div class="duos">${pairs.map(([a, b]) => `<button data-add="duo-${a.id}+${b.id}">${esc(a.name[L])} × ${esc(b.name[L])}</button>`).join('')}</div></div>` : ''}`;
+      <div class="duos">${pairs.map(([a, b]) => `<button ${isP(COL) ? 'disabled' : `data-add="duo-${a.id}+${b.id}"`}>${esc(a.name[L])} × ${esc(b.name[L])}</button>`).join('')}</div></div>` : ''}`;
 }
 function renderBox() {
   const b = COL.box, imgs = b.img[L];
@@ -246,7 +260,7 @@ function renderBox() {
   $('#bList').innerHTML = GG.box.map(([n, s]) => `<li><b>${esc(n)}</b><span>${esc(s)}</span></li>`).join('');
   $('#bPrice').textContent = vnd(b.price);
   $('#bShip').textContent = C.priceNote?.[L] || '';
-  $('#bDep').textContent = `${t('deposit')} ${Math.round(rate() * 100)}%: ${vnd(b.price * rate())}`;
+  $('#bDep').textContent = `${t('deposit')} ${Math.round(rate() * 100)}%: ${vnd(Math.round(b.price * rate() / 1000) * 1000)}`;
 }
 function goSlide(i) { const n = COL.box.img[L].length; slide = (i + n) % n; const s = $('#slides'); s.scrollTo({ left: s.clientWidth * slide, behavior: 'smooth' }) }
 
@@ -258,43 +272,42 @@ function renderHome() {
   window.FEST?.render(); all.forEach(c => document.querySelectorAll(`[data-price="${c.box.id}"]`).forEach(e => e.textContent = vnd(c.box.price)));
   document.querySelectorAll('.promoTxt').forEach(e => e.textContent = C.promo?.[L] || '');
   $('#hGames').innerHTML = cols.map(c => { const k = c.card; return `
-    <article class="hgame ${k.tone || ''}">
-      <a class="hgimg" href="${k.page}"><img src="${k.img}" alt="${esc(c.name[L])}" loading="lazy">${k.badge ? `<span class="hbadge">${esc(k.badge[L])}</span>` : ''}</a>
+    <article class="hgame ${k.tone || ''}${isP(c) ? ' pz' : ''}">
+      <a class="hgimg" href="${k.page}"><img src="${k.img}" alt="${esc(c.name[L])}" loading="lazy">${isP(c) ? `<span class="hbadge pz">${esc(pTxt(c))}</span>` : k.badge ? `<span class="hbadge">${esc(k.badge[L])}</span>` : ''}</a>
       <div class="hgbody">
         <p class="hgsub">${esc(c.sub[L])}</p>
         <h3><a href="${k.page}">${esc(c.name[L])}</a></h3>
         <p class="hgtag">${esc(k.tag[L])}</p>
         <ul class="chips">${k.chips[L].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <div class="hgfoot">
-          <div class="hgprice"><small>${esc(t('from'))}</small>${k.old ? `<s>${vnd(k.old)}</s>` : ''}<b>${vnd(c.box.price)}</b></div>
-          <div class="hgacts"><a class="btn line sm" href="${k.page}">${esc(t('gMore'))}</a>${k.try ? `<a class="btn ghost sm" href="${k.try}">${esc(t('gTry'))}</a>` : ''}<button class="btn gold sm" data-addbox="${c.box.id}">${esc(t('gBuy'))}</button></div>
+          <div class="hgprice"><small>${esc(t('from'))}</small>${k.old && !isP(c) ? `<s>${vnd(k.old)}</s>` : ''}<b>${vnd(c.box.price)}</b></div>
+          <div class="hgacts"><a class="btn line sm" href="${k.page}">${esc(t('gMore'))}</a>${k.try ? `<a class="btn ghost sm" href="${k.try}">${esc(t('gTry'))}</a>` : ''}${isP(c) ? zaloA('gold sm') : `<button class="btn gold sm" data-addbox="${c.box.id}">${esc(t('gBuy'))}</button>`}</div>
         </div>
       </div>
     </article>` }).join('') + (cols.length % 2 ? `
     <article class="hstall"><img src="assets/decor/stall.webp" alt="" loading="lazy"><div class="in"><h3>${esc(t('stH'))}</h3><p>${esc(t('stP'))}</p>
       <div class="hgacts">${cols.filter(c => c.card.try).map(c => `<a class="btn ghost sm" href="${c.card.try}">${esc(c.name[L])}</a>`).join('')}</div></div></article>` : '');
-  const fcols = all.filter(c => c.figures.length);
+  const fcols = all.filter(c => c.figures.length).sort((a, b) => isP(a) - isP(b));
   if (!hcol || !fcols.find(c => c.id === hcol)) hcol = (fcols.find(c => c.card.feature) || fcols[0]).id;
   $('#hTabs').innerHTML = fcols.map(c => `<button role="tab" data-hcol="${c.id}" aria-selected="${c.id === hcol}">${esc(c.name[L])} <small>${c.figures.length}</small></button>`).join('');
-  renderHomeFigs();
   $('#hWhy').innerHTML = t('why').map(([h, p], i) => `<li><span>${i + 1}</span><b>${esc(h)}</b><p>${esc(p)}</p></li>`).join('');
   $('#fList').innerHTML = t('faq').map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${rich(a)}</p></details>`).join('');
-  renderShared(); renderCartCount();
+  renderShared(); renderHomeFigs(); renderCartCount();
 }
 const figCard = f => `
     <article class="hfig"><button class="hfart" data-open="${f.id}" aria-label="${esc(f.name[L])}"><img src="${f.fig}" alt="" loading="lazy"></button>
       <div class="hfinfo"><b>${esc(f.name[L])}</b><span>${vnd(f.price)}</span></div>
-      <button class="add${cart[f.id] ? ' ok' : ''}" data-add="${f.id}">${esc(cart[f.id] ? t('added') : t('add'))}</button></article>`;
+      ${addBtn(f.id)}</article>`;
 function renderHomeFigs() {
   const c = D.collections.find(x => x.id === hcol); if (!c) return;
   $('#hFigs').innerHTML = c.figures.map(figCard).join('');
-  $('#hFigAll').href = c.card.page + '#figures';
+  $('#hFigAll').href = c.card.page + '#figures'; $('#priceNote').textContent = isP(c) ? pTxt(c) : C.priceNote?.[L] || '';
   document.querySelectorAll('#hTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.hcol === hcol));
 }
 
 /* ---------- cart ---------- */
 function save() { store.set('vv_cart', cart); renderCartCount() }
-function add(id) { cart[id] = (cart[id] || 0) + 1; save(); renderGrid(); renderBundles(); const b = $('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); toast(`${t('added')}: ${product(id).name}`) }
+function add(id) { const pc = colOf(id); if (isP(pc)) { toast(pTxt(pc)); return } cart[id] = (cart[id] || 0) + 1; save(); renderGrid(); renderBundles(); const b = $('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); toast(`${t('added')}: ${product(id).name}`) }
 function totals() {
   const sub = Object.entries(cart).reduce((s, [id, q]) => s + (product(id)?.price || 0) * q, 0);
   const free = C.freeShipFrom || 500000, ship = sub && sub < free ? (C.shipFee || 30000) : 0;
@@ -325,8 +338,8 @@ function openFig(id) {
     <h2 style="margin-top:10px">${esc(f.name[L])}</h2>
     <div class="sp"><b>${esc(f.spell[L])}</b> · ${esc(f.kind[L])}<p style="margin:8px 0 0">${esc(f.text[L])}</p><p class="fine" style="margin:8px 0 0">${esc(f.note[L])}</p></div>
     <div class="figs"><figure><img src="${f.fig}" alt=""><figcaption>${esc(t('assembled'))}</figcaption></figure>${f.fig_x ? `<figure><img src="${f.fig_x}" alt=""><figcaption>${esc(t('clicker'))}</figcaption></figure>` : ''}</div>
-    <div class="acts"><button class="btn gold" data-add="${f.id}">${esc(t('addCart'))} · ${vnd(f.price)}</button>
-    ${r ? `<button class="btn line" data-add="duo-${f.side === 'h' ? f.id + '+' + r.id : r.id + '+' + f.id}">${esc(t('duo'))} + ${esc(r.name[L])} · ${vnd(COL.duo_price)}</button>` : ''}</div></div></div>`);
+    <div class="acts">${isP(colOf(f.id)) ? `<button class="btn gold" disabled>${esc(pTxt(colOf(f.id)))}</button>` : `<button class="btn gold" data-add="${f.id}">${esc(t('addCart'))} · ${vnd(f.price)}</button>`}
+    ${r && !isP(colOf(f.id)) ? `<button class="btn line" data-add="duo-${f.side === 'h' ? f.id + '+' + r.id : r.id + '+' + f.id}">${esc(t('duo'))} + ${esc(r.name[L])} · ${vnd(COL.duo_price)}</button>` : ''}</div></div></div>`);
 }
 
 /* ---------- checkout ---------- */
@@ -404,6 +417,7 @@ document.addEventListener('click', e => {
   else if (el.id === 'cartBtn') openDrawer();
   else if (el.id === 'bAdd') { add(COL.box.id); openDrawer() }
   else if (d.addbox) { add(d.addbox); openDrawer() }
+  else if (d.film) { const tl = matchMedia('(max-width:600px) and (orientation:portrait)').matches; modal(`<figure class="video${tl ? ' tl' : ''}"><video controls autoplay playsinline poster="${d.film}${tl ? '_doc' : ''}.webp" src="${d.film}${tl ? '_doc' : ''}.mp4"></video></figure>`); $('#mbox video').play().catch(() => {}) }
   else if (el.id === 'gPrev') goSlide(slide - 1);
   else if (el.id === 'gNext') goSlide(slide + 1);
   else if (el.id === 'trailerBtn') { modal(`<figure class="video"><video controls autoplay playsinline src="${PAGE === 'bau-cua-tach' ? `assets/bct/video/huong_dan_${L}.mp4?v=4` : PAGE === 'dai-chien-lanh-tho' ? `assets/dclt/video/tvc_${L}.mp4` : `assets/media/tvc_${L}.mp4`}"></video></figure>`); $('#mbox video').play().catch(() => {}) }
@@ -414,9 +428,10 @@ document.addEventListener('keydown', e => {
 });
 $('#slides') && $('#slides').addEventListener('scroll', () => { const s = $('#slides'); const i = Math.round(s.scrollLeft / s.clientWidth); if (i !== slide) { slide = i; document.querySelectorAll('#gDots i').forEach((d, k) => d.classList.toggle('on', k === i)) } }, { passive: true });
 
-Promise.all([fetch('data/products.json?v=20261228a', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261210b', {cache: 'no-cache'}).then(r => r.json()), NEW ? fetch(window.PAGE_DATA, {cache: 'no-cache'}).then(r => r.json()) : null, PAGE === 'dai-chien-lanh-tho' ? fetch('data/dclt.json?v=20261209b', {cache: 'no-cache'}).then(r => r.json()) : null]).then(([p, g, b, x]) => {
+Promise.all([fetch('data/products.json?v=20261228b', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261210b', {cache: 'no-cache'}).then(r => r.json()), NEW ? fetch(window.PAGE_DATA, {cache: 'no-cache'}).then(r => r.json()) : null, PAGE === 'dai-chien-lanh-tho' ? fetch('data/dclt.json?v=20261228b', {cache: 'no-cache'}).then(r => r.json()) : null]).then(([p, g, b, x]) => {
   D = p; G = g; B = b; X = x; if (NEW) window.FEST.data = b; OAQM = D.collections.find(c => c.id === 'o-an-quan-ma'); COL = D.collections.find(c => c.id === PAGE) || OAQM;
   D.collections.forEach(c => { BOX[c.box.id] = c.box; c.figures.forEach(f => { f.colName = c.name; FIG[f.id] = f }); (c.bundles || []).forEach(x => BUN[x.id] = x) });
+  { let ch = 0; Object.keys(cart).forEach(id => { if (isP(colOf(id))) { delete cart[id]; ch = 1 } }); if (ch) store.set('vv_cart', cart) }   // paused sets left over in an old cart
   renderStatic();
 }).catch(err => { document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="warn" style="margin:16px">Không tải được dữ liệu sản phẩm (${esc(err.message)}).</p>`) });
 }

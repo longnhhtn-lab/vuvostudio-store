@@ -8,8 +8,8 @@ window.SHOP = {
   facebook: 'https://facebook.com/VuvoStudioVietNam',                // link fanpage
   email: 'longnh.htn@gmail.com',
   sheetEndpoint: 'https://script.google.com/macros/s/AKfycbzm4cfMz-k0x3VIs0mdc_ZSe6hlqu9jtjeWvdZcB1ockag44o5SJ9yVrDSES8R4WDVTcw/exec',           // (tuỳ chọn) URL Google Apps Script để lưu đơn vào Google Sheets
-  promo: { vi: 'Mới: Lắc Bầu Cua Click! và Về Nhà Thôi!, 350.000đ mỗi bộ', en: 'New: Lắc Bầu Cua Click! and Let’s Go Home!, 350,000₫ each' },
-  promoBy: { 'o-an-quan-ma': { vi: 'Giá cuối năm: 690.000đ', en: 'Year-end price: 690,000₫' } },   // câu khuyến mãi riêng cho từng trang
+  promo: { vi: 'Mới: Lắc Bầu Cua Click! và Về Nhà Thôi!, 369.000đ mỗi bộ', en: 'New: Lắc Bầu Cua Click! and Let’s Go Home!, 369,000₫ each' },
+  promoBy: { 'o-an-quan-ma': { vi: 'Tạm dừng order đến tháng 01/2027', en: 'Orders paused until January 2027' } },   // câu khuyến mãi riêng cho từng trang
   priceNote: { vi: 'Freeship COD toàn quốc cho đơn từ 500k.', en: 'Free nationwide COD shipping on orders from 500k.' },
   shipFee: 30000,              // phí ship COD toàn quốc cho đơn dưới freeShipFrom
   freeShipFrom: 500000,

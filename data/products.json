@@ -3,7 +3,7 @@
  "collections": [
   {
    "id": "o-an-quan-ma",
-   "status": "preorder",
+   "status": "paused",
    "name": {
     "vi": "Ô Ăn Quan Ma",
     "en": "Ô Ăn Quan Ma"
@@ -554,7 +554,8 @@
       "14 figures"
      ]
     }
-   }
+   },
+   "resume": "01/2027"
   },
   {
    "id": "lac-bau-cua-click",
@@ -569,7 +570,7 @@
    },
    "box": {
     "id": "lbc-box",
-    "price": 350000,
+    "price": 369000,
     "name": {
      "vi": "Lắc Bầu Cua Click! Bộ hộp đầy đủ",
      "en": "Lắc Bầu Cua Click! Full boxed set"
@@ -798,18 +799,24 @@
    },
    "box": {
     "id": "vnt-box",
-    "price": 350000,
+    "price": 369000,
     "name": {
      "vi": "Về Nhà Thôi! Bộ hộp đầy đủ",
      "en": "Let’s Go Home! Full boxed set"
     },
     "img": {
      "vi": [
-      "choi-ve-nha-thoi/lid.webp",
+      "assets/vnt/s_box.webp",
+      "assets/vnt/s_tray.webp",
+      "assets/vnt/s_board.webp",
+      "assets/vnt/s_back.webp",
       "choi-ve-nha-thoi/board.webp"
      ],
      "en": [
-      "choi-ve-nha-thoi/lid.webp",
+      "assets/vnt/s_box.webp",
+      "assets/vnt/s_tray.webp",
+      "assets/vnt/s_board.webp",
+      "assets/vnt/s_back.webp",
       "choi-ve-nha-thoi/board.webp"
      ]
     }
@@ -1004,7 +1011,7 @@
   },
   {
    "id": "dai-chien-lanh-tho",
-   "status": "preorder",
+   "status": "paused",
    "name": {
     "vi": "Đại Chiến Lãnh Thổ",
     "en": "Pixel Territory Wars"
@@ -1073,7 +1080,8 @@
       "4 generals + 12 weapons"
      ]
     }
-   }
+   },
+   "resume": "01/2027"
   }
  ],
  "upcoming": [
