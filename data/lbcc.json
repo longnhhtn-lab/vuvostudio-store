@@ -1,0 +1,418 @@
+{
+ "vi": {
+  "meta": [
+   "2–6 người chơi",
+   "từ 6 tuổi",
+   "10–15 phút"
+  ],
+  "story_h": "Câu chuyện",
+  "story": [
+   "Tấm chiếu bầu cua của bà nằm yên trong tủ suốt năm. Đêm hội làng, trống vừa điểm, sáu con vật trên chiếu bỗng nhảy ra, đua nhau về Đình xin lời chúc đầu tiên. Suỵt! Bạn cổ vũ con nào?"
+  ],
+  "goal": "Mỗi người chơi bí mật cổ vũ một con vật. Hãy đưa quân của con vật đó về Đình trước. Cả bàn không biết bạn cổ vũ con nào, nên cứ giả vờ thoải mái!",
+  "steps": [
+   {
+    "img": [
+     "assets/lbcc/d_bau.webp",
+     "assets/lbcc/d_cua.webp",
+     "assets/lbcc/d_ga.webp"
+    ],
+    "h": "Lắc",
+    "p": "Đặt 3 xúc xắc lên đĩa, úp bát, lắc rồi mở ra. Ra con nào, quân con đó tiến 1 ô. Ra 2 mặt thì tiến 2 ô, ra 3 mặt thì tiến 3 ô."
+   },
+   {
+    "img": [
+     "assets/lbcc/fig_cua.webp"
+    ],
+    "h": "Click",
+    "p": "Nhìn xúc xắc xem ai được click. Click 1 tượng = quân con đó TIẾN hoặc LÙI 1 ô, tùy bạn chọn."
+   }
+  ],
+  "tab_h": "Ai được click?",
+  "tab": [
+   {
+    "ic": [
+     "assets/lbcc/med_bau.webp",
+     "assets/lbcc/med_cua.webp",
+     "assets/lbcc/med_ga.webp"
+    ],
+    "h": "3 con khác nhau",
+    "p": "Người lắc click 1 tượng bất kỳ."
+   },
+   {
+    "ic": [
+     "assets/lbcc/med_cua.webp",
+     "assets/lbcc/med_cua.webp",
+     "assets/lbcc/med_tom.webp"
+    ],
+    "h": "Ra đôi",
+    "p": "Cả bàn tranh nhau click ĐÚNG con vừa ra đôi. Ai chạm trước được click thêm 1 tượng bất kỳ. Riêng cú click tranh nhau khi ra đôi chỉ để giành lượt, không làm quân đi.",
+    "hot": 1
+   },
+   {
+    "ic": [
+     "assets/lbcc/med_nai.webp",
+     "assets/lbcc/med_nai.webp",
+     "assets/lbcc/med_nai.webp"
+    ],
+    "h": "Ra ba",
+    "p": "Cả làng click! Từ người lắc rồi lần lượt sang trái, mỗi người click 1 tượng bất kỳ."
+   }
+  ],
+  "ends": [
+   {
+    "img": "assets/lbcc/med_cua.webp",
+    "h": "Thắng ván",
+    "p": "Quân của con bạn cổ vũ về Đình trước: lật thẻ và hô “Click!”. Bạn giữ thẻ Lễ hội của ván đó."
+   },
+   {
+    "img": "assets/lbcc/cards/c06.webp",
+    "h": "Thắng chung cuộc",
+    "p": "Ai có 2 thẻ Lễ hội trước là thắng. Chưa ai đủ 2 thẻ thì lật thẻ Lễ hội mới, thu và chia lại thẻ Cổ vũ. Người vừa thắng lắc trước."
+   }
+  ],
+  "setup": [
+   "Ghép 2 miếng bàn chơi, đặt giữa bàn.",
+   "Đặt 6 tượng lên Chiếu hội, mỗi con đúng hình của mình. Đặt 6 quân chạy ở ô Xuất phát, đúng làn.",
+   "Xáo 6 thẻ Cổ vũ, chia mỗi người 1 thẻ. Xem thẻ của mình rồi úp xuống. Thẻ thừa úp sang một bên, không ai xem.",
+   "Xáo thẻ Lễ hội thành chồng úp, đặt thẻ “Khai hội” ngửa lên cho ván đầu.",
+   "Người nhỏ tuổi nhất lắc trước."
+  ],
+  "tips": [
+   [
+    "Chơi lần đầu hoặc có người chơi 6–7 tuổi",
+    "Bỏ thẻ Lễ hội và chỉ cho quân TIẾN, không LÙI. Ai thắng 2 ván trước là thắng."
+   ],
+   [
+    "Giữ tượng bền",
+    "Click bằng đầu ngón tay, không đập bằng cả bàn tay. Tượng có sừng, râu và càng nhô lên."
+   ]
+  ],
+  "cards_h": "12 thẻ Lễ hội",
+  "cards_p": "Mỗi cuộc đua lật một thẻ, thẻ đổi đúng một điều trong luật. Khai hội là ván đầu, chơi luật gốc.",
+  "cards": [
+   [
+    "assets/lbcc/cards/c06.webp",
+    "Khai hội"
+   ],
+   [
+    "assets/lbcc/cards/c07.webp",
+    "Nước lên"
+   ],
+   [
+    "assets/lbcc/cards/c08.webp",
+    "Gió lớn"
+   ],
+   [
+    "assets/lbcc/cards/c09.webp",
+    "Tay không thuận"
+   ],
+   [
+    "assets/lbcc/cards/c10.webp",
+    "Tay lên đầu"
+   ],
+   [
+    "assets/lbcc/cards/c11.webp",
+    "Hô to tên"
+   ],
+   [
+    "assets/lbcc/cards/c12.webp",
+    "Im như tượng"
+   ],
+   [
+    "assets/lbcc/cards/c13.webp",
+    "Đổi chỗ"
+   ],
+   [
+    "assets/lbcc/cards/c14.webp",
+    "Ngược đời"
+   ],
+   [
+    "assets/lbcc/cards/c15.webp",
+    "Chuyền thẻ"
+   ],
+   [
+    "assets/lbcc/cards/c16.webp",
+    "Nhắm mắt"
+   ],
+   [
+    "assets/lbcc/cards/c17.webp",
+    "Cõng bạn"
+   ]
+  ],
+  "faq_h": "Hỏi nhanh",
+  "faq": [
+   [
+    "Chạm cùng lúc?",
+    "Ngón tay nào nằm dưới cùng, sát tượng nhất, là người đó thắng."
+   ],
+   [
+    "Click nhầm con, hoặc click khi không được click?",
+    "Khoanh tay, bỏ lần ra đôi kế tiếp."
+   ],
+   [
+    "Con không ai cổ vũ về Đình?",
+    "Quân đứng yên ở Đình, cuộc đua tiếp tục."
+   ],
+   [
+    "Hai con có người cổ vũ về Đình cùng một lần mở bát?",
+    "Lắc lại 3 xúc xắc: con nào ra nhiều mặt hơn thì thắng. Bằng nhau thì lắc tiếp."
+   ],
+   [
+    "Quân đang ở Xuất phát hoặc đã về Đình?",
+    "Quân ở Xuất phát không lùi được. Quân đã về Đình không đi nữa."
+   ],
+   [
+    "Có phải trò cờ bạc không?",
+    "Không. Không có tiền, không đặt cược: đây là trò đua và phản xạ, mô phỏng theo một trò chơi dân gian."
+   ],
+   [
+    "Người chơi nhỏ tuổi chơi được không?",
+    "Được, từ 6 tuổi. Hộp có chi tiết nhỏ, không dành cho trẻ dưới 3 tuổi."
+   ]
+  ],
+  "box": [
+   [
+    "6",
+    "Tượng clicker: Bầu, Cua, Tôm, Cá, Gà, Nai"
+   ],
+   [
+    "6",
+    "Quân chạy trên đường đua"
+   ],
+   [
+    "2",
+    "Mảnh bàn chơi in 3D, ghép lại 224 × 248 mm"
+   ],
+   [
+    "3",
+    "Xúc xắc in 6 con vật"
+   ],
+   [
+    "1",
+    "Bát và đĩa lắc"
+   ],
+   [
+    "6",
+    "Thẻ Cổ vũ bí mật"
+   ],
+   [
+    "12",
+    "Thẻ Lễ hội"
+   ],
+   [
+    "1",
+    "Tờ luật song ngữ Việt Anh"
+   ]
+  ],
+  "material": "Hộp rút 25 × 15 × 6 cm"
+ },
+ "en": {
+  "meta": [
+   "2–6 players",
+   "ages 6+",
+   "10–15 min"
+  ],
+  "story_h": "The story",
+  "story": [
+   "Grandma’s old Bầu Cua mat sleeps in the cupboard all year. On festival night the drum sounds, and six animals leap off the paper to race for the Temple’s first blessing. Shh! Which one are you cheering for?"
+  ],
+  "goal": "Each player secretly cheers for one animal. Get that animal’s pawn to the Temple first. Nobody knows who you are cheering for, so bluff away!",
+  "steps": [
+   {
+    "img": [
+     "assets/lbcc/d_bau.webp",
+     "assets/lbcc/d_cua.webp",
+     "assets/lbcc/d_ga.webp"
+    ],
+    "h": "Shake",
+    "p": "Put the 3 dice on the plate, cover with the bowl, shake and lift. Each animal shown moves its pawn 1 space: 2 spaces if it shows twice, 3 if it shows three times."
+   },
+   {
+    "img": [
+     "assets/lbcc/fig_cua.webp"
+    ],
+    "h": "Click",
+    "p": "Check the dice to see who clicks. Click a figure = move its pawn 1 space FORWARD or BACK, your choice."
+   }
+  ],
+  "tab_h": "Who gets to click?",
+  "tab": [
+   {
+    "ic": [
+     "assets/lbcc/med_bau.webp",
+     "assets/lbcc/med_cua.webp",
+     "assets/lbcc/med_ga.webp"
+    ],
+    "h": "All different",
+    "p": "The shaker clicks any 1 figure."
+   },
+   {
+    "ic": [
+     "assets/lbcc/med_cua.webp",
+     "assets/lbcc/med_cua.webp",
+     "assets/lbcc/med_tom.webp"
+    ],
+    "h": "A pair",
+    "p": "Everyone races to click the animal that came up TWICE. The first to touch it then clicks any 1 figure. The racing click on a pair only wins you the turn. It does not move a pawn.",
+    "hot": 1
+   },
+   {
+    "ic": [
+     "assets/lbcc/med_nai.webp",
+     "assets/lbcc/med_nai.webp",
+     "assets/lbcc/med_nai.webp"
+    ],
+    "h": "Three of a kind",
+    "p": "Everybody clicks! Start with the shaker and go left: each player clicks any 1 figure."
+   }
+  ],
+  "ends": [
+   {
+    "img": "assets/lbcc/med_cua.webp",
+    "h": "Winning a race",
+    "p": "When your secret animal’s pawn reaches the Temple first, flip your card and shout “Click!”. Keep that race’s Festival card."
+   },
+   {
+    "img": "assets/lbcc/cards/c06.webp",
+    "h": "Winning the game",
+    "p": "The first player with 2 Festival cards wins. If nobody has 2 yet, reveal a new Festival card, then collect and re-deal the Cheer cards. The last winner shakes first."
+   }
+  ],
+  "setup": [
+   "Join the 2 board pieces in the middle of the table.",
+   "Stand the 6 figures on the Festival Mat, each on its own picture. Put the 6 pawns on START, each in its own lane.",
+   "Shuffle the 6 Cheer cards and deal 1 to each player. Look at yours, then keep it face down. Set leftover cards aside unseen.",
+   "Shuffle the Festival cards into a face-down pile. Put “Opening Day” face up for the first race.",
+   "The youngest player shakes first."
+  ],
+  "tips": [
+   [
+    "First game, or playing with ages 6–7",
+    "Leave out the Festival cards and only move pawns FORWARD, never back. First to win 2 races wins."
+   ],
+   [
+    "Make your figures last",
+    "Click with a fingertip, don’t slap with your palm. The horns, antennae and claws stick out."
+   ]
+  ],
+  "cards_h": "12 Festival cards",
+  "cards_p": "Flip one card per race. Each changes exactly one rule. Opening Day is the first race, with the basic rules.",
+  "cards": [
+   [
+    "assets/lbcc/cards/c06.webp",
+    "Opening Day"
+   ],
+   [
+    "assets/lbcc/cards/c07.webp",
+    "High Tide"
+   ],
+   [
+    "assets/lbcc/cards/c08.webp",
+    "Strong Wind"
+   ],
+   [
+    "assets/lbcc/cards/c09.webp",
+    "Wrong Hand"
+   ],
+   [
+    "assets/lbcc/cards/c10.webp",
+    "Hands Up"
+   ],
+   [
+    "assets/lbcc/cards/c11.webp",
+    "Shout It Out"
+   ],
+   [
+    "assets/lbcc/cards/c12.webp",
+    "Still as Statues"
+   ],
+   [
+    "assets/lbcc/cards/c13.webp",
+    "Musical Mats"
+   ],
+   [
+    "assets/lbcc/cards/c14.webp",
+    "Topsy-Turvy"
+   ],
+   [
+    "assets/lbcc/cards/c15.webp",
+    "Pass It On"
+   ],
+   [
+    "assets/lbcc/cards/c16.webp",
+    "Eyes Shut"
+   ],
+   [
+    "assets/lbcc/cards/c17.webp",
+    "Piggyback"
+   ]
+  ],
+  "faq_h": "Quick answers",
+  "faq": [
+   [
+    "Touched at the same time?",
+    "The lowest finger, the one right on the figure, wins."
+   ],
+   [
+    "Clicked the wrong animal, or out of turn?",
+    "Fold your arms and skip the next pair."
+   ],
+   [
+    "An animal nobody cheers for reaches the Temple?",
+    "Its pawn stays there and the race goes on."
+   ],
+   [
+    "Two cheered animals arrive on the same shake?",
+    "Shake again: the one that shows on more dice wins. Still tied? Shake again."
+   ],
+   [
+    "Pawns on START or in the Temple?",
+    "A pawn on START cannot move back. A pawn in the Temple no longer moves."
+   ],
+   [
+    "Is it gambling?",
+    "No. No money and no bets: it is a race and reflex game inspired by a folk game."
+   ],
+   [
+    "Can younger players join?",
+    "Yes, from age 6. Small parts: not for children under 3."
+   ]
+  ],
+  "box": [
+   [
+    "6",
+    "Clicker figures: Gourd, Crab, Shrimp, Fish, Rooster, Deer"
+   ],
+   [
+    "6",
+    "Race pawns"
+   ],
+   [
+    "2",
+    "3D-printed board pieces, 224 × 248 mm joined"
+   ],
+   [
+    "3",
+    "Animal dice"
+   ],
+   [
+    "1",
+    "Shaker bowl and plate"
+   ],
+   [
+    "6",
+    "Secret Cheer cards"
+   ],
+   [
+    "12",
+    "Festival cards"
+   ],
+   [
+    "1",
+    "Bilingual rule sheet"
+   ]
+  ],
+  "material": "Drawer box, 25 × 15 × 6 cm"
+ }
+}

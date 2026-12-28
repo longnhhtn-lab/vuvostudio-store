@@ -8,7 +8,8 @@ window.SHOP = {
   facebook: 'https://facebook.com/VuvoStudioVietNam',                // link fanpage
   email: 'longnh.htn@gmail.com',
   sheetEndpoint: 'https://script.google.com/macros/s/AKfycbzm4cfMz-k0x3VIs0mdc_ZSe6hlqu9jtjeWvdZcB1ockag44o5SJ9yVrDSES8R4WDVTcw/exec',           // (tuỳ chọn) URL Google Apps Script để lưu đơn vào Google Sheets
-  promo: { vi: 'Giá cuối năm: 690.000đ cho Ô Ăn Quan Ma và Bầu Cua Tách! · Mới: Đại Chiến Lãnh Thổ 350.000đ', en: 'Year-end price: 690,000₫ for Ô Ăn Quan Ma and Bau Cua Tak! · New: Pixel Territory Wars 350,000₫' },
+  promo: { vi: 'Mới: Lắc Bầu Cua Click! và Về Nhà Thôi!, 350.000đ mỗi bộ', en: 'New: Lắc Bầu Cua Click! and Let’s Go Home!, 350,000₫ each' },
+  promoBy: { 'o-an-quan-ma': { vi: 'Giá cuối năm: 690.000đ', en: 'Year-end price: 690,000₫' } },   // câu khuyến mãi riêng cho từng trang
   priceNote: { vi: 'Freeship COD toàn quốc cho đơn từ 500k.', en: 'Free nationwide COD shipping on orders from 500k.' },
   shipFee: 30000,              // phí ship COD toàn quốc cho đơn dưới freeShipFrom
   freeShipFrom: 500000,
@@ -24,7 +25,7 @@ window.SHOP = {
     map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Soular Coffee, 19 ngõ 173/75 Hoàng Hoa Thám, Ngọc Hà, Ba Đình, Hà Nội')
   },
   delivery: {
-    vi: ['Hà Nội: nhận hàng sau 3 ngày kể từ khi đặt cọc.', 'Toàn quốc: giao trong vòng 7 ngày.', 'Ship COD toàn quốc 30k; freeship cho đơn từ 500k (bộ hộp luôn được freeship).', 'Trả phần còn lại khi nhận hàng (COD).'],
-    en: ['Hanoi: delivered 3 days after your deposit.', 'Nationwide: delivered within 7 days.', 'COD shipping 30k nationwide; free on orders from 500k (the boxed set always ships free).', 'Pay the rest on delivery (COD).']
+    vi: ['Hà Nội: nhận hàng sau 3 ngày kể từ khi đặt cọc.', 'Toàn quốc: giao trong vòng 7 ngày.', 'Ship COD toàn quốc 30k; freeship cho đơn từ 500k.', 'Trả phần còn lại khi nhận hàng (COD).'],
+    en: ['Hanoi: delivered 3 days after your deposit.', 'Nationwide: delivered within 7 days.', 'COD shipping 30k nationwide; free on orders from 500k.', 'Pay the rest on delivery (COD).']
   }
 };

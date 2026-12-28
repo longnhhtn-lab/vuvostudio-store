@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chơi thử Lắc Bầu Cua Click! | VuVo Studio</title>
+<meta name="description" content="Chơi thử miễn phí Lắc Bầu Cua Click! trên trình duyệt, 2–6 người chung máy hoặc đấu với máy."><meta property="og:image" content="https://longnhhtn-lab.github.io/vuvostudio-store/choi-lac-bau-cua/img/cover.webp">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#c81c22;--dred:#7a0c14;--gold:#ffcc26;--ink:#34190d;--cream:#fff6de;--grass:#7fbf3f;--en:#14488c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#ffdc5a url(img/plaza.webp) center/cover no-repeat fixed;color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.b{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.15;margin:0}
+button{border:0;cursor:pointer;color:inherit;font-weight:800;min-height:44px;font-size:17px;touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid var(--en);outline-offset:2px}
+.w{max-width:1200px;margin:0 auto;padding:0 16px}
+.big{background:var(--red);color:#fff;border:3px solid var(--gold);border-radius:16px;padding:10px 24px;font-size:21px;box-shadow:0 6px 0 var(--dred)}
+.big:active{transform:translateY(5px);box-shadow:0 1px 0 var(--dred)}
+.big:disabled{filter:grayscale(.8);opacity:.55;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><a href="../lac-bau-cua-click.html" style="display:inline-block;margin:10px 0 0 16px;padding:8px 16px;border-radius:999px;background:#241a45;color:#fff;font:700 15px 'Be Vietnam Pro',sans-serif;text-decoration:none">‹ VuVo Studio</a>
+<style>
+header{display:flex;align-items:center;gap:12px;padding-block:10px}
+header img{height:52px;width:auto;max-width:56vw;object-fit:contain;filter:drop-shadow(0 4px 4px #0004)}
+header nav{margin-left:auto;display:flex;gap:8px}
+header nav button,header nav a{white-space:nowrap;background:var(--cream);color:var(--dred);border-radius:12px;padding:0 14px;min-height:44px;display:grid;place-items:center;text-decoration:none;font:800 16px "Baloo 2",sans-serif}
+</style>
+<header class="w"><img src="img/line.webp" alt="Lắc Bầu Cua Click!"><nav><a href="#luat" data-t="nav"></a><button id="lang" aria-label="Đổi ngôn ngữ / Switch language">EN</button></nav></header>
+
+<style>
+#setup .box{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--cream);border:4px solid var(--red);border-radius:24px;overflow:hidden;box-shadow:0 14px 34px #7a3c0055}
+#setup .pic{background:url(img/cover.webp) center/cover;min-height:300px}
+#setup .f{padding:20px}
+#setup h1{font-size:30px;color:var(--red)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:8px;margin:7px 0}
+input[type=text],select{font:500 16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:#fff;border:2px solid #e3c98a;border-radius:12px;padding:8px 12px;min-height:44px;width:100%}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.opt label{font-weight:700;font-size:14px}
+@media(max-width:820px){#setup .box{grid-template-columns:minmax(0,1fr)}#setup .pic{min-height:0;aspect-ratio:1.63}}
+</style>
+<section id="setup" class="w"></section>
+
+<style>
+#play{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media(max-width:1000px){#play{grid-template-columns:minmax(0,1fr)}}
+#say{background:var(--red);color:#fff;border:3px solid var(--gold);border-radius:16px;padding:9px 16px;font:800 20px/1.25 "Baloo 2",sans-serif;text-align:center;min-height:56px;display:grid;place-items:center}
+#say.hot{background:var(--gold);color:var(--dred);border-color:var(--red);font-size:24px;animation:pop .35s infinite alternate}
+@keyframes pop{to{transform:scale(1.015)}}
+#race{background:var(--cream);border:4px solid var(--red);border-radius:16px;padding:6px;margin-top:10px}
+.lane{position:relative;display:grid;grid-template-columns:46px repeat(8,minmax(0,1fr)) 52px;gap:3px;height:38px;margin:3px 0;border-radius:9px;align-items:center;padding:0 3px}
+.lane i{display:grid;place-items:center;height:30px;border-radius:7px;background:#fffdf5;font:800 14px "Baloo 2",sans-serif;opacity:.95;color:#c9a96a}
+.lane>img{height:32px;width:32px;justify-self:center}
+.lane .d{height:36px;border-radius:9px;background:var(--red);display:grid;place-items:center}.lane .d img{height:30px;width:30px}
+.pawn{position:absolute;top:3px;width:32px;height:32px;border-radius:50%;box-shadow:0 3px 0 #0005,0 0 0 2px #fff;transition:left .38s cubic-bezier(.3,1.5,.5,1);z-index:2}
+#mid{display:flex;gap:14px;align-items:center;justify-content:center;margin:10px 0;flex-wrap:wrap}
+#dice{position:relative;display:flex;gap:10px;padding:10px 26px;background:#fffdf5;border-radius:99px;border:4px solid var(--red);min-height:92px;align-items:center}
+.die{width:64px;height:64px;border-radius:14px;background:#fff;box-shadow:0 5px 0 #cfc5b2,0 0 0 1px #e6dcc6;display:grid;place-items:center}.die img{width:54px;height:54px}
+.die.hit{box-shadow:0 5px 0 #a87d00,0 0 0 4px var(--gold)}
+#bowl{position:absolute;inset:-16px 12px 4px;background:linear-gradient(#e8444f,#a50f1e);clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);border-radius:18px;transition:transform .28s,opacity .28s;transform:translateY(-120px);opacity:0;pointer-events:none}
+#dice.shut #bowl{transform:none;opacity:1}#dice.roll #bowl{animation:sh .14s infinite alternate}
+@keyframes sh{from{transform:rotate(-5deg) translateX(-7px)}to{transform:rotate(5deg) translateX(7px)}}
+#yard{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;border-radius:20px;padding:12px 8px 10px;background:#fdfaf1;border:4px solid var(--red)}
+@media(max-width:640px){#yard{grid-template-columns:repeat(3,minmax(0,1fr))}.lane{grid-template-columns:36px repeat(8,minmax(0,1fr)) 40px;height:34px}.lane i{height:26px}.pawn,.lane>img{width:27px;height:27px}.lane .d{height:32px}}
+.fig{background:none;padding:0;position:relative;height:clamp(118px,15vw,176px);display:flex;align-items:flex-end;justify-content:center}
+.fig::before{content:"";position:absolute;bottom:0;width:min(100%,140px);height:52%;border-radius:50%;background:var(--m) center/100% 100%;box-shadow:0 0 0 2px #fff,0 4px 8px #0003}
+.fig img{position:relative;height:88%;width:auto;max-width:98%;object-fit:contain;margin-bottom:14%;transform-origin:50% 100%;transition:transform .07s;filter:drop-shadow(0 4px 3px #0005)}
+.fig.press img,.fig:active img{transform:scaleY(.93)}
+.fig.can::after{content:"";position:absolute;inset:-2px;border-radius:18px;border:4px dashed #fff;animation:pop .4s infinite alternate}
+.fig.sel::after{border-style:solid;border-color:var(--red)}
+.fig b{position:absolute;bottom:-3px;background:var(--cream);color:var(--dred);border-radius:99px;padding:1px 12px;font:800 15px "Baloo 2",sans-serif}
+#act{display:flex;gap:10px;justify-content:center;margin:0 0 10px;flex-wrap:wrap}#act:not(:empty)+#yard{outline:4px solid #fff}
+#act .big{min-width:150px}
+#act .back{background:var(--en)}
+#pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:4px}
+.pad{background:var(--cream);border:3px solid var(--red);border-radius:16px;padding:8px}.pad.off{opacity:.45}.pad p{margin:0 0 6px;font:800 16px "Baloo 2",sans-serif;color:var(--red)}
+.pad div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.pad button{background:none;padding:0}.pad img{width:100%;max-width:58px;display:block;margin:auto}
+#side>div{background:var(--cream);border:3px solid #e9b93a;border-radius:16px;padding:12px;margin-bottom:12px}
+#side h3{color:var(--red);font-size:19px;margin-bottom:6px}
+#fc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:14px}#fc img{width:96px;border-radius:8px;box-shadow:0 3px 8px #0004}#fc b{font:800 18px "Baloo 2",sans-serif;color:#1f7a3a}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:6px 10px;border-radius:12px;border:2px solid transparent}.pl.me{border-color:var(--red);background:#ffe9a6}
+.pl b{font:800 17px "Baloo 2",sans-serif}.cup{display:flex;gap:4px}.cup i{width:16px;height:22px;border-radius:4px;border:2px solid #1f7a3a}.cup i.on{background:#1f7a3a}
+.pl .cd{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:13px}.pl .cd img{width:40px;height:40px}.pl button{background:#f3dca0;border-radius:10px;padding:0 12px;font-size:14px}
+#log{margin:0;padding-left:18px;font-size:14px;max-height:170px;overflow:auto}
+</style>
+<main id="play" class="w" hidden>
+ <div><div id="say" aria-live="polite"></div><div id="race"></div>
+  <div id="mid"><div id="dice"></div><button class="big" id="go"></button></div>
+  <div id="act"></div><div id="yard"></div><div id="pads"></div></div>
+ <aside id="side"></aside>
+</main>
+
+<style>
+#luat{background:var(--cream);margin-top:34px;border-top:8px solid var(--red);padding:30px 0 40px}
+#luat h2{font-size:34px;color:var(--red);margin-bottom:4px}#luat h3{font-size:22px;color:#1f7a3a;margin:18px 0 4px}#luat p{margin:0 0 8px;max-width:68ch}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:12px 0}
+.k{background:#fff;border:3px solid #ecd090;border-radius:16px;padding:14px}.k.hot{background:#fff0b8;border-color:var(--red)}.k h3{margin:8px 0 2px;color:var(--red)}.k span{display:flex;gap:6px}.k span img{width:46px}
+.note{background:var(--red);color:#fff;border-radius:16px;padding:14px 18px;margin:14px 0;font-weight:500}.note b{color:var(--gold);font:800 20px/1.3 "Baloo 2",sans-serif}
+.fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.fx img{width:100%;display:block;border-radius:10px;box-shadow:0 4px 10px #0003}
+#luat li{margin:4px 0}
+footer{background:var(--dred);color:#ffe9c0;padding:18px 0;font-size:14px}footer .w{display:flex;gap:14px;align-items:center;flex-wrap:wrap}footer img{height:40px}
+</style>
+<section id="luat"><div class="w" id="rules"></div></section>
+<footer><div class="w"><img src="img/logo.webp" alt="VuVo Studio"><span data-t="foot"></span></div></footer>
+<script type="application/json" id="rj">{"VI": {"story": "Tấm chiếu bầu cua của bà nằm yên trong tủ suốt năm. Đêm hội làng, trống vừa điểm, sáu con vật trên chiếu bỗng nhảy ra, đua nhau về Đình xin lời chúc đầu tiên. Suỵt! Bạn cổ vũ con nào?", "tag": "2–6 người chơi · từ 6 tuổi · 10–15 phút", "goal": ["Mục tiêu", "Mỗi người chơi bí mật cổ vũ một con vật. Hãy đưa quân của con vật đó về Đình trước. Cả bàn không biết bạn cổ vũ con nào, nên cứ giả vờ thoải mái!"], "comp": ["Trong hộp", "6 tượng clicker · 6 quân chạy · 2 miếng bàn chơi · 3 xúc xắc · bát và đĩa lắc · 6 thẻ Cổ vũ · 12 thẻ Lễ hội · tờ luật này"], "setup": ["Chuẩn bị", ["Ghép 2 miếng bàn chơi, đặt giữa bàn.", "Đặt 6 tượng lên Chiếu hội, mỗi con đúng hình của mình. Đặt 6 quân chạy ở ô Xuất phát, đúng làn.", "Xáo 6 thẻ Cổ vũ, chia mỗi người 1 thẻ. Xem thẻ của mình rồi úp xuống. Thẻ thừa úp sang một bên, không ai xem.", "Xáo thẻ Lễ hội thành chồng úp, đặt thẻ “Khai hội” ngửa lên cho ván đầu.", "Người nhỏ tuổi nhất lắc trước."]], "turn": ["Mỗi lượt có 2 bước"], "s1": ["1. LẮC", "Đặt 3 xúc xắc lên đĩa, úp bát, lắc rồi mở ra. Ra con nào, quân con đó tiến 1 ô. Ra 2 mặt thì tiến 2 ô, ra 3 mặt thì tiến 3 ô."], "s2": ["2. CLICK", "Nhìn xúc xắc xem ai được click:"], "c1": ["3 con khác nhau", "Người lắc click 1 tượng bất kỳ."], "c2": ["Ra đôi", "Cả bàn tranh nhau click ĐÚNG con vừa ra đôi. Ai chạm trước được click thêm 1 tượng bất kỳ."], "c3": ["Ra ba", "Cả làng click! Từ người lắc rồi lần lượt sang trái, mỗi người click 1 tượng bất kỳ."], "rew": ["Click 1 tượng = quân con đó TIẾN hoặc LÙI 1 ô, tùy bạn chọn.", "Riêng cú click tranh nhau khi ra đôi chỉ để giành lượt, không làm quân đi."], "end": "Xong lượt, chuyền bát cho người bên trái.", "win": ["Thắng ván", "Quân của con bạn cổ vũ về Đình trước: lật thẻ và hô “Click!”. Bạn giữ thẻ Lễ hội của ván đó."], "match": ["Thắng chung cuộc", "Ai có 2 thẻ Lễ hội trước là thắng. Chưa ai đủ 2 thẻ thì lật thẻ Lễ hội mới, thu và chia lại thẻ Cổ vũ. Người vừa thắng lắc trước."], "faq": ["Hay gặp", [["Chạm cùng lúc?", "Ngón tay nào nằm dưới cùng, sát tượng nhất, là người đó thắng."], ["Click nhầm con, hoặc click khi không được click?", "Khoanh tay, bỏ lần ra đôi kế tiếp."], ["Con không ai cổ vũ về Đình?", "Quân đứng yên ở Đình, cuộc đua tiếp tục."], ["Hai con có người cổ vũ về Đình cùng một lần mở bát?", "Lắc lại 3 xúc xắc: con nào ra nhiều mặt hơn thì thắng. Bằng nhau thì lắc tiếp."], ["Quân đang ở Xuất phát hoặc đã về Đình?", "Quân ở Xuất phát không lùi được. Quân đã về Đình không đi nữa."]]], "easy": ["Chơi lần đầu hoặc có người chơi 6–7 tuổi", "Bỏ thẻ Lễ hội và chỉ cho quân TIẾN, không LÙI. Ai thắng 2 ván trước là thắng."], "tip": ["Giữ tượng bền", "Click bằng đầu ngón tay, không đập bằng cả bàn tay. Tượng có sừng, râu và càng nhô lên."]}, "EN": {"story": "Grandma’s old Bầu Cua mat sleeps in the cupboard all year. On festival night the drum sounds, and six animals leap off the paper to race for the Temple’s first blessing. Shh! Which one are you cheering for?", "tag": "2–6 players · ages 6+ · 10–15 min", "goal": ["Goal", "Each player secretly cheers for one animal. Get that animal’s pawn to the Temple first. Nobody knows who you are cheering for, so bluff away!"], "comp": ["In the box", "6 clicker figures · 6 race pawns · 2-piece board · 3 dice · shaker bowl and plate · 6 Cheer cards · 12 Festival cards · this rule sheet"], "setup": ["Setup", ["Join the 2 board pieces in the middle of the table.", "Stand the 6 figures on the Festival Mat, each on its own picture. Put the 6 pawns on START, each in its own lane.", "Shuffle the 6 Cheer cards and deal 1 to each player. Look at yours, then keep it face down. Set leftover cards aside unseen.", "Shuffle the Festival cards into a face-down pile. Put “Opening Day” face up for the first race.", "The youngest player shakes first."]], "turn": ["A turn has 2 steps"], "s1": ["1. SHAKE", "Put the 3 dice on the plate, cover with the bowl, shake and lift. Each animal shown moves its pawn 1 space: 2 spaces if it shows twice, 3 if it shows three times."], "s2": ["2. CLICK", "Check the dice to see who clicks:"], "c1": ["All different", "The shaker clicks any 1 figure."], "c2": ["A pair", "Everyone races to click the animal that came up TWICE. The first to touch it then clicks any 1 figure."], "c3": ["Three of a kind", "Everybody clicks! Start with the shaker and go left: each player clicks any 1 figure."], "rew": ["Click a figure = move its pawn 1 space FORWARD or BACK, your choice.", "The racing click on a pair only wins you the turn. It does not move a pawn."], "end": "Then pass the bowl to the left.", "win": ["Winning a race", "When your secret animal’s pawn reaches the Temple first, flip your card and shout “Click!”. Keep that race’s Festival card."], "match": ["Winning the game", "The first player with 2 Festival cards wins. If nobody has 2 yet, reveal a new Festival card, then collect and re-deal the Cheer cards. The last winner shakes first."], "faq": ["Quick answers", [["Touched at the same time?", "The lowest finger, the one right on the figure, wins."], ["Clicked the wrong animal, or out of turn?", "Fold your arms and skip the next pair."], ["An animal nobody cheers for reaches the Temple?", "Its pawn stays there and the race goes on."], ["Two cheered animals arrive on the same shake?", "Shake again: the one that shows on more dice wins. Still tied? Shake again."], ["Pawns on START or in the Temple?", "A pawn on START cannot move back. A pawn in the Temple no longer moves."]]], "easy": ["First game, or playing with ages 6–7", "Leave out the Festival cards and only move pawns FORWARD, never back. First to win 2 races wins."], "tip": ["Make your figures last", "Click with a fingertip, don’t slap with your palm. The horns, antennae and claws stick out."]}, "FEST": [["khai", "Khai hội", "Opening Day", "Chơi đúng luật gốc, không đổi gì. Khởi động ngón tay nào!", "Play the basic rules, no twist. Warm up those fingers!"], ["nuoc", "Nước lên", "High Tide", "Quân Cá, Tôm và Cua xuất phát từ ô số 1.", "The Fish, Shrimp and Crab pawns start on space 1."], ["gio", "Gió lớn", "Strong Wind", "Mỗi cú click cho quân đi 2 ô thay vì 1 ô.", "Every click moves a pawn 2 spaces instead of 1."], ["trai", "Tay không thuận", "Wrong Hand", "Ván này chỉ được click bằng tay không thuận.", "This race, click with your weaker hand only."], ["dau", "Tay lên đầu", "Hands Up", "Trừ người lắc, mọi người đặt hai tay lên đầu cho tới khi bát mở.", "Everyone but the shaker keeps both hands on their head until the bowl opens."], ["ho", "Hô to tên", "Shout It Out", "Ra đôi: phải hô đúng tên con vật rồi mới được click.", "On a pair, shout the animal’s name before you click."], ["im", "Im như tượng", "Still as Statues", "Khi bát đang úp, ai cười hoặc nói thì không được tranh click ở lần lắc đó.", "While the bowl is down, anyone who laughs or talks sits out that shake’s race."], ["doi", "Đổi chỗ", "Musical Mats", "Sau mỗi lần ra đôi, người thắng đổi chỗ 2 tượng trên chiếu.", "After each pair, the winner swaps two figures on the mat."], ["nguoc", "Ngược đời", "Topsy-Turvy", "Ra đôi: tranh nhau click con chỉ ra MỘT lần, không phải con ra đôi.", "On a pair, race to click the animal that came up only ONCE."], ["chuyen", "Chuyền thẻ", "Pass It On", "Khi có quân đầu tiên tới ô số 5, mọi người chuyền thẻ Cổ vũ sang trái, một lần duy nhất.", "When the first pawn reaches space 5, everyone passes their Cheer card to the left, once only."], ["nham", "Nhắm mắt", "Eyes Shut", "Trừ người lắc, mọi người nhắm mắt. Người lắc hô “Mở!” rồi nhấc bát.", "Everyone but the shaker shuts their eyes. The shaker calls “Open!” and lifts the bowl."], ["cong", "Cõng bạn", "Piggyback", "Ra đôi: người thắng được cho thêm 1 quân đang đứng cuối tiến 1 ô.", "On a pair, the winner also moves one pawn in last place forward 1 space."]]}</script>
+<script>
+{
+const R=JSON.parse(document.getElementById('rj').textContent),$=i=>document.getElementById(i);
+const A=['bau','cua','tom','ca','ga','nai'],L=9,NM={vi:{bau:'Bầu',cua:'Cua',tom:'Tôm',ca:'Cá',ga:'Gà',nai:'Nai'},en:{bau:'Gourd',cua:'Crab',tom:'Shrimp',ca:'Fish',ga:'Rooster',nai:'Deer'}};
+const COL={bau:'#f7b6c8',cua:'#a8d4f6',tom:'#ffd650',ca:'#86b9ea',ga:'#f99a85',nai:'#96d488'};
+let lang='vi';try{lang=localStorage.getItem('lbcc-lang')||'vi'}catch(e){}
+const TX={vi:{nav:'Luật chơi',foot:'Thiết kế và sản xuất bởi VuVo Studio · facebook.com/VuvoStudioVietNam',set:'Vào hội nào!',np:'Số người chơi',mode:'Kiểu chơi',m0:'Dễ: chỉ tiến',m1:'Đủ luật + Lễ hội',spd:'Máy bấm',s0:'Chậm',s1:'Vừa',s2:'Nhanh',hu:'Người',bo:'Máy',start:'Bắt đầu',roll:'LẮC BÁT',fwd:'Tiến',bk:'Lùi',turn:n=>`Lượt ${n}: lắc bát đi!`,bturn:n=>`${n} đang lắc bát…`,shake:'Lắc lắc lắc…',pair:k=>`RA ĐÔI! CLICK ${k.toUpperCase()}!`,odd:k=>`NGƯỢC ĐỜI! CLICK ${k.toUpperCase()}!`,pick:n=>`${n}: click 1 tượng bất kỳ`,pick2:(n,k)=>`${n} chọn ${k}: tiến hay lùi?`,think:n=>`${n} đang chọn tượng…`,trip:'RA BA! Cả làng click!',win:(n,k)=>`${k} về Đình! ${n} thắng ván này`,champ:n=>`${n} THẮNG CHUNG CUỘC!`,next:'Ván tiếp theo',again:'Chơi lại',tie:'Hai con cùng về Đình: lắc lại phân thắng bại!',won:n=>`${n} click trúng trước!`,wrong:n=>`${n} click nhầm, bỏ lần ra đôi kế tiếp.`,mv:(n,k,d)=>`${n}: ${k} ${d>0?'tiến':'lùi'} ${Math.abs(d)} ô`,rolled:(n,s)=>`${n} lắc ra ${s}`,none:k=>`${k} về Đình nhưng không ai cổ vũ, đua tiếp!`,ban:n=>`${n} khoanh tay lần này`,yours:'Con bí mật của bạn',peek:'Giữ để xem thẻ',hid:'Thẻ úp',fest:'Thẻ Lễ hội',players:'Người chơi',log:'Diễn biến',race:n=>`Ván ${n}`,pass:'Chuyền thẻ! Mọi người nhận thẻ mới.',swap:'Đổi chỗ 2 tượng!',carry:k=>`Cõng bạn: ${k} tiến thêm`,basic:'Kiểu dễ: click chỉ làm quân tiến. Ai thắng 2 ván trước là thắng.',pad:'click con ra đôi',you:'Bạn',ps:'Xuất phát',dd:'Đình',rt:'Luật chơi',webn:'Bản web dùng 7 thẻ Lễ hội chơi được trên máy. 5 thẻ còn lại (tay, mắt, hô tên, im lặng) để dành cho bàn chơi thật.'},
+en:{nav:'Rules',foot:'Designed and made by VuVo Studio, Vietnam · facebook.com/VuvoStudioVietNam',set:'Join the festival!',np:'Players',mode:'Mode',m0:'Easy: forward only',m1:'Full rules + Festival',spd:'Bots click',s0:'Slow',s1:'Medium',s2:'Fast',hu:'Human',bo:'Bot',start:'Start',roll:'SHAKE',fwd:'Forward',bk:'Back',turn:n=>`${n}’s turn: shake the bowl!`,bturn:n=>`${n} is shaking…`,shake:'Shake shake shake…',pair:k=>`A PAIR! CLICK THE ${k.toUpperCase()}!`,odd:k=>`TOPSY-TURVY! CLICK THE ${k.toUpperCase()}!`,pick:n=>`${n}: click any 1 figure`,pick2:(n,k)=>`${n} picked ${k}: forward or back?`,think:n=>`${n} is choosing…`,trip:'THREE OF A KIND! Everybody clicks!',win:(n,k)=>`${k} is home! ${n} wins the race`,champ:n=>`${n} WINS THE GAME!`,next:'Next race',again:'Play again',tie:'Two animals arrived together: shake again to decide!',won:n=>`${n} clicked first!`,wrong:n=>`${n} clicked wrong and skips the next pair.`,mv:(n,k,d)=>`${n}: ${k} ${d>0?'forward':'back'} ${Math.abs(d)}`,rolled:(n,s)=>`${n} shook ${s}`,none:k=>`${k} is home but nobody cheered for it. The race goes on!`,ban:n=>`${n} sits this one out`,yours:'Your secret animal',peek:'Hold to peek',hid:'Face down',fest:'Festival card',players:'Players',log:'What happened',race:n=>`Race ${n}`,pass:'Pass the cards! Everyone has a new animal.',swap:'Two figures swapped places!',carry:k=>`Piggyback: ${k} moves too`,basic:'Easy mode: clicks only move pawns forward. First to win 2 races wins.',pad:'click the pair',you:'You',ps:'Start',dd:'Temple',rt:'How to play',webn:'The web version uses the 7 Festival cards that work on a screen. The other 5 (hands, eyes, shouting, silence) are for the real table.'}};
+const t=(k,...a)=>{const v=TX[lang][k];return typeof v==='function'?v(...a):v},nm=k=>NM[lang][k],esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const rnd=n=>Math.floor(Math.random()*n),shuf=a=>{a=a.slice();for(let i=a.length;i-->1;){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const med=k=>`img/med_${k}.webp`,fig=k=>`img/fig_${k}.webp`;
+let AC;const snd=(f,d=.05,v=.2,ty='square')=>{try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
+const click=()=>{snd(2100,.025,.3);setTimeout(()=>snd(1300,.03,.18),45)};
+let G=null,TM=[];const later=(f,ms)=>TM.push(setTimeout(f,ms)),clr=()=>{TM.forEach(clearTimeout);TM=[]};
+const S={n:4,names:['','Tí','Tèo','Tũn','Mơ','Mận'],bot:[0,1,1,1,1,1],mode:1,spd:1};
+const WEBF=['nuoc','gio','doi','nguoc','chuyen','cong'];
+
+function setup(){
+ $('play').hidden=true;$('setup').hidden=false;
+ const rows=Array.from({length:S.n},(_,i)=>`<div class="row"><input type="text" id="n${i}" maxlength="14" value="${esc(S.names[i]||t('you'))}" aria-label="${t('players')} ${i+1}"><select id="b${i}" aria-label="${t('hu')}/${t('bo')}"><option value="0"${S.bot[i]?'':' selected'}>${t('hu')}</option><option value="1"${S.bot[i]?' selected':''}>${t('bo')}</option></select></div>`).join('');
+ const sel=(id,o,v)=>`<select id="${id}">${o.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('')}</select>`;
+ $('setup').innerHTML=`<div class="box"><div class="pic" role="img" aria-label="Lắc Bầu Cua Click!"></div><div class="f"><h1>${t('set')}</h1><p style="margin:4px 0 0;font-size:15px">${(lang==='vi'?R.VI:R.EN).story}</p>
+ <div class="opt"><label>${t('np')}${sel('np',[2,3,4,5,6].map(x=>[x,x]),S.n)}</label><label>${t('mode')}${sel('md',[[1,t('m1')],[0,t('m0')]],S.mode)}</label><label>${t('spd')}${sel('sp',[[0,t('s0')],[1,t('s1')],[2,t('s2')]],S.spd)}</label></div>${rows}
+ <button class="big" id="st" style="width:100%;margin-top:8px">${t('start')}</button></div></div>`;
+ const save=()=>{for(let i=0;i<S.n;i++){S.names[i]=$('n'+i).value.trim();S.bot[i]=+$('b'+i).value}S.mode=+$('md').value;S.spd=+$('sp').value;S.n=+$('np').value};
+ $('np').onchange=()=>{save();setup()};$('st').onclick=()=>{save();click();start()};
+}
+function start(){
+ G={P:Array.from({length:S.n},(_,i)=>({n:S.names[i]||(i?'#'+(i+1):t('you')),bot:!!S.bot[i],w:0,ban:0,c:null})),race:0,sh:0,log:[],full:!!S.mode,deck:[],yard:A.slice()};
+ $('setup').hidden=true;$('play').hidden=false;newRace();
+}
+function newRace(){
+ clr();G.race++;const d=shuf(A);G.P.forEach((p,i)=>{p.c=d[i];p.ban=0});if(!G.deck.length)G.deck=shuf(WEBF);G.f=!G.full?null:G.race===1?'khai':G.deck.pop();
+ G.pos=Object.fromEntries(A.map(k=>[k,0]));if(G.f==='nuoc')['ca','tom','cua'].forEach(k=>G.pos[k]=1);G.passed=false;G.dice=[];G.q=[];G.sel=null;G.log=[];G.ph='ready';ready();
+}
+const own=k=>G.P.findIndex(p=>p.c===k),log=s=>{G.log.unshift(s);G.log.length=Math.min(G.log.length,14)},cur=()=>G.P[G.sh];
+function ready(){G.ph='ready';G.q=[];G.sel=null;draw();if(cur().bot)later(roll,1100)}
+function roll(){
+ if(G.ph!=='ready')return;G.ph='roll';draw();for(let i=0;i<9;i++)later(()=>snd(260+rnd(240),.03,.12),i*100);
+ later(()=>{G.dice=[0,0,0].map(()=>A[rnd(6)]);G.ph='open';log(t('rolled',cur().n,G.dice.map(nm).join(', ')));const b={...G.pos};G.dice.forEach(k=>{if(G.pos[k]<L)G.pos[k]++});snd(700,.08);after(b,()=>{
+   const c={};G.dice.forEach(k=>c[k]=(c[k]||0)+1);const m=Math.max(...Object.values(c));
+   if(m===1)return picks([G.sh]);
+   if(m===3){log(t('trip'));return picks(G.P.map((_,i)=>(G.sh+i)%G.P.length))}
+   G.want=G.f==='nguoc'?Object.keys(c).find(k=>c[k]===1):Object.keys(c).find(k=>c[k]===2);grab();
+ })},1000);
+}
+// check arrivals; cont() continues the turn if the race is still on
+function after(b,cont){
+ const ar=A.filter(k=>b[k]<L&&G.pos[k]>=L),ow=ar.filter(k=>own(k)>=0);ar.filter(k=>own(k)<0).forEach(k=>log(t('none',nm(k))));draw();
+ if(ow.length===1)return raceWin(ow[0]);
+ if(ow.length>1){log(t('tie'));G.ph='tie';draw();return later(()=>roff(ow),1300)}
+ if(G.f==='chuyen'&&!G.passed&&A.some(k=>G.pos[k]>=5)){G.passed=true;const cs=G.P.map(p=>p.c);G.P.forEach((p,i)=>p.c=cs[(i-1+cs.length)%cs.length]);log(t('pass'));snd(500,.2,.2,'sine')}
+ cont();
+}
+function roff(ks){const r=[0,0,0].map(()=>A[rnd(6)]);G.dice=r;snd(700,.08);draw();const n=ks.map(k=>r.filter(x=>x===k).length),m=Math.max(...n),w=ks.filter((k,i)=>n[i]===m);if(w.length===1)return later(()=>raceWin(w[0]),900);later(()=>roff(w),900)}
+function grab(){
+ G.ph='grab';G.can=G.P.map((p,i)=>i).filter(i=>!G.P[i].ban);G.P.forEach(p=>{if(p.ban){log(t('ban',p.n));p.ban=0}});snd(1200,.12);draw();
+ const base=[1500,950,560][S.spd];G.can.forEach(i=>{if(G.P[i].bot)later(()=>hit(i,Math.random()<.04?A[rnd(6)]:G.want),base+rnd(900)+(i===G.sh?160:0))});
+ later(()=>{if(G.ph==='grab')next()},7000);
+}
+function hit(i,k){
+ if(G.ph!=='grab'||!G.can.includes(i))return;press(k);
+ if(k!==G.want){G.can=G.can.filter(x=>x!==i);G.P[i].ban=1;log(t('wrong',G.P[i].n));snd(150,.25,.25);draw();if(!G.can.length)later(next,700);return}
+ clr();click();log(t('won',G.P[i].n));G.pairWin=true;picks([i]);
+}
+function picks(q){G.q=q;G.ph='pick';G.sel=null;draw();const p=G.P[q[0]];if(p.bot)later(()=>{const [k,d]=brain(q[0]);press(k);click();move(k,d)},950)}
+function brain(i){
+ const me=G.P[i].c,s=G.f==='gio'?2:1,p=G.pos,op=A.filter(k=>k!==me&&p[k]>0&&p[k]<L).sort((a,b)=>p[b]-p[a])[0];
+ if(G.full&&op&&p[me]+s<L&&((p[op]>=L-2&&p[op]>=p[me])||(p[op]-p[me]>=2&&Math.random()<.5)))return[op,-s];
+ return[me,s];
+}
+function move(k,d){
+ if(G.ph!=='pick')return;const i=G.q[0],b={...G.pos};G.pos[k]=Math.max(0,Math.min(L,G.pos[k]+d));log(t('mv',G.P[i].n,nm(k),d));G.sel=null;G.ph='open';
+ if(G.pairWin){G.pairWin=false;
+  if(G.f==='cong'){const o=A.filter(x=>G.pos[x]<L),mn=Math.min(...o.map(x=>G.pos[x])),c=o.filter(x=>G.pos[x]===mn),x=c.includes(G.P[i].c)?G.P[i].c:c[rnd(c.length)];if(x){G.pos[x]++;log(t('carry',nm(x)))}}
+  if(G.f==='doi'){const a=rnd(6);let c=rnd(5);if(c>=a)c++;[G.yard[a],G.yard[c]]=[G.yard[c],G.yard[a]];log(t('swap'))}}
+ after(b,()=>{G.q.shift();if(G.q.length)later(()=>picks(G.q),450);else later(next,650)});
+}
+function next(){clr();G.pairWin=false;G.sh=(G.sh+1)%G.P.length;ready()}
+function raceWin(k){clr();const i=own(k);G.P[i].w++;G.sh=i;G.wk=k;G.ph=G.P[i].w>=2?'over':'done';log(t('win',G.P[i].n,nm(k)));[880,1100,1320,1760].forEach((f,j)=>setTimeout(()=>snd(f,.14,.2,'triangle'),j*110));draw()}
+function press(k){const e=document.querySelector(`#yard [data-k=${k}]`);if(e){e.classList.add('press');setTimeout(()=>e.classList.remove('press'),160)}}
+const hum=()=>G.P.map((p,i)=>i).filter(i=>!G.P[i].bot);
+function tapFig(k){
+ press(k);click();
+ if(G.ph==='grab'){const h=hum();if(h.length===1)hit(h[0],k);return}
+ if(G.ph!=='pick'||G.P[G.q[0]].bot||G.pos[k]>=L)return;
+ if(!G.full)return move(k,1);G.sel=k;draw();
+}
+function draw(){
+ const P=G.P,h=hum(),p=G.q.length?P[G.q[0]]:null,hp=G.ph==='pick'&&!p.bot;
+ let s='';if(G.ph==='ready')s=cur().bot?t('bturn',cur().n):t('turn',cur().n);else if(G.ph==='roll')s=t('shake');else if(G.ph==='grab')s=t(G.f==='nguoc'?'odd':'pair',nm(G.want));else if(G.ph==='pick')s=p.bot?t('think',p.n):G.sel?t('pick2',p.n,nm(G.sel)):t('pick',p.n);else if(G.ph==='tie')s=t('tie');else if(G.ph==='done')s=t('win',P[G.sh].n,nm(G.wk));else if(G.ph==='over')s=t('champ',P[G.sh].n);else s=$('say').textContent;
+ $('say').textContent=s;if(G.ph==='grab'&&lang==='vi'&&G.f!=='nguoc')$('say').insertAdjacentHTML('afterbegin','<img src="img/radoi.webp" alt="" style="height:64px;margin:-6px 0">');$('say').className=G.ph==='grab'?'hot':'';
+ if(!$('race').children.length||$('race').dataset.l!==lang){$('race').dataset.l=lang;$('race').innerHTML=A.map(k=>`<div class="lane" style="background:${COL[k]}" data-k="${k}"><img src="${med(k)}" alt="${nm(k)}">${[1,2,3,4,5,6,7,8].map(n=>`<i>${n}</i>`).join('')}<span class="d"><img src="${med(k)}" alt=""></span><img class="pawn" src="${med(k)}" alt=""></div>`).join('')}
+ document.querySelectorAll('.lane').forEach(e=>{const c=e.children[G.pos[e.dataset.k]],w=e.lastChild;w.style.left=(c.offsetLeft+c.offsetWidth/2-w.offsetWidth/2)+'px';w.style.visibility=G.pos[e.dataset.k]?'':'hidden'});
+ const cn={};G.dice.forEach(k=>cn[k]=(cn[k]||0)+1);$('dice').className=G.ph==='roll'?'shut roll':'';
+ $('dice').innerHTML=(G.dice.length?G.dice:['bau','cua','tom']).map(k=>`<span class="die${cn[k]>1?' hit':''}"><img src="${med(k)}" alt="${nm(k)}"></span>`).join('')+'<span id="bowl"></span>';
+ const go=$('go');go.disabled=false;if(G.ph==='done'){go.textContent=t('next');go.onclick=newRace}else if(G.ph==='over'){go.textContent=t('again');go.onclick=()=>{clr();setup()}}else{go.textContent=t('roll');go.disabled=!(G.ph==='ready'&&!cur().bot);go.onclick=roll}
+ const can=k=>(hp&&G.pos[k]<L)||(G.ph==='grab'&&h.length===1&&G.can.includes(h[0]));
+ $('yard').innerHTML=G.yard.map(k=>`<button class="fig${hp&&can(k)?' can':''}${G.sel===k?' sel':''}" data-k="${k}" style="--m:url(img/folk_${k}.webp)" aria-label="Click ${nm(k)}"><img src="${fig(k)}" alt=""><b>${nm(k)}</b></button>`).join('');
+ document.querySelectorAll('#yard .fig').forEach(e=>{e.onpointerdown=v=>{v.preventDefault();tapFig(e.dataset.k)};e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();tapFig(e.dataset.k)}}});
+ const st=G.f==='gio'?2:1;$('act').innerHTML=G.sel?`<button class="big" id="af">${t('fwd')} ${st}</button>${G.pos[G.sel]>0?`<button class="big back" id="ab">${t('bk')} ${st}</button>`:''}`:'';if(G.sel){$('af').onclick=()=>{click();move(G.sel,st)};if($('ab'))$('ab').onclick=()=>{click();move(G.sel,-st)}}
+ $('pads').innerHTML=h.length>1?h.map(i=>`<div class="pad${G.ph==='grab'&&G.can.includes(i)?'':' off'}"><p>${esc(P[i].n)}: ${t('pad')}</p><div>${A.map(k=>`<button data-i="${i}" data-k="${k}" aria-label="${esc(P[i].n)} ${nm(k)}"><img src="${med(k)}" alt=""></button>`).join('')}</div></div>`).join(''):'';
+ document.querySelectorAll('#pads button').forEach(e=>e.onpointerdown=v=>{v.preventDefault();hit(+e.dataset.i,e.dataset.k)});
+ const f=R.FEST.find(x=>x[0]===G.f),vi=lang==='vi';
+ $('side').innerHTML=`<div><h3>${t('race',G.race)} · ${t('fest')}</h3>${f?`<div id="fc"><img src="img/fest_${f[0]}.webp" alt=""><div><b>${f[vi?1:2]}</b><br>${f[vi?3:4]}</div></div>`:`<p style="margin:0;font-size:14px">${t('basic')}</p>`}</div>
+ <div><h3>${t('players')}</h3>${P.map((p,i)=>{const sh=(h.length===1&&!p.bot)||['done','over'].includes(G.ph);return`<div class="pl${i===G.sh?' me':''}"><b>${esc(p.n)}</b><span class="cup"><i class="${p.w>0?'on':''}"></i><i class="${p.w>1?'on':''}"></i></span><span class="cd">${sh?`<img src="${med(p.c)}" alt="${nm(p.c)}">${p.bot?nm(p.c):`${t('yours')}: <b>${nm(p.c)}</b>`}`:p.bot?t('hid'):`<button data-p="${i}">${t('peek')}</button><span></span>`}</span></div>`}).join('')}</div>
+ <div><h3>${t('log')}</h3><ul id="log">${G.log.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ document.querySelectorAll('[data-p]').forEach(b=>{const o=b.nextElementSibling,k=P[b.dataset.p].c;b.onpointerdown=()=>o.innerHTML=`<img src="${med(k)}" alt=""> ${nm(k)}`;b.onpointerup=b.onpointerleave=()=>o.textContent=''});
+}
+function rules(){
+ const r=lang==='vi'?R.VI:R.EN,vi=lang==='vi',d=a=>`<span>${a.map(k=>`<img src="${med(k)}" alt="">`).join('')}</span>`;
+ $('rules').innerHTML=`<h2>${t('rt')}</h2><p><b>Hoo Hey How Click! · ${r.tag}</b></p><p>${r.story}</p><p>${r.goal[1]}</p><h3>${r.setup[0]}</h3><ol>${r.setup[1].map(x=>`<li>${x}</li>`).join('')}</ol><h3>${r.s1[0]}</h3><p>${r.s1[1]}</p><h3>${r.s2[0]}</h3>
+ <div class="g3"><div class="k">${d(['ca','ga','bau'])}<h3>${r.c1[0]}</h3>${r.c1[1]}</div><div class="k hot">${d(['cua','cua','nai'])}<h3>${r.c2[0]}</h3>${r.c2[1]}</div><div class="k">${d(['tom','tom','tom'])}<h3>${r.c3[0]}</h3>${r.c3[1]}</div></div>
+ <div class="note"><b>${r.rew[0]}</b><br>${r.rew[1]}</div><h3>${r.win[0]}</h3><p>${r.win[1]}</p><h3>${r.match[0]}</h3><p>${r.match[1]}</p><h3>${r.easy[0]}</h3><p>${r.easy[1]}</p>
+ <h3>${r.faq[0]}</h3>${r.faq[1].map(([a,b])=>`<p><b>${a}</b> ${b}</p>`).join('')}<h3>${vi?'12 thẻ Lễ hội':'12 Festival cards'}</h3><p>${t('webn')}</p><div class="fx">${R.FEST.map(f=>`<img loading="lazy" src="img/fest_${f[0]}.webp" alt="${f[1]} / ${f[2]}: ${vi?f[3]:f[4]}">`).join('')}</div>`;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=vi?'EN':'VI';document.documentElement.lang=lang;
+}
+$('lang').onclick=()=>{lang=lang==='vi'?'en':'vi';try{localStorage.setItem('lbcc-lang',lang)}catch(e){}rules();if(G&&!$('play').hidden)draw();else setup()};
+addEventListener('resize',()=>{if(G&&!$('play').hidden)draw()});
+rules();setup();window.__G=()=>G;
+}
+</script>
+</body></html>
