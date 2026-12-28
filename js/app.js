@@ -15,6 +15,7 @@ const UI = {
     nextH: 'Bộ sưu tập tiếp theo', nextT: 'VuVo Studio đang thiết kế thêm các bộ boardgame in 3D về lịch sử và văn hoá Việt.', soon: 'Sắp ra mắt',
     credit: 'Thiết kế và sản xuất bởi VuVo Studio · Tượng in 3D FDM tại Việt Nam',
     tabs: { all: 'Tất cả', h: 'Phe Người', g: 'Phe Ma', q: 'Thần canh Quan' }, side: { h: 'Người', g: 'Ma', q: 'Thần' },
+    sentOk: 'Shop đã nhận được đơn của bạn.', sentNo: 'Mạng đang yếu nên đơn chưa gửi tới shop. Bạn bấm chép đơn rồi gửi qua Zalo giúp shop nhé.',
     add: 'Thêm', added: 'Đã thêm', addCart: 'Thêm vào giỏ', duo: 'Cặp đối thủ', duoT: 'Tượng + đối thủ của nó, giá cặp', rival: 'Đối thủ',
     assembled: 'Tượng hoàn thiện', clicker: 'Bên trong: phím bấm', saveV: 'Tiết kiệm', items: 'tượng',
     cart: 'Giỏ hàng', empty: 'Giỏ đang trống. Chọn bộ hộp hoặc một tượng bạn thích.', total: 'Tổng đơn', sub: 'Tiền hàng', ship: 'Phí ship COD', shipFree: 'Miễn phí', shipHint: 'Mua thêm {x} để được freeship', deposit: 'Cọc', rest: 'Còn lại khi giao',
@@ -34,6 +35,7 @@ const UI = {
     nextH: 'Next collections', nextT: 'VuVo Studio is designing more 3D-printed boardgames on Vietnamese history and culture.', soon: 'Coming soon',
     credit: 'Designed and made by VuVo Studio · FDM 3D-printed in Vietnam',
     tabs: { all: 'All', h: 'Humans', g: 'Ghosts', q: 'Guardians' }, side: { h: 'Human', g: 'Ghost', q: 'Guardian' },
+    sentOk: 'We have received your order.', sentNo: 'Your connection is weak, so the order has not reached us yet. Please copy it and send it to us on Zalo.',
     add: 'Add', added: 'Added', addCart: 'Add to cart', duo: 'Rival pair', duoT: 'A figure and its rival, pair price', rival: 'Rival',
     assembled: 'Finished figure', clicker: 'Inside: the click key', saveV: 'Save', items: 'figures',
     cart: 'Cart', empty: 'Your cart is empty. Pick the boxed set or a figure you like.', total: 'Order total', sub: 'Items', ship: 'COD shipping', shipFree: 'Free', shipHint: 'Add {x} more for free shipping', deposit: 'Deposit', rest: 'Balance on delivery',
@@ -366,10 +368,26 @@ function vietqr(bin, acc, amount, note) {
     tlv('53', '704') + tlv('54', String(amount)) + tlv('58', 'VN') + tlv('62', tlv('08', note)) + '6304';
   return p + crc16(p);
 }
+/* Orders wait in a small outbox until the Google Sheet script answers "ok" (row saved, shop e-mailed). A lost connection is retried now, when the network returns, and on the next visit. */
+const OUT = 'vv_outbox', outbox = () => store.get(OUT, []).filter(o => Date.now() - o.at < 3 * 864e5); let sending = null, tries = 0;
 function postOrder(status) {
   if (!C.sheetEndpoint) return;
-  fetch(C.sheetEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ status, code: orderCode, lang: L, summary: summary(), buyer, items: Object.keys(cart).filter(product).map(id => ({ id, name: product(id).name, qty: cart[id], price: product(id).price })), ...totals() }) }).catch(() => {});
+  const body = JSON.stringify({ status, code: orderCode, lang: L, summary: summary(), buyer, items: Object.keys(cart).filter(product).map(id => ({ id, name: product(id).name, qty: cart[id], price: product(id).price })), ...totals() });
+  store.set(OUT, [...outbox(), { id: orderCode + status, at: Date.now(), body }]); tries = 0; flush();
 }
+function flush() {
+  if (sending || !C.sheetEndpoint) return sending;
+  sending = (async () => {
+    for (let o; (o = outbox()[0]);) {
+      let r = ''; try { r = (await (await fetch(C.sheetEndpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: o.body })).text()).trim() } catch { }
+      if (r !== 'ok' && r !== 'bad') return false;
+      store.set(OUT, outbox().filter(x => x.id !== o.id));
+    }
+    return true;
+  })().then(ok => { sending = null; const w = $('#osent'); if (w) w.textContent = ok ? t('sentOk') : tries >= 1 ? t('sentNo') : ''; if (ok) { if (outbox().length) flush() } else if (tries < 4) setTimeout(flush, [2500, 6000, 15000, 40000][tries++]) });
+  return sending;
+}
+addEventListener('online', () => { tries = 0; flush() });
 function stepPay() {
   const { tot, dep } = totals(), b = C.bank || {}, live = b.bin && b.account;
   postOrder('moi');
@@ -391,7 +409,7 @@ function stepDone() {
   const s = summary();
   postOrder('da_chuyen');
   const zl = C.zalo ? `https://zalo.me/${C.zalo.replace(/\D/g, '')}` : '';
-  modal(`<h2>${esc(t('doneH'))}</h2><p class="lead">${esc(t('doneT'))}</p><div class="sum">${esc(s)}</div>
+  modal(`<h2>${esc(t('doneH'))}</h2><p class="lead">${esc(t('doneT'))}</p><p class="fine" id="osent" role="status" style="font-weight:700"></p><div class="sum">${esc(s)}</div>
     <div class="acts"><button class="btn gold" data-copy="${esc(s)}">${esc(t('copyOrder'))}</button>${zl ? `<a class="btn line" href="${esc(zl)}" target="_blank" rel="noopener">${esc(t('zalo'))}</a>` : ''}<button class="btn line" data-close>${esc(t('close'))}</button></div>
     ${C.zalo ? `<p class="fine">Zalo: ${esc(C.zalo)}</p>` : ''}`);
   cart = {}; save(); renderGrid(); renderBundles();
@@ -429,7 +447,7 @@ Promise.all([fetch('data/products.json?v=20261228f', {cache: 'no-cache'}).then(r
   D = p; G = g; B = b; X = x; if (NEW) window.FEST.data = b; OAQM = D.collections.find(c => c.id === 'o-an-quan-ma'); COL = D.collections.find(c => c.id === PAGE) || OAQM;
   D.collections.forEach(c => { BOX[c.box.id] = c.box; c.figures.forEach(f => { f.colName = c.name; FIG[f.id] = f }); (c.bundles || []).forEach(x => BUN[x.id] = x) });
   { let ch = 0; Object.keys(cart).forEach(id => { if (isP(colOf(id))) { delete cart[id]; ch = 1 } }); if (ch) store.set('vv_cart', cart) }   // paused sets left over in an old cart
-  renderStatic();
+  renderStatic(); if (outbox().length) flush();
 }).catch(err => { document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="warn" style="margin:16px">Không tải được dữ liệu sản phẩm (${esc(err.message)}).</p>`) });
 }
 
