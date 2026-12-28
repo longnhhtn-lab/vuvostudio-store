@@ -16,8 +16,9 @@
   /* festival music, off until asked for */
   const mb = $('.snd'); let au;
   const mlab = () => { if (mb) mb.querySelector('span').textContent = au && !au.paused ? { vi: 'Tắt nhạc', en: 'Music off' }[lang()] : { vi: 'Bật nhạc hội', en: 'Festival music' }[lang()] };
-  mb?.addEventListener('click', () => { au = au || Object.assign(new Audio('assets/sound/hoi.mp3'), { loop: true, volume: .45 }); au.paused ? au.play().catch(() => { }) : au.pause(); mb.setAttribute('aria-pressed', !au.paused); mlab() });
-  document.addEventListener('play', e => { if (e.target.tagName === 'VIDEO') { if (au && !au.paused) mb.click(); document.querySelectorAll('video').forEach(v => v !== e.target && v.pause()) } }, true);
+  mb?.addEventListener('click', () => { au = au || Object.assign(new Audio('assets/sound/hoi.mp3'), { loop: true, volume: .45 }); if (au.paused) { document.querySelectorAll('video').forEach(v => v.muted = true); au.play().catch(() => { }) } else au.pause(); mb.setAttribute('aria-pressed', !au.paused); mlab() });
+  document.addEventListener('play', e => { if (e.target.tagName === 'VIDEO') { if (au && !au.paused && !e.target.muted) mb.click(); document.querySelectorAll('video').forEach(v => { if (v !== e.target && !v.paused) { v._me = 1; v.pause() } }) } }, true);
+  document.addEventListener('volumechange', e => { if (e.target.tagName === 'VIDEO' && !e.target.muted && !e.target.paused && au && !au.paused) mb.click() }, true);
   document.addEventListener('visibilitychange', () => { if (document.hidden && au && !au.paused) mb.click() });
 
   const PIP = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
