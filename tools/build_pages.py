@@ -24,7 +24,7 @@ def head(title,desc,img,page,extra='',cls=''): return f'''<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://longnhhtn-lab.github.io/vuvostudio-store/{img}"><meta property="og:type" content="website">
+<meta property="og:image" content="https://vuvostudio.pages.dev/{img}"><meta property="og:type" content="website">
 <meta name="theme-color" content="#301642">
 {extra}{FONT}
 <link rel="stylesheet" href="css/site.css?v=20261208b">

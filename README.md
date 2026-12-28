@@ -12,3 +12,9 @@ QR VietQR (chuẩn NAPAS 247) được tạo ngay trên trình duyệt với s�
 Tuỳ chọn: đặt `sheetEndpoint` là URL Google Apps Script để lưu đơn vào Google Sheets.
 
 Thiết kế và sản xuất bởi VuVo Studio.
+
+## Địa chỉ và cách xuất bản
+- Web chính: https://vuvostudio.pages.dev (Cloudflare Pages, dự án `vuvostudio`). Đẩy lên nhánh `main` là Cloudflare tự xuất bản.
+- Nhánh `gh-pages` chỉ còn các trang chuyển hướng cho link cũ longnhhtn-lab.github.io/vuvostudio-store. Không đẩy `main` vào nhánh này nữa.
+- `functions/_middleware.js` và `_routes.json`: giúp iPhone, Safari phát được video và âm thanh.
+- Tạm dừng hoặc mở lại một bộ: `status` là `paused` hoặc `preorder` trong `data/products.json`.

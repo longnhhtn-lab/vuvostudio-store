@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "include": [
+  "/assets/bct/video/*",
+  "/assets/dclt/video/*",
+  "/assets/lbcc/video/*",
+  "/assets/media/*",
+  "/assets/sound/*",
+  "/assets/video/*",
+  "/assets/vnt/video/*"
+ ],
+ "exclude": []
+}
