@@ -50,8 +50,30 @@
 
   const clips = go => { const L = window.CLIPS; if (!L || !$('#vid')) return; const c = L.find(x => x.id === F.clip) || L[0], ph = matchMedia('(max-width:600px) and (orientation:portrait)').matches && c.tall, v = $('#vid'), src = ph ? c.tall : c.src; $('.film').classList.toggle('tall', !!ph); if (v.getAttribute('src') !== src) { v.poster = src.replace('.mp4', '.webp'); v.src = src } $('#clipT').innerHTML = L.length > 1 ? L.map(x => `<button data-clip="${x.id}" aria-pressed="${x === c}">${esc(x[lang()])}</button>`).join('') : ''; if (go) v.play().catch(() => { }) };
 
+  /* "3D clicker" block: tap the opened figure, the head drops onto the key switch and clicks */
+  const CK = {
+    vi: { h: 'Clicker 3D thiết\u00a0kế\u00a0độc\u00a0đáo', p: 'Dê, Sói, Cua, Gà, Nai… đều do VuVo tự thiết kế và in 3D. Trong thân mỗi con giấu một phím cơ thật, nên bạn vừa chơi boardgame, vừa được bấm, được chạm, được cười.', tap: 'Bấm thử đi!', l1: 'Đầu là nút bấm', l2: 'Phím cơ thật', l3: 'Thân in 3D',
+      a: ['Phím cơ thật bên trong', 'Loại phím Cherry MX của bàn phím cơ. Bấm xuống là kêu click, nhả ra là nảy lại ngay.'],
+      b: { home: ['Chơi là phải bấm', 'Nhảy qua chú dê nào, click đầu chú đó. Lắc ra đôi, cả bàn lao vào click cho nhanh.'], 've-nha-thoi': ['Chơi là phải bấm', 'Nhảy qua chú dê nào, click đầu chú đó. Càng vượt nhiều, càng được click nhiều.'], 'lac-bau-cua-click': ['Chơi là phải bấm', 'Lắc ra đôi, cả bàn lao vào click đúng con đó. Ai nhanh tay nhất được đi thêm.'] },
+      c: ['Hết ván vẫn bấm tiếp', 'Đặt trên bàn làm việc, bàn học. Rảnh tay là click, vui tay là bấm hoài.'], row: 'Mỗi con vật giấu phím một kiểu', nm: ['Bầu', 'Cua', 'Tôm', 'Cá', 'Gà', 'Nai'] },
+    en: { h: '3D clickers, one of a kind', p: 'Goats, Wolf, Crab, Rooster, Deer: all designed and 3D-printed by VuVo. Each one hides a real key switch, so you play a boardgame and get to press, touch and laugh along the way.', tap: 'Go on, press it!', l1: 'The head is the button', l2: 'Real key switch', l3: '3D-printed body',
+      a: ['A real key switch inside', 'The Cherry MX type used in mechanical keyboards. Press for a click, let go and it springs right back.'],
+      b: { home: ['Clicking is part of the game', 'Hop over a goat, click its head. Shake a pair, and the whole table dives in to click first.'], 've-nha-thoi': ['Clicking is part of the game', 'Hop over a goat, click its head. The more you pass, the more you click.'], 'lac-bau-cua-click': ['Clicking is part of the game', 'Shake a pair and the whole table dives in to click that animal. The fastest hand gets an extra move.'] },
+      c: ['Keep clicking after the game', 'Leave one on your desk. Idle hands will find it.'], row: 'Every animal hides its switch in its own way', nm: ['Gourd', 'Crab', 'Shrimp', 'Fish', 'Rooster', 'Deer'] }
+  };
+  const ckDraw = () => {
+    const el = $('#clicker'); if (!el) return; const c = CK[lang()], cua = P === 'lac-bau-cua-click', w = c.b[P] || c.b.home, li = (i, x) => `<li>${i}<div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div></li>`;
+    el.innerHTML = `<div class="ckw"><div class="ckl"><button type="button" class="ckf${cua ? ' cua' : ''}" aria-label="${esc(c.tap)}">${cua ? '<img class="b" src="assets/lbcc/k_cua_body.webp" alt=""><img class="h" src="assets/lbcc/k_cua_head.webp" alt=""><img class="f" src="assets/lbcc/fig_cua.webp" alt="">' : '<img class="b" src="assets/vnt/k_body.webp" alt=""><img class="s" src="assets/vnt/k_sw.webp" alt=""><img class="h" src="assets/vnt/k_head.webp" alt="">'}<i></i></button><span class="t t1">${esc(c.l1)}</span><span class="t t2">${esc(c.l2)}</span><span class="t t3">${esc(c.l3)}</span><b class="tap">${esc(c.tap)}</b></div>
+      <div class="ckr"><h2>${esc(c.h)}</h2><p class="big">${esc(c.p)}</p><ul>${li('<img class="sw" src="assets/vnt/switch.webp" alt="" width="817" height="718">', c.a)}${li(`<img src="${cua ? 'assets/lbcc/radoi.webp' : 'assets/lbcc/click.webp'}" alt="">`, w)}${li(`<img src="${cua ? 'assets/lbcc/fig_ga.webp' : 'choi-ve-nha-thoi/mun.webp'}" alt="">`, c.c)}</ul></div></div>
+      ${P === 've-nha-thoi' ? '' : `<div class="ckx"><h3>${esc(c.row)}</h3><div>${K.map((k, i) => `<figure><img src="assets/lbcc/x_${k}.webp" alt="" loading="lazy"><figcaption>${esc(c.nm[i])}</figcaption></figure>`).join('')}</div></div>`}`;
+  };
+  let ckT; const ckPress = snd => { const b = $('.ckf'); if (!b) return; if (snd) { load(); let k = 0; const go = () => buf.click ? play('click', .95, .94 + Math.random() * .12) : k++ < 20 && setTimeout(go, 30); setTimeout(go, b.classList.contains('on') ? 0 : 120) } b.classList.remove('hit'); void b.offsetWidth; b.classList.add('on', 'hit'); clearTimeout(ckT); ckT = setTimeout(() => b.classList.remove('on', 'hit'), 1500) };
+  document.addEventListener('pointerdown', e => { if (e.target.closest('.ckf')) ckPress(1) });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && document.activeElement?.matches?.('.ckf')) ckPress(1) });
+  if ($('#clicker') && !calm && 'IntersectionObserver' in window) { const o = new IntersectionObserver(x => { if (x[0].isIntersecting) { o.disconnect(); setTimeout(ckPress, 700) } }, { threshold: .35 }); o.observe($('#clicker')) }
+
   F.render = () => {
-    mlab(); clips(); const g = F.data?.[lang()]; if (!g) return; const h = (id, x) => { const e = $(id); if (e) e.innerHTML = x };
+    mlab(); clips(); ckDraw(); const g = F.data?.[lang()]; if (!g) return; const h = (id, x) => { const e = $(id); if (e) e.innerHTML = x };
     h('#fMeta', g.meta.map(m => `<li>${esc(m)}</li>`).join('')); h('#sH', esc(g.story_h)); h('#sStory', g.story.map(p => `<p class="big">${esc(p)}</p>`).join('')); h('#goal', esc(g.goal));
     h('#stp', g.steps.map(s => `<li><div class="pics2">${s.img.map(i => `<img src="${i}" alt="" loading="lazy">`).join('')}</div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></li>`).join(''));
     h('#tabH', esc(g.tab_h)); h('#tab', g.tab.map(r => `<li class="${r.hot ? 'hot' : ''}"><span class="ic">${r.dice ? r.dice.map(die).join('') : r.ic.map(i => `<img src="${i}" alt="" loading="lazy">`).join('')}</span><b>${esc(r.h)}</b><p>${esc(r.p)}</p></li>`).join(''));
