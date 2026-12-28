@@ -1,5 +1,5 @@
 /**
- * VuVo Studio · nhận đơn từ web về Google Sheets + mail báo đơn cho shop + mail xác nhận cho khách.
+ * VuVo Studio · nhận đơn từ web về Google Sheets + mail + tin nhắn Zalo báo đơn cho shop + mail xác nhận cho khách.
  * Cách dùng: xem tools/HUONG_DAN_GOOGLE_SHEET.md
  */
 const EMAIL = 'longnh.htn@gmail.com';        // nơi nhận mail báo đơn (shop)
@@ -49,6 +49,32 @@ function mailCustomer_(kind, o) {
   return true;
 }
 
+/* ---------------- tin nhắn Zalo cho shop (Zalo Bot) ----------------
+ * Token KHÔNG ghi vào code. Cài đặt dự án → Thuộc tính tập lệnh → thêm ZALO_TOKEN. Sau đó nhắn 1 tin cho bot rồi chạy noiZalo(). */
+function zaloApi_(method, payload) {
+  const token = PropertiesService.getScriptProperties().getProperty('ZALO_TOKEN');
+  if (!token) throw new Error('Chưa có ZALO_TOKEN trong Thuộc tính tập lệnh');
+  const r = UrlFetchApp.fetch('https://bot-api.zaloplatforms.com/bot' + token.trim() + '/' + method,
+    { method: 'post', contentType: 'application/json', payload: JSON.stringify(payload || {}), muteHttpExceptions: true });
+  let j; try { j = JSON.parse(r.getContentText()); } catch (x) { j = { ok: false, description: 'HTTP ' + r.getResponseCode() }; }
+  if (!j.ok) throw new Error('Zalo ' + method + ': ' + (j.description || j.message || r.getResponseCode()));
+  return j.result;
+}
+/** Zalo lỗi thì đơn vẫn được lưu và mail vẫn đi. */
+function sendZalo_(text) {
+  const p = PropertiesService.getScriptProperties(), ids = (p.getProperty('ZALO_CHAT_ID') || '').split(',').map(x => x.trim()).filter(String);
+  if (!p.getProperty('ZALO_TOKEN') || !ids.length) return;
+  ids.forEach(id => { try { zaloApi_('sendMessage', { chat_id: id, text: text.slice(0, 1950) }); } catch (x) { console.error(String(x)); } });
+}
+/** Chạy 1 lần, NGAY SAU KHI nhắn 1 tin cho bot: lưu lại người nhận và gửi tin chào. */
+function noiZalo() {
+  const up = [].concat(zaloApi_('getUpdates', { timeout: 20 }) || []), id = up.map(u => u && u.message && u.message.chat && u.message.chat.id).filter(Boolean).pop();
+  if (!id) throw new Error('Chưa thấy tin nhắn. Nhắn cho bot 1 tin mới rồi chạy lại noiZalo.');
+  const p = PropertiesService.getScriptProperties(), old = (p.getProperty('ZALO_CHAT_ID') || '').split(',').filter(String);
+  if (old.indexOf(String(id)) < 0) p.setProperty('ZALO_CHAT_ID', old.concat(String(id)).join(','));
+  zaloApi_('sendMessage', { chat_id: String(id), text: 'Đã nối web VuVo Studio với Zalo. Từ giờ mỗi đơn đặt trên web sẽ báo về đây.' });
+}
+
 /* ---------------- nhận đơn từ web ---------------- */
 function doPost(e) {
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
@@ -70,6 +96,7 @@ function doPost(e) {
     }
     const subj = (d.status === 'da_chuyen' ? '[VuVo] Khách báo ĐÃ CHUYỂN CỌC ' : '[VuVo] Đơn mới ') + d.code + ' · ' + b.name + ' · ' + vnd(d.tot);
     MailApp.sendEmail(EMAIL, subj, d.summary + '\n\nGoogle Sheet: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+    sendZalo_(subj.replace('[VuVo] ', '') + '\n\n' + d.summary);
     mailCustomer_(d.status === 'da_chuyen' ? 'da_chuyen' : 'moi', { code: d.code, name: b.name, email: b.email, lang: d.lang, summary: d.summary, dep: d.dep, rest: d.tot - d.dep, items, addr: b.addr });
     return out_('ok');
   } finally { lock.releaseLock(); }
