@@ -256,3 +256,14 @@
 .rth span{display:block;font:800 15px/1.15 var(--hd);text-shadow:0 1px 6px rgba(40,10,40,.8)}
 @media(max-width:900px){.scene.rl .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px) and (orientation:portrait){.rfr video{aspect-ratio:9/16;max-height:72vh}.rth{gap:8px}.rth span{font-size:13px}.rsn,.rgo{font-size:15px;padding-right:12px}}
+
+/* vertical films and real product photos */
+.film.v{width:min(100%,calc(76vh*9/16 + 12px));margin-inline:auto}.film.v video{aspect-ratio:9/16}
+.phg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.phg button{all:unset;display:block;aspect-ratio:1;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#e9d9c4;box-shadow:0 8px 20px rgba(60,25,15,.2)}
+.phg button:focus-visible{outline:4px solid var(--lac);outline-offset:3px}
+.phg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}.phg button:hover img{transform:scale(1.04)}
+@media(max-width:600px) and (orientation:portrait){.rsn{left:auto;right:12px;bottom:auto;top:12px}}
+.rth{grid-template-columns:repeat(3,minmax(0,1fr))}.zoom[hidden]{display:none}
+@media(max-width:700px){.phg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(prefers-reduced-motion:reduce){.phg img{transition:none}}

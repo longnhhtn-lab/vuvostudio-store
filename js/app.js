@@ -56,7 +56,7 @@ const UIH = {
     stH: 'Chưa biết chọn bộ nào?', stP: 'Mời người chơi ngồi xuống thử trước. Cả ba bộ đều chơi miễn phí ngay trên trình duyệt.', tachTry: 'Bấm vào Cua, nghe “click”', tachParts: 'Xem bản vẽ cấu tạo',
     gamesH: 'Hai bộ đấu trí, hẹn tháng 01/2027', gamesP: 'Ô Ăn Quan Ma và Đại Chiến Lãnh Thổ đang tạm dừng nhận đơn. Trong lúc chờ, bạn vẫn chơi thử được trên trình duyệt.', gMore: 'Xem chi tiết', gTry: 'Chơi thử', gBuy: 'Đặt cọc', from: 'Bộ hộp',
     figH: 'Tượng clicker mua lẻ', figP: 'Sưu tầm nhân vật bạn thích, trưng bàn làm việc, hoặc thay tượng trong bộ. Bấm vào tượng để xem chi tiết.', figAll: 'Xem cả bộ',
-    realH: 'Ảnh thật tại Soular Coffee', realP: 'Ghé quán ở Hà Nội để chơi thử và mua trực tiếp.',
+    realH: 'Ảnh thật hai bộ mới', realP: 'Ghé Soular Coffee ở Hà Nội để chơi thử và mua trực tiếp.',
     fH: 'Hỏi nhanh', faq: [['Bộ nào đang nhận đơn?', 'Lắc Bầu Cua Click! và Về Nhà Thôi!, 379.000đ mỗi bộ. Ô Ăn Quan Ma và Đại Chiến Lãnh Thổ tạm dừng order đến tháng 01/2027.'], ['Cọc bao nhiêu, trả phần còn lại khi nào?', 'Cọc 30% qua QR ngân hàng. Phần còn lại trả khi nhận hàng (COD).'], ['Bao lâu thì nhận được hàng?', 'Hà Nội: khoảng 3 ngày sau khi cọc. Toàn quốc: trong vòng 7 ngày.'], ['Trẻ em chơi được không?', 'Lắc Bầu Cua Click! và Về Nhà Thôi! từ 6 tuổi, Đại Chiến Lãnh Thổ từ 7 tuổi, Ô Ăn Quan Ma từ 10 tuổi. Hộp có chi tiết nhỏ, không dành cho trẻ dưới 3 tuổi.'], ['Tượng có bền không?', 'Bấm bằng đầu ngón tay, đừng đập bằng cả bàn tay vì sừng, râu và càng nhô lên. Tượng hỏng có thể mua lẻ để thay.'], ['Mua làm quà được không?', 'Được. Hộp đã trang trí kín các mặt, nhắn Zalo nếu muốn ghi thiệp tặng.']],
     credit: 'Thiết kế và sản xuất bởi VuVo Studio · Tượng in 3D FDM tại Việt Nam' },
   en: { nTryO: 'Play Ô Ăn Quan Ma online', nGames: 'Games', nFig: 'Figures', nWhy: 'Why VuVo', nBuy: 'Where to buy', nFaq: 'FAQ',
@@ -66,7 +66,7 @@ const UIH = {
     stH: 'Not sure which one?', stP: 'Take a seat and try first. All three games are free to play in your browser.', tachTry: 'Press the crab, hear the click', tachParts: 'See the assembly drawing',
     gamesH: 'Two strategy sets, back in January 2027', gamesP: 'Ô Ăn Quan Ma and Pixel Territory Wars are not taking orders right now. While you wait, both are free to play in your browser.', gMore: 'Details', gTry: 'Play online', gBuy: 'Reserve', from: 'Boxed set',
     figH: 'Single clicker figures', figP: 'Collect your favourites, keep one on your desk, or replace a figure in your set. Tap a figure for details.', figAll: 'See the full set',
-    realH: 'Real photos at Soular Coffee', realP: 'Visit the café in Hà Nội to try a game and buy in person.',
+    realH: 'Real photos of our two new sets', realP: 'Visit Soular Coffee in Hà Nội to try a game and buy in person.',
     fH: 'FAQ', faq: [['Which sets can I order now?', 'Lắc Bầu Cua Click! and Let’s Go Home!, 379,000₫ each. Ô Ăn Quan Ma and Pixel Territory Wars are paused until January 2027.'], ['How much is the deposit?', '30% by bank QR. Pay the rest on delivery (COD).'], ['How soon will it arrive?', 'Hà Nội: about 3 days after the deposit. Elsewhere in Vietnam: within 7 days.'], ['Can children play?', 'Lắc Bầu Cua Click! and Let’s Go Home! are for ages 6+, Pixel Territory Wars 7+, Ô Ăn Quan Ma 10+. Small parts: not for children under 3.'], ['Are the figures sturdy?', 'Press with a fingertip rather than slapping: horns, antennae and claws stick out. Single figures are sold as spares.'], ['Can I buy it as a gift?', 'Yes. The box is decorated on every side; message us on Zalo for a gift note.']],
     credit: 'Designed and made by VuVo Studio · FDM 3D-printed in Vietnam' }
 };
@@ -443,7 +443,7 @@ document.addEventListener('keydown', e => {
 });
 $('#slides') && $('#slides').addEventListener('scroll', () => { const s = $('#slides'); const i = Math.round(s.scrollLeft / s.clientWidth); if (i !== slide) { slide = i; document.querySelectorAll('#gDots i').forEach((d, k) => d.classList.toggle('on', k === i)) } }, { passive: true });
 
-Promise.all([fetch('data/products.json?v=20261228f', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261228c', {cache: 'no-cache'}).then(r => r.json()), NEW ? fetch(window.PAGE_DATA, {cache: 'no-cache'}).then(r => r.json()) : null, PAGE === 'dai-chien-lanh-tho' ? fetch('data/dclt.json?v=20261228c', {cache: 'no-cache'}).then(r => r.json()) : null]).then(([p, g, b, x]) => {
+Promise.all([fetch('data/products.json?v=20261229a', {cache: 'no-cache'}).then(r => r.json()), fetch('data/game.json?v=20261228c', {cache: 'no-cache'}).then(r => r.json()), NEW ? fetch(window.PAGE_DATA, {cache: 'no-cache'}).then(r => r.json()) : null, PAGE === 'dai-chien-lanh-tho' ? fetch('data/dclt.json?v=20261228c', {cache: 'no-cache'}).then(r => r.json()) : null]).then(([p, g, b, x]) => {
   D = p; G = g; B = b; X = x; if (NEW) window.FEST.data = b; OAQM = D.collections.find(c => c.id === 'o-an-quan-ma'); COL = D.collections.find(c => c.id === PAGE) || OAQM;
   D.collections.forEach(c => { BOX[c.box.id] = c.box; c.figures.forEach(f => { f.colName = c.name; FIG[f.id] = f }); (c.bundles || []).forEach(x => BUN[x.id] = x) });
   { let ch = 0; Object.keys(cart).forEach(id => { if (isP(colOf(id))) { delete cart[id]; ch = 1 } }); if (ch) store.set('vv_cart', cart) }   // paused sets left over in an old cart

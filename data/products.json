@@ -577,18 +577,22 @@
     },
     "img": {
      "vi": [
-      "assets/lbcc/box_front.webp",
+      "assets/lbcc/real/2.webp",
+      "assets/lbcc/real/1.webp",
+      "assets/lbcc/real/4.webp",
+      "assets/lbcc/real/7.webp",
       "assets/lbcc/box_open.webp",
       "assets/lbcc/box_back.webp",
-      "assets/lbcc/board.webp",
-      "assets/lbcc/cover.webp"
+      "assets/lbcc/board.webp"
      ],
      "en": [
-      "assets/lbcc/box_front.webp",
+      "assets/lbcc/real/2.webp",
+      "assets/lbcc/real/1.webp",
+      "assets/lbcc/real/4.webp",
+      "assets/lbcc/real/7.webp",
       "assets/lbcc/box_open.webp",
       "assets/lbcc/box_back.webp",
-      "assets/lbcc/board.webp",
-      "assets/lbcc/cover.webp"
+      "assets/lbcc/board.webp"
      ]
     }
    },
@@ -806,18 +810,22 @@
     },
     "img": {
      "vi": [
-      "assets/vnt/s_box.webp",
+      "assets/vnt/real/2.webp",
+      "assets/vnt/real/1.webp",
+      "assets/vnt/real/4.webp",
+      "assets/vnt/real/7.webp",
       "assets/vnt/s_tray.webp",
       "assets/vnt/s_board.webp",
-      "assets/vnt/s_back.webp",
-      "choi-ve-nha-thoi/board.webp"
+      "assets/vnt/s_back.webp"
      ],
      "en": [
-      "assets/vnt/s_box.webp",
+      "assets/vnt/real/2.webp",
+      "assets/vnt/real/1.webp",
+      "assets/vnt/real/4.webp",
+      "assets/vnt/real/7.webp",
       "assets/vnt/s_tray.webp",
       "assets/vnt/s_board.webp",
-      "assets/vnt/s_back.webp",
-      "choi-ve-nha-thoi/board.webp"
+      "assets/vnt/s_back.webp"
      ]
     }
    },
